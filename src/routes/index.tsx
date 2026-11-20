@@ -1,14 +1,54 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { portfolioData } from '#/data/portfolio-data'
+import {
+  HeroSection,
+  QuickInfoSection,
+  ExperienceCard,
+} from '#/components/pages/portfolio'
+import { SectionHeader } from '#/components/shared/section-header'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({ component: HomePage })
 
-function Home() {
+// Halaman Beranda Utama Portofolio & CV
+function HomePage() {
+  const currentYear = new Date().getFullYear()
+
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
+    <div className="space-y-12">
+      {/* Profil Header */}
+      <HeroSection
+        name={portfolioData.name}
+        headline={portfolioData.headline}
+        location={portfolioData.location}
+      />
+
+      {/* Ringkasan Tentang, Pendidikan, Keahlian & Sosial */}
+      <QuickInfoSection
+        about={portfolioData.about}
+        education={portfolioData.education}
+        socials={portfolioData.socials}
+        skills={portfolioData.skills}
+      />
+
+      {/* Daftar Pengalaman & Organisasi */}
+      <section>
+        <SectionHeader label="Pengalaman & Organisasi" className="mb-6" />
+        <div className="grid gap-4">
+          {portfolioData.experiences.map((experience) => (
+            <ExperienceCard key={experience.id} experience={experience} />
+          ))}
+        </div>
+      </section>
+
+      {/* Footer Minimalis */}
+      <footer className="pt-12 border-t border-border text-center sm:text-left text-xs font-sans text-muted-foreground flex flex-col sm:flex-row justify-between gap-3">
+        <p>
+          © {currentYear} {portfolioData.name}. All rights reserved.
+        </p>
+        <p className="font-serif italic text-muted-foreground/80">
+          Dirancang dengan TanStack Start & Tailwind CSS
+        </p>
+      </footer>
     </div>
   )
 }
