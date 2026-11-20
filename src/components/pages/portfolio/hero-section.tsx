@@ -7,7 +7,7 @@ export interface HeroSectionProps {
   location?: string
 }
 
-// Bagian Header Profil Utama
+// Bagian Header Profil Utama (Gaya Editorial Bersih)
 export function HeroSection({ name, headline, location }: HeroSectionProps) {
   return (
     <header className="mb-12 pb-8 border-b border-border">

@@ -1,11 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from '#/components/ui/card'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '#/components/ui/card'
 import { Badge } from '#/components/ui/badge'
 import type { ExperienceItem } from '#/data/portfolio-data'
 

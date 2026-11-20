@@ -89,7 +89,7 @@ function ExperienceDetailPage() {
         </div>
       </section>
 
-      {/* Tautan Aksi (Jika ada live demo atau kontak) */}
+      {/* Tautan Aksi */}
       <section className="pt-6 border-t border-border flex flex-wrap gap-3">
         {experience.liveUrl && (
           <a
@@ -127,7 +127,7 @@ function ExperienceDetailPage() {
           })}
         >
           <Mail className="size-3.5 mr-1" />
-          <span>Hubungi Mengenai Proyek Ini</span>
+          <span>Hubungi Mengenai Pengalaman Ini</span>
         </a>
       </section>
     </div>

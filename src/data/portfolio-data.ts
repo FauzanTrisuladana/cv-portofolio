@@ -54,7 +54,7 @@ export const portfolioData: ProfileData = {
     'Saya adalah seorang pengembang web (Front-end & Back-end) dan pegiat multimedia yang berbasis di Sleman, D.I. Yogyakarta. Berpengalaman dalam pengembangan antarmuka web, koordinasi tim media dan publikasi, siaran langsung (live streaming), fotografi, serta manajemen dokumentasi acara berskala sekolah dan daerah.',
   location: 'Nogotirto, Gamping, Sleman, D.I. Yogyakarta',
   education: [
-    // Area untuk menambahkan universitas / pendidikan tinggi
+    // Area untuk menambahkan universitas / pendidikan tinggi nantinya
     {
       institution: 'SMAN 2 Yogyakarta',
       period: '2021 – 2024',
@@ -77,7 +77,7 @@ export const portfolioData: ProfileData = {
   socials: [
     {
       name: 'GitHub',
-      url: 'https://github.com/fratsia',
+      url: 'https://github.com/FauzanTrisuladana',
       label: '@fratsia',
     },
     {
@@ -272,12 +272,10 @@ export const portfolioData: ProfileData = {
   ],
 }
 
-// Helper untuk mengambil seluruh data portofolio
 export function getPortfolioData(): ProfileData {
   return portfolioData
 }
 
-// Helper untuk mengambil detail satu pengalaman berdasarkan slug
 export function getExperienceBySlug(slug: string): ExperienceItem | undefined {
   return portfolioData.experiences.find((item) => item.slug === slug)
 }

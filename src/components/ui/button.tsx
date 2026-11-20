@@ -21,7 +21,9 @@ export function getButtonClasses({
   className?: string
 } = {}) {
   const sizeClasses =
-    size === 'sm' ? 'h-8 px-3.5 text-xs gap-1.5' : 'h-10 px-5 text-sm gap-2'
+    size === 'sm'
+      ? 'h-8 px-3.5 text-xs gap-1.5'
+      : 'h-10 px-5 text-sm gap-2'
 
   let variantClasses = ''
   switch (variant) {

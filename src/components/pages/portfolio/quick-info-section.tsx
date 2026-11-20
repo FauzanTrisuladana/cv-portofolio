@@ -1,10 +1,6 @@
 import { SectionHeader } from '#/components/shared/section-header'
 import { Badge } from '#/components/ui/badge'
-import type {
-  EducationItem,
-  SocialLink,
-  SkillCategory,
-} from '#/data/portfolio-data'
+import type { EducationItem, SocialLink, SkillCategory } from '#/data/portfolio-data'
 
 export interface QuickInfoSectionProps {
   about: string
