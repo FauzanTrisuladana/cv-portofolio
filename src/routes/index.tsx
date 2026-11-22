@@ -4,7 +4,6 @@ import {
   QuickInfoSection,
   AutobiographyCard,
   ExperienceSection,
-  MediaShowcase,
   ContactSection,
 } from '#/components/pages/portfolio'
 
@@ -25,10 +24,7 @@ function HomePage() {
       {/* 4. Experience & Leadership Cards with Institutional Logos */}
       <ExperienceSection />
 
-      {/* 5. Creative Media: Branding, Landscape Art & Photography */}
-      <MediaShowcase />
-
-      {/* 6. Contact & Collaboration Call to Action */}
+      {/* 5. Contact & Collaboration Call to Action */}
       <ContactSection />
     </div>
   )

@@ -117,13 +117,34 @@ export function HeroCandidate() {
 
               {/* Main Portrait Frame */}
               <div className="relative z-10 p-3 sm:p-4 rounded-3xl bg-card border-2 border-border/90 shadow-xl overflow-hidden group transition-all duration-300 hover:border-red/40">
-                <div className="relative rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 aspect-3/4 max-h-[460px]">
+                <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-neutral-100 via-secondary to-neutral-200 dark:from-neutral-900 dark:via-neutral-950 dark:to-black aspect-3/4 max-h-[460px] flex items-end justify-center">
+                  {/* Studio Spotlight Glow behind subject */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(179,38,53,0.18),transparent_65%)] dark:bg-[radial-gradient(circle_at_50%_35%,rgba(179,38,53,0.35),transparent_65%)] pointer-events-none"
+                  />
+
+                  {/* Subtle Trisula Emblem Aura Watermark */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-6 left-1/2 -translate-x-1/2 w-44 h-44 opacity-[0.05] dark:opacity-[0.10] pointer-events-none select-none"
+                  >
+                    <img
+                      src="/Trisula.png"
+                      alt=""
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+
+                  {/* Cutout Candidate Photo */}
                   <img
                     src={portfolioData.photoUrl}
                     alt={portfolioData.name}
-                    className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-102 transition-transform duration-500"
+                    className="relative z-10 w-full h-full object-contain object-bottom filter contrast-105 brightness-100 group-hover:scale-103 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
+                  {/* Bottom Vignette for Smooth Grounding */}
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background/90 via-background/40 to-transparent z-10 pointer-events-none" />
                 </div>
 
                 {/* Floating Glassmorphism Bar (cand-bar) */}

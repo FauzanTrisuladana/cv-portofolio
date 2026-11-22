@@ -30,13 +30,13 @@ export function AutobiographyCard() {
                   <div className="absolute -inset-1 bg-gradient-to-r from-red/30 to-amber-500/20 rounded-2xl blur-md opacity-50 group-hover:opacity-80 transition duration-500" />
 
                   {/* Book Cover Frame */}
-                  <div className="relative rounded-xl overflow-hidden shadow-2xl border border-white/20 bg-neutral-900 aspect-3/4">
+                  <div className="relative rounded-xl overflow-hidden shadow-2xl border border-border/80 bg-neutral-950 aspect-[1630/2340] flex items-center justify-center">
+                    {/* Front Cover Image */}
                     <img
                       src={book.coverImageUrl}
                       alt={book.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-500"
+                      className="w-full h-full object-cover rounded-xl group-hover:scale-103 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                   </div>
                 </div>
               </div>

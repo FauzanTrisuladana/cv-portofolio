@@ -5,8 +5,23 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="w-full border-t border-border bg-card/60 mt-20 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <footer className="relative w-full border-t border-border bg-card/70 mt-20 transition-colors overflow-hidden">
+      {/* Subtle Nusantara Batik Texture Cover */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none select-none opacity-[0.04] dark:opacity-[0.06] bg-foreground"
+        style={{
+          maskImage: "url('/batik-ornament.png')",
+          WebkitMaskImage: "url('/batik-ornament.png')",
+          maskRepeat: 'repeat',
+          WebkitMaskRepeat: 'repeat',
+          maskSize: '320px',
+          WebkitMaskSize: '320px',
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-transparent via-card/30 to-card/70 pointer-events-none" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="flex items-center gap-3">
             <img

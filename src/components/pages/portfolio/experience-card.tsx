@@ -1,4 +1,3 @@
-import * as React from 'react'
 import { Link } from '@tanstack/react-router'
 import { portfolioData } from '#/data/portfolio-data'
 import type { ExperienceItem } from '#/data/portfolio-data'
@@ -7,73 +6,19 @@ import { Badge } from '#/components/ui/badge'
 import { SectionHeader } from '#/components/shared/section-header'
 import { ArrowUpRight, Calendar, Briefcase } from 'lucide-react'
 
-type CategoryFilter = 'all' | 'organization' | 'committee' | 'creative'
-
 export function ExperienceSection() {
-  const [activeCategory, setActiveCategory] =
-    React.useState<CategoryFilter>('all')
-
-  const filteredExperiences = React.useMemo(() => {
-    if (activeCategory === 'all') return portfolioData.experiences
-    return portfolioData.experiences.filter(
-      (item) => item.category === activeCategory,
-    )
-  }, [activeCategory])
-
-  const categoryCounts = React.useMemo(() => {
-    return {
-      all: portfolioData.experiences.length,
-      organization: portfolioData.experiences.filter(
-        (i) => i.category === 'organization',
-      ).length,
-      committee: portfolioData.experiences.filter(
-        (i) => i.category === 'committee',
-      ).length,
-      creative: portfolioData.experiences.filter(
-        (i) => i.category === 'creative',
-      ).length,
-    }
-  }, [])
-
   return (
     <section id="experience" className="w-full py-16 border-t border-border/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-          <SectionHeader
-            tag="Curriculum Vitae"
-            title="Experience &amp; Leadership"
-            description="Track record of engineering roles, student government governance, multimedia broadcast coordination, and community service."
-            className="mb-0"
-          />
-
-          {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-secondary border border-border/80 w-fit">
-            {(
-              [
-                { id: 'all', label: 'All Experiences' },
-                { id: 'organization', label: 'Leadership' },
-                { id: 'committee', label: 'Committees' },
-                { id: 'creative', label: 'Creative & Music' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveCategory(tab.id)}
-                className={`px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all cursor-pointer ${
-                  activeCategory === tab.id
-                    ? 'bg-red text-white shadow-xs font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {tab.label} ({categoryCounts[tab.id]})
-              </button>
-            ))}
-          </div>
-        </div>
+        <SectionHeader
+          tag="Curriculum Vitae"
+          title="Experience &amp; Leadership"
+          description="Track record of engineering roles, student government governance, multimedia broadcast coordination, and community service."
+        />
 
         {/* Experience Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredExperiences.map((exp, index) => (
+          {portfolioData.experiences.map((exp, index) => (
             <ExperienceCardItem key={exp.id} item={exp} index={index} />
           ))}
         </div>

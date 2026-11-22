@@ -73,7 +73,6 @@ export interface ProfileData {
   hobbies: string[]
   featuredAutobiography: AutobiographyItem
   experiences: ExperienceItem[]
-  creativeShowcase: CreativeMediaItem[]
 }
 
 export const portfolioData: ProfileData = {
@@ -82,7 +81,7 @@ export const portfolioData: ProfileData = {
   about:
     'Undergraduate student in Software Engineering Technology at Universitas Gadjah Mada (UGM) and a Technical Project Manager with a "Jack of All Trades" philosophy. Rather than focusing solely on design, my primary strength lies in project management—leading cross-functional initiatives, bridging technical engineering with stakeholder needs, architecting web systems, and managing end-to-end product lifecycles from conception to delivery.',
   location: 'Nogotirto, Gamping, Sleman, D.I. Yogyakarta, Indonesia',
-  photoUrl: '/IMG_20200215_172455_383.jpg',
+  photoUrl: '/candidate-cutout.png',
   badgeStatus: 'Available for Technical Project Management & Roles',
   fastFacts: [
     {
@@ -118,20 +117,6 @@ export const portfolioData: ProfileData = {
       notes:
         'Active leadership in Majelis Perwakilan Kelas (MPK Commission E) and Creative Media Kharisma Rohis.',
     },
-    {
-      institution: 'SMPIT Alam Nurul Islam',
-      period: '2018 – 2021',
-      degree: 'Junior High School',
-      notes:
-        'Active in Student Center Journalism Division, establishing foundational storytelling and reporting skills.',
-    },
-    {
-      institution: 'SDIT Alam Nurul Islam',
-      period: '2012 – 2018',
-      degree: 'Primary Education',
-      notes:
-        'Natural-based experiential education cultivating resilience and community leadership.',
-    },
   ],
   socials: [
     {
@@ -141,7 +126,7 @@ export const portfolioData: ProfileData = {
     },
     {
       name: 'LinkedIn',
-      url: 'https://linkedin.com/in/fauzantrisuladana',
+      url: 'https://linkedin.com/in/fauzan-trisuladana',
       label: 'Muhammad Fauzan Trisuladana',
     },
     {
@@ -404,40 +389,6 @@ export const portfolioData: ProfileData = {
         'Editorial Writing',
         'Storytelling',
       ],
-    },
-  ],
-  creativeShowcase: [
-    {
-      id: 'youtube-branding',
-      title: 'Digital Creator Channel Identity',
-      category: 'Branding & Typography',
-      imageUrl: '/Branding Youtube.png',
-      description:
-        'A comprehensive YouTube channel branding identity study incorporating bold geometric composition, energetic color blocking, and typography balance.',
-    },
-    {
-      id: 'landscape-art',
-      title: 'Modern Atmospheric Landscape',
-      category: 'Digital Art & Composition',
-      imageUrl: '/pemandangan alam modern.png',
-      description:
-        'Digital artwork exploration capturing tranquil nature vistas through contemporary vector lighting, layered depth, and ambient gradients.',
-    },
-    {
-      id: 'event-photo-1',
-      title: 'Civic Leadership & Youth Engagement',
-      category: 'Editorial Photography',
-      imageUrl: '/IMG_20200215_172455_383.jpg',
-      description:
-        'Documentary portraiture capturing youth community teamwork and collaborative leadership moments.',
-    },
-    {
-      id: 'event-photo-2',
-      title: 'On-Site Cultural Retrospective',
-      category: 'Documentary Photography',
-      imageUrl: '/IMG-20191031-WA0011.jpg',
-      description:
-        'Field documentation highlighting cultural immersion and educational expedition milestones.',
     },
   ],
 }

@@ -61,7 +61,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         {/* Ambient Top-Right Trisula Watermark */}
         <div
           aria-hidden="true"
-          className="fixed right-4 top-10 w-36 h-36 opacity-[0.03] dark:opacity-[0.05] pointer-events-none select-none z-0"
+          className="fixed right-6 top-8 w-32 h-32 opacity-[0.03] dark:opacity-[0.05] pointer-events-none select-none z-0"
         >
           <img
             src="/Trisula.png"
