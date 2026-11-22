@@ -1,0 +1,6 @@
+export { HeroCandidate } from './hero-candidate'
+export { QuickInfoSection } from './quick-info-section'
+export { AutobiographyCard } from './autobiography-card'
+export { ExperienceSection } from './experience-card'
+export { MediaShowcase } from './media-showcase'
+export { ContactSection } from './contact-section'

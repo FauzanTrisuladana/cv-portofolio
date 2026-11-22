@@ -7,6 +7,8 @@ import {
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HydrationFixScript } from '#/components/ui/hydration-fix'
+import { ScrollToTop } from '#/components/shared/scroll-to-top'
+import { Footer } from '#/components/shared/footer'
 
 import appCss from '../styles.css?url'
 
@@ -21,12 +23,13 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Muhammad Fauzan Putra Trisuladana - Portfolio & CV',
+        title:
+          'Muhammad Fauzan Putra Trisuladana - Technical Project Manager & Web Developer',
       },
       {
         name: 'description',
         content:
-          'Portofolio dan CV personal Muhammad Fauzan Putra Trisuladana.',
+          'Personal Portfolio & Curriculum Vitae of Muhammad Fauzan Putra Trisuladana. Technical Project Manager, Full-Stack Developer, and "Jack of All Trades" from Universitas Gadjah Mada.',
       },
     ],
     links: [
@@ -46,18 +49,37 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
         <HydrationFixScript />
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col font-sans bg-background text-foreground"
+        className="min-h-full flex flex-col font-sans bg-background text-foreground relative selection:bg-red-soft selection:text-red transition-colors"
       >
-        <main className="w-full flex-1">
+        {/* Ambient Top-Right Trisula Watermark */}
+        <div
+          aria-hidden="true"
+          className="fixed right-4 top-10 w-36 h-36 opacity-[0.03] dark:opacity-[0.05] pointer-events-none select-none z-0"
+        >
+          <img
+            src="/Trisula.png"
+            alt=""
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        {/* Dynamic Route Content (No Top Navbar, Replaced by Bottom Floating Scroll-to-Top) */}
+        <main className="w-full flex-1 relative z-10">
           {children ? children : <Outlet />}
         </main>
+
+        {/* Floating Scroll to Top Button with Integrated Theme Toggle */}
+        <ScrollToTop />
+
+        {/* Footer */}
+        <Footer />
 
         <TanStackDevtools
           config={{
