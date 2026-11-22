@@ -40,6 +40,7 @@ export interface ProfileData {
   headline: string
   about: string
   location: string
+  photoUrl?: string
   education: EducationItem[]
   socials: SocialLink[]
   skills: SkillCategory[]
@@ -53,8 +54,14 @@ export const portfolioData: ProfileData = {
   about:
     'Saya adalah seorang pengembang web (Front-end & Back-end) dan pegiat multimedia yang berbasis di Sleman, D.I. Yogyakarta. Berpengalaman dalam pengembangan antarmuka web, koordinasi tim media dan publikasi, siaran langsung (live streaming), fotografi, serta manajemen dokumentasi acara berskala sekolah dan daerah.',
   location: 'Nogotirto, Gamping, Sleman, D.I. Yogyakarta',
+  photoUrl: '/Trisula.png',
   education: [
     // Area untuk menambahkan universitas / pendidikan tinggi nantinya
+    {
+      institution: 'Universitas Gadjah Mada (UGM)',
+      period: '2024 – Sekarang',
+      major: 'Teknologi Rekayasa Perangkat Lunak (Software Engineering)',
+    },
     {
       institution: 'SMAN 2 Yogyakarta',
       period: '2021 – 2024',

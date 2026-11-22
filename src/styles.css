@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @import 'tw-animate-css';
@@ -6,53 +6,67 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
+  --background: #fbf9f9;
+  --foreground: #2b2828;
   --card: #ffffff;
-  --card-foreground: #09090b;
+  --card-foreground: #2b2828;
   --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #a1a1aa;
-  --radius: 0.5rem;
+  --popover-foreground: #2b2828;
+
+  /* Warna merah khas Nogotirto 5 */
+  --red: #b32635;
+  --red-hover: #9c212e;
+  --red-soft: #fbe9eb;
+  --red-soft-foreground: #9c212e;
+
+  --primary: #b32635;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f0f1;
+  --secondary-foreground: #2b2828;
+  --muted: #f6f0f1;
+  --muted-foreground: #6b6465;
+  --accent: #fbe9eb;
+  --accent-foreground: #9c212e;
+  --destructive: #b32635;
+  --destructive-foreground: #ffffff;
+  --border: #eddfe1;
+  --input: #eddfe1;
+  --ring: #b32635;
+  --radius: 1rem;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #09090b;
-  --card-foreground: #fafafa;
-  --popover: #09090b;
-  --popover-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #18181b;
-  --secondary: #18181b;
-  --secondary-foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --accent: #18181b;
-  --accent-foreground: #fafafa;
-  --destructive: #7f1d1d;
-  --destructive-foreground: #fafafa;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #52525b;
+  --background: #110d0e;
+  --foreground: #f7f3f4;
+  --card: #181314;
+  --card-foreground: #f7f3f4;
+  --popover: #181314;
+  --popover-foreground: #f7f3f4;
+
+  --red: #d13647;
+  --red-hover: #b32635;
+  --red-soft: #2e1518;
+  --red-soft-foreground: #ffb8c0;
+
+  --primary: #d13647;
+  --primary-foreground: #ffffff;
+  --secondary: #241c1e;
+  --secondary-foreground: #f7f3f4;
+  --muted: #241c1e;
+  --muted-foreground: #a69b9d;
+  --accent: #2e1518;
+  --accent-foreground: #ffb8c0;
+  --destructive: #d13647;
+  --destructive-foreground: #ffffff;
+  --border: #332326;
+  --input: #332326;
+  --ring: #d13647;
 }
 
 @theme inline {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Lora', Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-inter: 'Inter', sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -62,6 +76,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-red: var(--red);
+  --color-red-hover: var(--red-hover);
+  --color-red-soft: var(--red-soft);
+  --color-red-soft-foreground: var(--red-soft-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -74,21 +92,23 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
   --radius-full: 9999px;
 }
 
 html,
 body {
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   background-color: var(--background);
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;

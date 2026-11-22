@@ -26,7 +26,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Portofolio dan CV personal Muhammad Fauzan Putra Trisuladana - Web Developer & Multimedia Specialist.',
+          'Portofolio dan CV personal Muhammad Fauzan Putra Trisuladana.',
       },
     ],
     links: [
@@ -53,11 +53,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col font-serif bg-background text-foreground selection:bg-neutral-200 dark:selection:bg-neutral-800"
+        className="min-h-full flex flex-col font-sans bg-background text-foreground"
       >
-        <main className="max-w-3xl mx-auto w-full px-6 py-12 md:py-20 flex-1">
+        <main className="w-full flex-1">
           {children ? children : <Outlet />}
         </main>
+
         <TanStackDevtools
           config={{
             position: 'bottom-right',
