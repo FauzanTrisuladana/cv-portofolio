@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PengalamanSlugRouteImport } from './routes/pengalaman/$slug'
+import { Route as ProyekSlugRouteImport } from './routes/proyek/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const PengalamanSlugRoute = PengalamanSlugRouteImport.update({
   path: '/pengalaman/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProyekSlugRoute = ProyekSlugRouteImport.update({
+  id: '/proyek/$slug',
+  path: '/proyek/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pengalaman/$slug': typeof PengalamanSlugRoute
+  '/proyek/$slug': typeof ProyekSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pengalaman/$slug': typeof PengalamanSlugRoute
+  '/proyek/$slug': typeof ProyekSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pengalaman/$slug': typeof PengalamanSlugRoute
+  '/proyek/$slug': typeof ProyekSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pengalaman/$slug'
+  fullPaths: '/' | '/pengalaman/$slug' | '/proyek/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pengalaman/$slug'
-  id: '__root__' | '/' | '/pengalaman/$slug'
+  to: '/' | '/pengalaman/$slug' | '/proyek/$slug'
+  id: '__root__' | '/' | '/pengalaman/$slug' | '/proyek/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PengalamanSlugRoute: typeof PengalamanSlugRoute
+  ProyekSlugRoute: typeof ProyekSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PengalamanSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/proyek/$slug': {
+      id: '/proyek/$slug'
+      path: '/proyek/$slug'
+      fullPath: '/proyek/$slug'
+      preLoaderRoute: typeof ProyekSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PengalamanSlugRoute: PengalamanSlugRoute,
+  ProyekSlugRoute: ProyekSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

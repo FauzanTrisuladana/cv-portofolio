@@ -150,7 +150,7 @@ export function Hero() {
                     className="absolute top-6 left-1/2 -translate-x-1/2 w-44 h-44 opacity-[0.05] dark:opacity-[0.10] pointer-events-none select-none"
                   >
                     <img
-                      src="/Trisula.png"
+                      src="/trisula-emblem-logo.png"
                       alt=""
                       className="w-full h-full object-contain"
                     />
@@ -171,7 +171,7 @@ export function Hero() {
                 <div className="absolute bottom-6 left-6 right-6 z-20 p-3 rounded-2xl backdrop-blur-md bg-background/85 border border-border/80 shadow-lg flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <img
-                      src="/Trisula.png"
+                      src="/trisula-emblem-logo.png"
                       alt="Trisula Emblem"
                       className="w-8 h-8 object-contain shrink-0"
                     />

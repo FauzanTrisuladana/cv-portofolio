@@ -13,7 +13,7 @@ export function ContactSection() {
             className="absolute -right-10 -bottom-10 w-64 h-64 opacity-5 pointer-events-none select-none"
           >
             <img
-              src="/Trisula.png"
+              src="/trisula-emblem-logo.png"
               alt=""
               className="w-full h-full object-contain"
             />

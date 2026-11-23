@@ -11,8 +11,8 @@ export function Footer() {
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none select-none opacity-[0.04] dark:opacity-[0.06] bg-foreground"
         style={{
-          maskImage: "url('/batik-ornament.png')",
-          WebkitMaskImage: "url('/batik-ornament.png')",
+          maskImage: "url('/ornamen-batik-latar.png')",
+          WebkitMaskImage: "url('/ornamen-batik-latar.png')",
           maskRepeat: 'repeat',
           WebkitMaskRepeat: 'repeat',
           maskSize: '320px',
@@ -25,7 +25,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="flex items-center gap-3">
             <img
-              src="/Trisula.png"
+              src="/trisula-emblem-logo.png"
               alt="Trisula Emblem"
               className="w-10 h-10 object-contain"
             />

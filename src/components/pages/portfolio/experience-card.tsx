@@ -42,25 +42,38 @@ function ExperienceCardItem({
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
               {/* Organization Logo Container */}
-              <div className="w-12 h-12 rounded-xl bg-secondary/80 border border-border flex items-center justify-center p-2 shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
-                {item.logoUrl ? (
-                  <img
-                    src={item.logoUrl}
-                    alt={`${item.title} Logo`}
-                    className="w-full h-full object-contain"
-                  />
-                ) : (
-                  <Briefcase className="size-5 text-red" />
-                )}
-              </div>
+              <Link
+                to="/pengalaman/$slug"
+                params={{ slug: item.slug }}
+                className="shrink-0"
+                title={`View ${item.title} details`}
+              >
+                <div className="w-12 h-12 rounded-xl bg-secondary/80 border border-border flex items-center justify-center p-2 group-hover:scale-105 transition-transform overflow-hidden">
+                  {item.logoUrl ? (
+                    <img
+                      src={item.logoUrl}
+                      alt={`${item.title} Logo`}
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <Briefcase className="size-5 text-red" />
+                  )}
+                </div>
+              </Link>
 
               <div>
                 <span className="text-[11px] font-sans font-mono text-muted-foreground uppercase tracking-wider block">
                   #{String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="font-sans font-bold text-lg text-foreground group-hover:text-red transition-colors leading-snug">
-                  {item.title}
-                </h3>
+                <Link
+                  to="/pengalaman/$slug"
+                  params={{ slug: item.slug }}
+                  className="group/title block"
+                >
+                  <h3 className="font-sans font-bold text-lg text-foreground group-hover/title:text-red transition-colors leading-snug">
+                    {item.title}
+                  </h3>
+                </Link>
               </div>
             </div>
 

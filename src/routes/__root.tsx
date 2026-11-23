@@ -83,7 +83,7 @@ export const Route = createRootRoute({
       {
         rel: 'icon',
         type: 'image/png',
-        href: '/Trisula.png',
+        href: '/trisula-emblem-logo.png',
       },
       {
         rel: 'stylesheet',
@@ -128,7 +128,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           className="fixed right-6 top-20 w-32 h-32 opacity-[0.03] dark:opacity-[0.05] pointer-events-none select-none z-0"
         >
           <img
-            src="/Trisula.png"
+            src="/trisula-emblem-logo.png"
             alt=""
             className="w-full h-full object-contain"
           />

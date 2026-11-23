@@ -13,7 +13,7 @@ export function Navbar() {
           title="Back to top"
         >
           <img
-            src="/Trisula.png"
+            src="/trisula-emblem-logo.png"
             alt="Trisula Emblem"
             className="w-7 h-7 object-contain group-hover:scale-105 transition-transform"
           />

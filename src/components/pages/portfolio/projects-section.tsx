@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import type { ProjectItem } from '#/data/portfolio-data'
 import { portfolioData } from '#/data/portfolio-data'
 import { Card, CardHeader, CardContent } from '#/components/ui/card'
@@ -61,6 +62,9 @@ function getCategoryBadgeLabel(project: ProjectItem) {
   if (project.id === 'akuntansi-koperasi-trisula') {
     return 'Cooperative Web System'
   }
+  if (project.id === 'trisula-link-shortener') {
+    return 'URL Shortener & Analytics'
+  }
   if (project.category === 'iot' || project.category === 'network') {
     return 'Network Telemetry'
   }
@@ -111,9 +115,15 @@ function ProjectCard({
           <span className="text-[11px] font-mono text-muted-foreground block">
             PROJ-0{index + 1} • {project.period}
           </span>
-          <h3 className="font-sans font-bold text-lg text-foreground group-hover:text-red transition-colors leading-snug">
-            {project.title}
-          </h3>
+          <Link
+            to="/proyek/$slug"
+            params={{ slug: project.slug }}
+            className="group/title block"
+          >
+            <h3 className="font-sans font-bold text-lg text-foreground group-hover/title:text-red transition-colors leading-snug">
+              {project.title}
+            </h3>
+          </Link>
           <div className="flex items-center gap-2 text-xs font-sans text-muted-foreground pt-0.5">
             <span className="font-semibold text-foreground/90">Role:</span>
             <Badge variant="redSoft" className="text-[11px]">
@@ -253,6 +263,24 @@ function ProjectCard({
               </Button>
             </a>
           ) : null}
+        </div>
+
+        {/* Case Study & Gallery Link */}
+        <div className="pt-3 border-t border-border/70 flex items-center justify-between">
+          <Link
+            to="/proyek/$slug"
+            params={{ slug: project.slug }}
+            className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-red hover:underline group-hover:translate-x-0.5 transition-transform"
+          >
+            <span>View Case Study &amp; Gallery</span>
+            <ArrowUpRight className="size-3.5" />
+          </Link>
+
+          {project.gallery && project.gallery.length > 0 && (
+            <span className="text-[11px] font-sans text-muted-foreground font-mono">
+              {project.gallery.length} captures
+            </span>
+          )}
         </div>
       </CardContent>
     </Card>
