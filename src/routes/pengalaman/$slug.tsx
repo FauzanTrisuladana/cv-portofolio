@@ -120,7 +120,7 @@ function ExperienceDetailPage() {
         <div className="space-y-4">
           <h2 className="text-xl sm:text-2xl font-bold font-sans text-foreground flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-red" />
-            <span>Key Contributions &amp; Architectural Milestones</span>
+            <span>Key Contributions &amp; Strategic Impact</span>
           </h2>
           <Card>
             <CardContent className="p-6 sm:p-8">

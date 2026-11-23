@@ -79,7 +79,7 @@ export const portfolioData: ProfileData = {
   name: 'Muhammad Fauzan Putra Trisuladana',
   headline: 'Project Manager & Full-Stack Developer',
   about:
-    'Undergraduate student in Software Engineering Technology at Universitas Gadjah Mada (UGM) and a Technical Project Manager with a "Jack of All Trades" philosophy. Rather than focusing solely on design, my primary strength lies in project management—leading cross-functional initiatives, bridging technical engineering with stakeholder needs, architecting web systems, and managing end-to-end product lifecycles from conception to delivery.',
+    'Undergraduate student in Software Engineering Technology at Universitas Gadjah Mada (UGM) and a Technical Project Manager & Software Engineer who bridges the gap between deep technical implementation, resilient system architecture, and strategic product delivery. I orchestrate cross-functional teams, translate stakeholder objectives into actionable engineering roadmaps, and oversee end-to-end product lifecycles from conception to production.',
   location: 'Nogotirto, Gamping, Sleman, D.I. Yogyakarta, Indonesia',
   photoUrl: '/candidate-cutout.png',
   badgeStatus: 'Available for Technical Project Management & Roles',
@@ -215,7 +215,7 @@ export const portfolioData: ProfileData = {
       role: 'IT Division Coordinator & Full-Stack Developer + DevOps',
       period: '2024 – 2026',
       category: 'organization',
-      logoUrl: '/bbj-logo.svg',
+      logoUrl: '/logos/bbj-logo.svg',
       summary:
         'Spearheaded the technical IT division, coordinating developers and migrating the legacy monolith Laravel architecture into a scalable modern stack with TanStack Start, Go backend, and robust infrastructure automation.',
       responsibilities: [
@@ -244,7 +244,7 @@ export const portfolioData: ProfileData = {
       role: 'Documentation Division Coordinator',
       period: '2022 – 2023',
       category: 'committee',
-      logoUrl: '/Trisula.png',
+      logoUrl: '/logos/sman2-yogyakarta.png',
       summary:
         'Led the documentation division in capturing and archiving all competition stages across photography, cinematic videography, and post-production curation.',
       responsibilities: [
@@ -267,7 +267,7 @@ export const portfolioData: ProfileData = {
       role: 'Media & Broadcasting Coordinator',
       period: '2022',
       category: 'committee',
-      logoUrl: '/Trisula.png',
+      logoUrl: '/logos/silakbar.png',
       summary:
         'Governed publication media strategy, promotional graphical branding, and live multi-camera broadcast production for Silakbar 2022.',
       responsibilities: [
@@ -286,11 +286,11 @@ export const portfolioData: ProfileData = {
     {
       id: 'mpk-sman2-yogyakarta',
       slug: 'anggota-komisi-e-mpk-sman-2-yogyakarta',
-      title: 'Majelis Perwakilan Kelas (MPK) SMAN 2 Yogyakarta',
+      title: 'Musyawarah Perwakilan Kelas (MPK) SMAN 2 Yogyakarta',
       role: 'Commission E (Extracurricular Oversight) Member',
       period: '2021 – 2023',
       category: 'organization',
-      logoUrl: '/Trisula.png',
+      logoUrl: '/logos/mpk-smada.png',
       summary:
         'Monitored, evaluated, and fostered 20+ extracurricular clubs, bridging student aspirations directly to the school administration.',
       responsibilities: [
@@ -312,7 +312,7 @@ export const portfolioData: ProfileData = {
       role: 'Creative Media & Digital Publications Staff',
       period: '2021 – 2023',
       category: 'organization',
-      logoUrl: '/Trisula.png',
+      logoUrl: '/logos/kharisma-rohis.png',
       summary:
         'Produced creative Islamic visual content, educational bulletins, and documentary photography for school-wide spiritual initiatives.',
       responsibilities: [
@@ -334,7 +334,7 @@ export const portfolioData: ProfileData = {
       role: 'Youth Organization Executive Member',
       period: '2022 – Present',
       category: 'organization',
-      logoUrl: '/Trisula.png',
+      logoUrl: '/logos/pemuda-nogotirto-5.png',
       summary:
         'Active contributor to community development, civic welfare programs, and independence day national celebrations in Nogotirto 5.',
       responsibilities: [
@@ -355,7 +355,7 @@ export const portfolioData: ProfileData = {
       role: 'Electric Bassist',
       period: '2019 – Present',
       category: 'creative',
-      logoUrl: '/Trisula.png',
+      logoUrl: '/logos/tudeis.png',
       summary:
         'Electric bassist performing in rhythmic grooves, collaborative musical arrangements, and live stage presentations.',
       responsibilities: [
@@ -367,27 +367,6 @@ export const portfolioData: ProfileData = {
         'Stage Ensemble',
         'Musical Arrangement',
         'Live Audio',
-      ],
-    },
-    {
-      id: 'sc-smpit-nurul-islam',
-      slug: 'anggota-jurnalistik-student-center-smpit',
-      title: 'Student Center SMPIT Alam Nurul Islam',
-      role: 'Journalism Division Staff',
-      period: '2019 – 2021',
-      category: 'organization',
-      logoUrl: '/Trisula.png',
-      summary:
-        'Authored school bulletins, interviewed faculty figures, and spearheaded early journalistic storytelling.',
-      responsibilities: [
-        'Interviewed guest speakers and reported on outdoor educational expeditions.',
-        'Curated news articles, creative poems, and photo essays for the campus bulletin.',
-      ],
-      technologies: [
-        'Journalism',
-        'Investigative Reporting',
-        'Editorial Writing',
-        'Storytelling',
       ],
     },
   ],

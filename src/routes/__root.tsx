@@ -8,6 +8,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HydrationFixScript } from '#/components/ui/hydration-fix'
 import { ScrollToTop } from '#/components/shared/scroll-to-top'
+import { Navbar } from '#/components/shared/navbar'
 import { Footer } from '#/components/shared/footer'
 
 import appCss from '../styles.css?url'
@@ -29,7 +30,53 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Personal Portfolio & Curriculum Vitae of Muhammad Fauzan Putra Trisuladana. Technical Project Manager, Full-Stack Developer, and "Jack of All Trades" from Universitas Gadjah Mada.',
+          'Personal Portfolio & Curriculum Vitae of Muhammad Fauzan Putra Trisuladana. Technical Project Manager and Full-Stack Developer from Universitas Gadjah Mada.',
+      },
+      // Open Graph Meta Tags
+      {
+        property: 'og:type',
+        content: 'website',
+      },
+      {
+        property: 'og:site_name',
+        content: 'Muhammad Fauzan Putra Trisuladana',
+      },
+      {
+        property: 'og:title',
+        content:
+          'Muhammad Fauzan Putra Trisuladana - Technical Project Manager & Web Developer',
+      },
+      {
+        property: 'og:description',
+        content:
+          'Portfolio & Case Studies of Technical Project Management and Full-Stack Engineering from Universitas Gadjah Mada.',
+      },
+      {
+        property: 'og:image',
+        content: 'https://cv-portofolio-nine.vercel.app/og-preview.png',
+      },
+      {
+        property: 'og:url',
+        content: 'https://cv-portofolio-nine.vercel.app/',
+      },
+      // Twitter Card Meta Tags
+      {
+        name: 'twitter:card',
+        content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:title',
+        content:
+          'Muhammad Fauzan Putra Trisuladana - Technical Project Manager & Web Developer',
+      },
+      {
+        name: 'twitter:description',
+        content:
+          'Portfolio & Case Studies of Technical Project Management and Full-Stack Engineering from Universitas Gadjah Mada.',
+      },
+      {
+        name: 'twitter:image',
+        content: 'https://cv-portofolio-nine.vercel.app/og-preview.png',
       },
     ],
     links: [
@@ -58,10 +105,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         suppressHydrationWarning
         className="min-h-full flex flex-col font-sans bg-background text-foreground relative selection:bg-red-soft selection:text-red transition-colors"
       >
+        {/* Sticky Top Navbar */}
+        <Navbar />
+
         {/* Ambient Top-Right Trisula Watermark */}
         <div
           aria-hidden="true"
-          className="fixed right-6 top-8 w-32 h-32 opacity-[0.03] dark:opacity-[0.05] pointer-events-none select-none z-0"
+          className="fixed right-6 top-20 w-32 h-32 opacity-[0.03] dark:opacity-[0.05] pointer-events-none select-none z-0"
         >
           <img
             src="/Trisula.png"
@@ -70,12 +120,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           />
         </div>
 
-        {/* Dynamic Route Content (No Top Navbar, Replaced by Bottom Floating Scroll-to-Top) */}
+        {/* Dynamic Route Content */}
         <main className="w-full flex-1 relative z-10">
           {children ? children : <Outlet />}
         </main>
 
-        {/* Floating Scroll to Top Button with Integrated Theme Toggle */}
+        {/* Floating Scroll to Top Button */}
         <ScrollToTop />
 
         {/* Footer */}

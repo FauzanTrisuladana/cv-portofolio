@@ -15,7 +15,7 @@ export function AutobiographyCard() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          tag="Literary Work &amp; Memoir"
+          tag="Publications &amp; Memoir"
           title="Featured Autobiography: Perjalananku"
           description="A personal reflective memoir documenting life milestones, cultural heritage, and foundational upbringing."
         />

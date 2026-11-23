@@ -37,24 +37,25 @@ export function QuickInfoSection() {
                       As an engineering undergraduate at Universitas Gadjah Mada
                       (UGM), my core competence is anchored in{' '}
                       <strong className="text-foreground font-sans">
-                        Technical Project Management
+                        Technical Project Management &amp; Full-Stack
+                        Engineering
                       </strong>
-                      . Rather than specializing in design, I operate as a
-                      versatile facilitator who understands every layer of
-                      development.
+                      . I operate as a strategic facilitator and technical lead
+                      who understands system architecture, database design, and
+                      end-to-end product delivery.
                     </p>
                     <p>
-                      Under the &quot;Jack of All Trades&quot; ethos, I bridge
-                      the gap between complex software engineering,
-                      stakeholders, and operational execution—coordinating
-                      full-stack developers, scoping sprint backlogs, and
-                      ensuring software is delivered on schedule.
+                      With a T-shaped engineering mindset, I bridge the gap
+                      between complex software engineering, stakeholders, and
+                      operational execution—coordinating development teams,
+                      scoping sprint backlogs, and ensuring software is
+                      delivered on schedule with high reliability.
                     </p>
                     <p>
-                      From orchestrating migrations at Berbagi Bites Jogja to
-                      managing multi-disciplinary student committees, I thrive
-                      on turning ambitious ideas into structured, high-impact
-                      results.
+                      From orchestrating modern stack migrations at Berbagi
+                      Bites Jogja to governing multi-disciplinary student
+                      committees, I thrive on turning ambitious technical ideas
+                      into structured, high-impact results.
                     </p>
                   </div>
 

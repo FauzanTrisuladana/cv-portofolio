@@ -4,6 +4,7 @@ import { Badge } from '#/components/ui/badge'
 import {
   ArrowDown,
   BookOpen,
+  FileText,
   MapPin,
   GraduationCap,
   Sparkles,
@@ -70,16 +71,35 @@ export function HeroCandidate() {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-4">
+              <a
+                href="/cv-fauzan-trisuladana.pdf"
+                download="CV_Muhammad_Fauzan_Putra_Trisuladana.pdf"
+                className="cursor-pointer"
+                title="Download Official Curriculum Vitae (PDF)"
+              >
+                <Button
+                  variant="candFill"
+                  size="lg"
+                  className="gap-2 shadow-md"
+                >
+                  <FileText className="size-4" />
+                  <span>Download CV (PDF)</span>
+                </Button>
+              </a>
               <a href="#experience">
-                <Button variant="candFill" size="lg" className="gap-2">
+                <Button variant="candOutline" size="lg" className="gap-2">
                   <span>Explore Experience</span>
                   <ArrowDown className="size-4" />
                 </Button>
               </a>
               <a href="#autobiography">
-                <Button variant="candOutline" size="lg" className="gap-2">
+                <Button
+                  variant="ghost"
+                  size="lg"
+                  className="gap-2 text-muted-foreground hover:text-foreground"
+                >
                   <BookOpen className="size-4" />
-                  <span>Read Autobiography</span>
+                  <span>Autobiography</span>
                 </Button>
               </a>
             </div>

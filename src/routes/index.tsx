@@ -18,11 +18,11 @@ function HomePage() {
       {/* 2. Quick Info: Personal Statement, Formal Education & Skills */}
       <QuickInfoSection />
 
-      {/* 3. Featured Literature: Autobiography 'Perjalananku' */}
-      <AutobiographyCard />
-
-      {/* 4. Experience & Leadership Cards with Institutional Logos */}
+      {/* 3. Experience & Leadership Cards with Institutional Logos */}
       <ExperienceSection />
+
+      {/* 4. Publications & Written Works: Autobiography 'Perjalananku' */}
+      <AutobiographyCard />
 
       {/* 5. Contact & Collaboration Call to Action */}
       <ContactSection />
