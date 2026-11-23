@@ -72,8 +72,8 @@ export function Hero() {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-4">
               <a
-                href="/cv-fauzan-trisuladana.pdf"
-                download="CV_Muhammad_Fauzan_Putra_Trisuladana.pdf"
+                href="/CV.pdf"
+                download="CV.pdf"
                 className="cursor-pointer"
                 title="Download Official Curriculum Vitae (PDF)"
               >

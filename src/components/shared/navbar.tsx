@@ -75,8 +75,8 @@ export function Navbar() {
           <ThemeToggle />
 
           <a
-            href="/cv-fauzan-trisuladana.pdf"
-            download="CV_Muhammad_Fauzan_Putra_Trisuladana.pdf"
+            href="/CV.pdf"
+            download="CV.pdf"
             className="cursor-pointer"
             title="Download Official Curriculum Vitae (PDF)"
           >
