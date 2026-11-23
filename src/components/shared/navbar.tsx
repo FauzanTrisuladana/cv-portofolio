@@ -39,10 +39,22 @@ export function Navbar() {
             About &amp; Skills
           </a>
           <a
+            href="#projects"
+            className="hover:text-red transition-colors cursor-pointer py-1"
+          >
+            Projects
+          </a>
+          <a
             href="#experience"
             className="hover:text-red transition-colors cursor-pointer py-1"
           >
             Experience
+          </a>
+          <a
+            href="#technologies"
+            className="hover:text-red transition-colors cursor-pointer py-1"
+          >
+            Stack &amp; Tools
           </a>
           <a
             href="#autobiography"

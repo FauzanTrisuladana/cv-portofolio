@@ -11,7 +11,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 
-export function HeroCandidate() {
+export function Hero() {
   return (
     <section className="relative w-full pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,9 +86,9 @@ export function HeroCandidate() {
                   <span>Download CV (PDF)</span>
                 </Button>
               </a>
-              <a href="#experience">
+              <a href="#projects">
                 <Button variant="candOutline" size="lg" className="gap-2">
-                  <span>Explore Experience</span>
+                  <span>View Projects</span>
                   <ArrowDown className="size-4" />
                 </Button>
               </a>

@@ -2,7 +2,7 @@ import { portfolioData } from '#/data/portfolio-data'
 import { Card, CardHeader, CardTitle, CardContent } from '#/components/ui/card'
 import { Badge } from '#/components/ui/badge'
 import { SectionHeader } from '#/components/shared/section-header'
-import { GraduationCap, Briefcase, Heart, Layers } from 'lucide-react'
+import { GraduationCap, Briefcase, Heart, Layers, Trophy } from 'lucide-react'
 
 export function QuickInfoSection() {
   return (
@@ -127,6 +127,40 @@ export function QuickInfoSection() {
                         )}
                       </div>
                     ))}
+                  </div>
+
+                  {/* Competitions & Honors */}
+                  <div className="pt-5 border-t border-border/80 space-y-3">
+                    <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-foreground">
+                      <Trophy className="size-3.5 text-red" />
+                      <span>Competitions &amp; Honors:</span>
+                    </div>
+                    <div className="space-y-3">
+                      {portfolioData.competitions.map((comp) => (
+                        <div
+                          key={comp.id}
+                          className="p-3 rounded-lg bg-secondary/40 border border-border/60 space-y-1"
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <span className="font-sans font-bold text-xs text-foreground">
+                              {comp.title}
+                            </span>
+                            <Badge
+                              variant={comp.isFinalist ? 'redSoft' : 'outline'}
+                              className="w-fit text-[10px] font-sans"
+                            >
+                              {comp.achievement}
+                            </Badge>
+                          </div>
+                          <p className="text-[11px] font-sans text-red font-medium">
+                            {comp.division} • {comp.organizer} ({comp.year})
+                          </p>
+                          <p className="text-xs font-serif text-muted-foreground leading-relaxed">
+                            {comp.summary}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
