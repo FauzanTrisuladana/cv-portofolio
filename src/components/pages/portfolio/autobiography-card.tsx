@@ -97,11 +97,16 @@ export function AutobiographyCard() {
                     href={book.googleDocsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="w-full sm:w-auto"
                   >
-                    <Button variant="candFill" size="lg" className="gap-2">
-                      <BookOpen className="size-4" />
-                      <span>Read Manuscript on Google Docs</span>
-                      <ExternalLink className="size-3.5" />
+                    <Button
+                      variant="candFill"
+                      size="default"
+                      className="w-full sm:w-auto sm:h-12 sm:px-8 sm:text-base gap-2"
+                    >
+                      <BookOpen className="size-4 shrink-0" />
+                      <span>Read on Google Docs</span>
+                      <ExternalLink className="size-3.5 shrink-0" />
                     </Button>
                   </a>
                   <span className="text-xs font-sans text-muted-foreground">

@@ -40,12 +40,12 @@ function ExperienceCardItem({
         <div className="space-y-4">
           {/* Header Row: Logo & Period */}
           <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-start gap-3 flex-1 min-w-0">
               {/* Organization Logo Container */}
               <Link
                 to="/pengalaman/$slug"
                 params={{ slug: item.slug }}
-                className="shrink-0"
+                className="shrink-0 mt-0.5"
                 title={`View ${item.title} details`}
               >
                 <div className="w-12 h-12 rounded-xl bg-secondary/80 border border-border flex items-center justify-center p-2 group-hover:scale-105 transition-transform overflow-hidden">
@@ -61,7 +61,7 @@ function ExperienceCardItem({
                 </div>
               </Link>
 
-              <div>
+              <div className="flex-1 min-w-0">
                 <span className="text-[11px] font-sans font-mono text-muted-foreground uppercase tracking-wider block">
                   #{String(index + 1).padStart(2, '0')}
                 </span>
@@ -74,10 +74,25 @@ function ExperienceCardItem({
                     {item.title}
                   </h3>
                 </Link>
+
+                {/* Period Badge for Mobile (under organization name) */}
+                <div className="mt-2 sm:hidden">
+                  <Badge
+                    variant="redSoft"
+                    className="text-[11px] font-sans w-fit"
+                  >
+                    <Calendar className="size-3 mr-1" />
+                    {item.period}
+                  </Badge>
+                </div>
               </div>
             </div>
 
-            <Badge variant="redSoft" className="shrink-0 text-[11px] font-sans">
+            {/* Period Badge for Desktop */}
+            <Badge
+              variant="redSoft"
+              className="hidden sm:inline-flex shrink-0 text-[11px] font-sans"
+            >
               <Calendar className="size-3 mr-1" />
               {item.period}
             </Badge>
