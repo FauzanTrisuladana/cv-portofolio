@@ -4,11 +4,10 @@ capabilityPillars:
     title: Technical Project Management
     subtitle: Delivery, Governance & Architecture
     items:
-      - Agile & Scrum
-      - Sprint Scoping
-      - System Architecture
-      - Risk & QA
-      - Stakeholder Alignment
+      - Trello
+      - GitHub Projects
+      - Notion
+      - Spreadsheet
 
   - code: '02'
     title: Frontend & Mobile

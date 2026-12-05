@@ -67,6 +67,10 @@ import {
   SiPusher,
   SiFigma,
   SiObsstudio,
+  SiGithub,
+  SiNotion,
+  SiTrello,
+  SiGooglesheets,
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
 import { Code2 } from 'lucide-react'
@@ -171,6 +175,16 @@ const iconMap: Partial<Record<string, IconType>> = {
   figma: SiFigma,
   'adobe illustrator / figma': SiFigma,
   'obs studio': SiObsstudio,
+  'github projects': SiGithub,
+  trello: SiTrello,
+  notion: SiNotion,
+  spreadsheet: SiGooglesheets,
+  'google sheets': SiGooglesheets,
+  'go (golang)': SiGo,
+  'laravel / php': SiLaravel,
+  'restful apis': SiOpenapiinitiative,
+  'linux (debian)': SiLinux,
+  'git / ci-cd': SiGit,
 }
 
 export function TechIcon({
