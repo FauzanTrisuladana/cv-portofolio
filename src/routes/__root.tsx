@@ -6,7 +6,10 @@ import {
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { HydrationFixScript } from '#/components/ui/hydration-fix'
+import {
+  HydrationFixScript,
+  PreHydrationCleanScript,
+} from '#/components/ui/hydration-fix'
 import { ScrollToTop } from '#/components/shared/scroll-to-top'
 import { Navbar } from '#/components/shared/navbar'
 import { Footer } from '#/components/shared/footer'
@@ -97,22 +100,8 @@ export const Route = createRootRoute({
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
+      <head suppressHydrationWarning>
         <HeadContent />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                var theme = localStorage.getItem('theme');
-                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (_) {}
-            `,
-          }}
-        />
         <HydrationFixScript />
       </head>
       <body
@@ -144,6 +133,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             },
           ]}
         />
+        <PreHydrationCleanScript />
         <Scripts />
       </body>
     </html>

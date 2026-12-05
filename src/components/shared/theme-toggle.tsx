@@ -157,20 +157,8 @@ export function ThemeToggle({
         aria-label={label}
       >
         <div className="relative size-4.5 flex items-center justify-center">
-          <Sun
-            className={`size-4.5 text-amber-400 transition-all duration-300 absolute ${
-              theme === 'dark'
-                ? 'rotate-0 scale-100 opacity-100'
-                : '-rotate-90 scale-0 opacity-0'
-            }`}
-          />
-          <Moon
-            className={`size-4.5 text-foreground transition-all duration-300 absolute ${
-              theme === 'light'
-                ? 'rotate-0 scale-100 opacity-100'
-                : 'rotate-90 scale-0 opacity-0'
-            }`}
-          />
+          <Sun className="size-4.5 text-amber-400 transition-all duration-300 absolute rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100" />
+          <Moon className="size-4.5 text-foreground transition-all duration-300 absolute rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0" />
         </div>
       </Button>
     </Tooltip>
