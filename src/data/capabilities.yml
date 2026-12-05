@@ -1,0 +1,136 @@
+# === 4 Curated Capability Pillars ===
+capabilityPillars:
+  - code: '01'
+    title: Technical Project Management
+    subtitle: Delivery, Governance & Architecture
+    items:
+      - Agile & Scrum
+      - Sprint Scoping
+      - System Architecture
+      - Risk & QA
+      - Stakeholder Alignment
+
+  - code: '02'
+    title: Frontend & Mobile
+    subtitle: Type-Safe Interfaces & Clients
+    items:
+      - TypeScript
+      - React
+      - TanStack Start
+      - Next.js
+      - Tailwind CSS
+      - Kotlin
+
+  - code: '03'
+    title: Backend & Data
+    subtitle: APIs, Ledgers & Relational Stores
+    items:
+      - Go (Golang)
+      - Laravel / PHP
+      - RESTful APIs
+      - PostgreSQL
+      - MySQL
+
+  - code: '04'
+    title: Infrastructure & Ops
+    subtitle: Containers, Edge & Linux Servers
+    items:
+      - Podman
+      - Docker
+      - Caddy
+      - Nginx
+      - Linux (Debian)
+      - Cloudflare
+      - Git / CI-CD
+
+# === Domain Competencies ===
+skills:
+  - category: Project Management & Leadership (Primary Strength)
+    skills:
+      - Technical Project Management
+      - Cross-Functional Team Leadership
+      - Agile, Scrum & Sprint Planning
+      - System Architecture & Scoping
+      - Product Lifecycle & Roadmap Delivery
+      - Risk Mitigation & Quality Assurance
+      - Stakeholder & Public Communication
+      - Resource & Task Allocation
+
+  - category: Software Engineering & Web Architecture
+    skills:
+      - React & TanStack Start
+      - TypeScript & JavaScript
+      - Next.js & Tailwind CSS
+      - Go (Golang)
+      - Laravel & PHP
+      - RESTful APIs & Backend Architecture
+      - PostgreSQL & MySQL
+      - Git Version Control & CI/CD
+      - Server Deployment & Linux Administration
+
+  - category: Creative Media & Multimedia Operations
+    skills:
+      - Media Broadcast & Live Streaming
+      - Event Documentation & Photography
+      - Video Editing & Post-Production
+      - Brand Identity Coordination
+
+# === Complete 54-Tool Engineering Ecosystem ===
+techStack:
+  title: Technologies & Tools
+  dailyDrivers:
+    - PostgreSQL
+    - Cloudflare
+    - Caddy
+    - Debian
+    - Git
+    - Linux
+    - Bruno
+    - Podman
+    - Tanstack Start
+    - TypeScript
+    - Tailwind CSS
+    - React
+    - Laravel
+    - MySQL
+  otherTools:
+    - CSS
+    - Cucumber
+    - Docker
+    - ExpressJS
+    - FastAPI
+    - Flask
+    - Flutter
+    - Gin
+    - GitHub Actions
+    - Go
+    - Google Cloud
+    - Goose
+    - Grafana
+    - Hono
+    - HTML
+    - Java
+    - JavaScript
+    - Joblib
+    - JUnit
+    - MinIO
+    - Monad
+    - Neon
+    - Networking
+    - Nginx
+    - OpenAPI
+    - OpenStreetMap
+    - Pandas
+    - PHP
+    - Postman
+    - Prometheus
+    - Python
+    - React Native
+    - Scikit-learn
+    - shadcn/ui
+    - Solidity
+    - Swagger
+    - TensorFlow
+    - Vercel
+    - Vue.js
+    - Wordpress

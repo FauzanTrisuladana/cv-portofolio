@@ -1,0 +1,93 @@
+# === Identity & Hero ===
+name: Muhammad Fauzan Putra Trisuladana
+headline: Technical Project Manager & Full-Stack Engineer
+badgeStatus: AVAILABLE FOR TECHNICAL PROJECT MANAGEMENT & ENGINEERING ROLES
+location: Nogotirto, Gamping, Sleman, D.I. Yogyakarta, Indonesia
+photoUrl: /fauzan-profil-cutout.png
+
+about: >-
+  Software Engineering Technology (TRPL) undergraduate at Universitas Gadjah Mada.
+  I lead cross-functional teams, architect resilient web systems, and ship
+  end-to-end products from legacy migrations to production.
+
+extendedPhilosophy:
+  - >-
+    As an engineering undergraduate at Universitas Gadjah Mada (UGM), my core
+    competence is anchored in Technical Project Management & Full-Stack
+    Engineering. I operate as a technical lead and system facilitator who
+    understands database design, infrastructure, and end-to-end product delivery.
+  - >-
+    With a T-shaped engineering mindset, I align complex software architecture,
+    stakeholders, and operational execution—coordinating development teams,
+    scoping sprint backlogs, and shipping reliable software on schedule.
+  - >-
+    From orchestrating modern stack migrations at Berbagi Bites Jogja to
+    governing multi-disciplinary student committees, I turn ambitious technical
+    requirements into structured, measurable outcomes.
+
+# === Quick-Proof Bar & Fast Facts ===
+fastFacts:
+  - label: Institution
+    value: Universitas Gadjah Mada (UGM)
+  - label: Degree
+    value: S.Tr.Kom (In Progress)
+  - label: Location
+    value: Sleman, D.I. Yogyakarta, Indonesia
+  - label: Core Focus
+    value: Technical Project Management & Full-Stack Systems
+
+quickProofItems:
+  - label: INSTITUTION
+    value: Universitas Gadjah Mada (TRPL)
+  - label: FOCUS
+    value: TPM, Architecture & Full-Stack
+  - label: LOCATION
+    value: Sleman, Yogyakarta, ID
+  - label: RECOGNITION
+    value: Gemastik 18 • Budaya Go 2025
+
+# === Social Channels ===
+socials:
+  - name: GitHub
+    url: https://github.com/FauzanTrisuladana
+    label: '@fratsia'
+  - name: LinkedIn
+    url: https://linkedin.com/in/fauzan-trisuladana
+    label: Muhammad Fauzan Trisuladana
+  - name: Instagram
+    url: https://instagram.com/fratsians
+    label: '@fratsians'
+  - name: Email
+    url: mailto:fauzantrisuladana@gmail.com
+    label: fauzantrisuladana@gmail.com
+  - name: WhatsApp
+    url: https://wa.me/6285712216860
+    label: '+62 857 1221 6860'
+
+# === Passions & Intellectual Interests ===
+hobbies:
+  - Grand Strategy Games (EU5, HoI4, CK2)
+  - 'City Planning & Business Tycoons (Cities: Skylines, Transport Fever, Railroad Corporation)'
+  - 'Battle & Tactical Strategy (Mount & Blade: Warband, Total War)'
+  - 'Reading: History, Politics, Law & Fantasy'
+  - Musical Instruments (Guitar & Bass)
+
+# === Featured Autobiography ===
+featuredAutobiography:
+  title: Perjalananku
+  volume: 'Volume 1: Early Memories to Primary School'
+  author: Muhammad Fauzan Putra Trisuladana
+  writtenYear: '2023'
+  writtenLocation: Yogyakarta, Indonesia
+  coverImageUrl: /autobiografi-buku-perjalananku-cover.jpg
+  googleDocsUrl: https://docs.google.com/document/d/1hwMs8E2k7LhGkTSHFH5Fv_c5hXmjwAgtXj0g_qEPjdQ/edit?usp=drivesdk
+  synopsis: >-
+    An intimate autobiographical account detailing my formative childhood
+    journey—from early years in Citeureup, Bogor to the transition and
+    completion of primary education at SDIT Alam Nurul Islam in Yogyakarta. It
+    captures foundational moments of family roots, the origin of the Trisuladana
+    name, and early life lessons that shaped my personal philosophy.
+  highlights:
+    - Comprehensive 200+ page personal memoir written with documentary rigor.
+    - Reflections on family heritage, neighborhood communities, and early friendship bonds.
+    - Includes original archival childhood photography and commemorative school yearbooks.
