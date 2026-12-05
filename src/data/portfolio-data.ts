@@ -26,7 +26,7 @@ export interface ExperienceItem {
   title: string
   role: string
   period: string
-  category: 'organization' | 'committee' | 'project' | 'creative'
+  category: 'organization' | 'committee' | 'project' | 'creative' | 'academic'
   logoUrl?: string
   summary: string
   responsibilities: string[]

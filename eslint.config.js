@@ -22,6 +22,8 @@ export default [
       'core-system-fe/**',
       'docs/**',
       'src/routeTree.gen.ts',
+      'Asprak Mobile/**',
+      'Asprak PTIIK/**',
     ],
   },
 ]

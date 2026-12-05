@@ -1,6 +1,6 @@
-# === Experience & Leadership (9 Entries) ===
+# === Experience & Leadership (11 Entries) ===
 experiences:
-  # --- Tab 1: Engineering & Organizational Leadership (#01 - #04) ---
+  # --- Tab 1: Engineering, Academic & Organizational Leadership (#01 - #06) ---
   - id: berbagi-bites-jogja
     indexCode: '#01'
     tabGroup: leadership
@@ -36,8 +36,65 @@ experiences:
     liveUrl: https://bbj.trisuladana.com
     repoUrl: https://github.com/FauzanTrisuladana
 
-  - id: kmtedi-sv-ugm
+  - id: asisten-praktikum-mobile-ugm
     indexCode: '#02'
+    tabGroup: leadership
+    slug: asisten-praktikum-mobile-ugm
+    title: Basic Mobile Application Programming Lab Work — SV UGM
+    role: Laboratory Teaching Assistant
+    period: Aug – Dec 2026
+    category: academic
+    logoUrl: /logos/ugm-logo.png
+    summary: >-
+      Assisted the course lecturer (Dr. Irkham Huda, S.Kom., M.Cs.) in
+      instructing weekly Android application development laboratory sessions for
+      25 Software Engineering Technology (TRPL) undergraduates, mentoring UI
+      architecture, navigation, and local database labs.
+    responsibilities:
+      - Assisted the lecturer during weekly hands-on Android Studio laboratory sessions for 25 TRPL students, guiding SDK/AVD setup, live code debugging, and mobile engineering workflows.
+      - Mentored practical modules covering XML styling, Options Menu, TabLayout & ViewPager2, BottomNavigationView & Fragments, RecyclerView adapters, Jetpack Compose declarative UI, and Room Database CRUD.
+      - Authored and maintained the official LaTeX laboratory report template repository (Template-Laprak-PPPB) with standardized SV UGM formatting, IEEE biblatex citations, and Kotlin/Java syntax highlighting.
+      - Evaluated weekly source code implementations, technical lab reports, app demonstration videos, and capstone progress reports across 10+ modules using structured multi-criteria rubrics.
+    technologies:
+      - Kotlin
+      - Android Studio
+      - Jetpack Compose
+      - Room Database
+      - XML & Material UI
+      - LaTeX
+      - Technical Mentorship
+    repoUrl: https://github.com/FauzanTrisuladana/Template-Laprak-PPPB
+
+  - id: asisten-praktikum-ptiik-ugm
+    indexCode: '#03'
+    tabGroup: leadership
+    slug: asisten-praktikum-ptiik-ugm
+    title: Information Technology and Computer Installation Lab Work — SV UGM
+    role: Laboratory Teaching Assistant
+    period: Aug – Dec 2026
+    category: academic
+    logoUrl: /logos/ugm-logo.png
+    summary: >-
+      Assisted the course lecturer (Dr.Eng. Ir. Ganjar Alfian, S.T., M.Eng.) in
+      delivering computer hardware assembly, UEFI/BIOS diagnostics, OS
+      virtualization, and disk-cloning laboratory sessions for 26 Software
+      Engineering Technology (TRPL) Class A2 undergraduates.
+    responsibilities:
+      - Assisted the lecturer in supervising weekly computer hardware and systems installation laboratory work for 26 TRPL Class A2 students, ensuring safe component handling and structured experimental procedures.
+      - Guided hands-on PC disassembly and reassembly (motherboard, LGA CPU socket, DDR RAM, SATA storage, PSU), POST fault-injection troubleshooting, and ASUS UEFI/BIOS firmware configuration.
+      - Facilitated OS virtualization labs using Oracle VM VirtualBox (Windows & Ubuntu Linux provisioning, disk partitioning, VDI storage allocation) and bare-metal/virtual disk-to-disk cloning with Clonezilla Live.
+      - Assessed weekly experimental reports, practical lab exams, and emerging-technology group presentations against academic citation (APA/IEEE) and technical reporting standards.
+    technologies:
+      - PC Hardware & UEFI/BIOS
+      - VirtualBox
+      - Ubuntu Linux
+      - Windows OS
+      - Clonezilla
+      - System Diagnostics
+      - Technical Mentorship
+
+  - id: kmtedi-sv-ugm
+    indexCode: '#04'
     tabGroup: leadership
     slug: anggota-kominfo-kmtedi-ugm
     title: KMTEDI SV UGM (Keluarga Mahasiswa Teknik Elektro dan Informatika)
@@ -61,7 +118,7 @@ experiences:
       - Creative Media
 
   - id: java-al-alim-sv-ugm
-    indexCode: '#03'
+    indexCode: '#05'
     tabGroup: leadership
     slug: anggota-visa-java-al-alim
     title: Jama'ah Vokasi Al-Alim (JAVA) SV UGM
@@ -86,7 +143,7 @@ experiences:
       - Program Scheduling
 
   - id: pemuda-nogotirto-5
-    indexCode: '#04'
+    indexCode: '#06'
     tabGroup: leadership
     slug: anggota-kepemudaan-pemuda-nogotirto-5
     title: Pemuda Nogotirto 5
@@ -106,9 +163,9 @@ experiences:
       - Event Operations
       - Community Engagement
 
-  # --- Tab 2: Creative Media, Music & Early Leadership (#05 - #09) ---
+  # --- Tab 2: Creative Media, Music & Early Leadership (#07 - #11) ---
   - id: band-tudeis
-    indexCode: '#05'
+    indexCode: '#07'
     tabGroup: creative
     slug: bassist-band-tudeis
     title: Band Tudeis
@@ -129,7 +186,7 @@ experiences:
       - Live Audio
 
   - id: lki-smada-2023
-    indexCode: '#06'
+    indexCode: '#08'
     tabGroup: creative
     slug: koordinator-dokumentasi-lki-2023
     title: Lomba Keagamaan Islam Smada 2023
@@ -153,7 +210,7 @@ experiences:
       - Visual Journalism
 
   - id: silakbar-2022
-    indexCode: '#07'
+    indexCode: '#09'
     tabGroup: creative
     slug: koordinator-media-silakbar-2022
     title: Silakbar 2022
@@ -176,7 +233,7 @@ experiences:
       - Digital Publishing
 
   - id: mpk-sman2-yogyakarta
-    indexCode: '#08'
+    indexCode: '#10'
     tabGroup: creative
     slug: anggota-komisi-e-mpk-sman-2-yogyakarta
     title: Musyawarah Perwakilan Kelas (MPK) SMAN 2 Yogyakarta
@@ -198,7 +255,7 @@ experiences:
       - Program Monitoring
 
   - id: kharisma-rohis-smada
-    indexCode: '#09'
+    indexCode: '#11'
     tabGroup: creative
     slug: anggota-media-dakwah-kharisma-rohis
     title: Kharisma (Rohis) SMAN 2 Yogyakarta

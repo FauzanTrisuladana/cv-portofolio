@@ -16,18 +16,23 @@ interface ExperienceTabOption {
 const EXPERIENCE_TABS: ExperienceTabOption[] = [
   {
     id: 'leadership',
-    label: 'Engineering & Organizational Leadership',
-    count: '04',
+    label: 'Engineering, Academic & Organizational Leadership',
+    count: String(
+      portfolioData.experiences.filter((e) => e.tabGroup === 'leadership')
+        .length,
+    ).padStart(2, '0'),
   },
   {
     id: 'creative',
     label: 'Creative Media, Music & Early Leadership',
-    count: '05',
+    count: String(
+      portfolioData.experiences.filter((e) => e.tabGroup === 'creative').length,
+    ).padStart(2, '0'),
   },
   {
     id: 'all',
     label: 'Complete Archive',
-    count: '09',
+    count: String(portfolioData.experiences.length).padStart(2, '0'),
   },
 ]
 
