@@ -47,6 +47,13 @@
   --status-done-fg: #4a4346;
   --status-done-border: #dcd5d8;
   --status-done-dot: #6b6465;
+
+  /* GitHub contribution heatmap tokens */
+  --contrib-0: #efe8e9;
+  --contrib-1: #9be9a8;
+  --contrib-2: #40c463;
+  --contrib-3: #30a14e;
+  --contrib-4: #216e39;
 }
 
 .dark {
@@ -89,6 +96,13 @@
   --status-done-fg: #cfc6c8;
   --status-done-border: #3d2c30;
   --status-done-dot: #a69b9d;
+
+  /* GitHub contribution heatmap tokens (Dark) */
+  --contrib-0: #1f191b;
+  --contrib-1: #0e4429;
+  --contrib-2: #006d32;
+  --contrib-3: #26a641;
+  --contrib-4: #39d353;
 }
 
 @theme inline {
@@ -133,6 +147,12 @@
   --color-status-done-fg: var(--status-done-fg);
   --color-status-done-border: var(--status-done-border);
   --color-status-done-dot: var(--status-done-dot);
+
+  --color-contrib-0: var(--contrib-0);
+  --color-contrib-1: var(--contrib-1);
+  --color-contrib-2: var(--contrib-2);
+  --color-contrib-3: var(--contrib-3);
+  --color-contrib-4: var(--contrib-4);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

@@ -2,12 +2,14 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import {
   Hero,
   ProjectsSection,
+  GithubContributions,
   ExperienceSection,
   TechStackSection,
   QuickInfoSection,
   ContactSection,
 } from '#/components/pages/portfolio'
 import type { ExperienceTab } from '#/components/pages/portfolio/experience-card'
+import { getGithubContributions } from '#/services/githubService'
 
 interface HomeSearch {
   tab?: ExperienceTab
@@ -30,12 +32,14 @@ export const Route = createFileRoute('/')({
       ...(ecosystem ? { ecosystem } : {}),
     }
   },
+  loader: () => getGithubContributions(),
   component: HomePage,
 })
 
 function HomePage() {
   const navigate = useNavigate()
   const search = Route.useSearch()
+  const githubContributions = Route.useLoaderData()
   const activeTab: ExperienceTab = search.tab ?? 'leadership'
   const isEcosystemExpanded = Boolean(search.ecosystem)
 
@@ -70,6 +74,9 @@ function HomePage() {
 
       {/* 01 / Selected Engineering & Delivery */}
       <ProjectsSection />
+
+      {/* 01.C / Live GitHub Contribution Graph */}
+      <GithubContributions data={githubContributions} />
 
       {/* 02 / Experience & Leadership */}
       <ExperienceSection activeTab={activeTab} onTabChange={handleTabChange} />
