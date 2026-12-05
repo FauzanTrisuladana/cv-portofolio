@@ -1,288 +1,303 @@
 import { Link } from '@tanstack/react-router'
 import type { ProjectItem } from '#/data/portfolio-data'
 import { portfolioData } from '#/data/portfolio-data'
-import { Card, CardHeader, CardContent } from '#/components/ui/card'
-import { Badge } from '#/components/ui/badge'
+import { Card } from '#/components/ui/card'
+import { Badge, ProjectStatusBadge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
+import { Tooltip } from '#/components/ui/tooltip'
 import { SectionHeader } from '#/components/shared/section-header'
-import { Github, Sparkles, ArrowUpRight, Radio } from 'lucide-react'
+import { ArrowUpRight, Github, Radio } from 'lucide-react'
 
-const STATUS_ORDER: Record<string, number> = {
-  Development: 1,
-  Live: 2,
-  Completed: 3,
-}
-
+// Tiered Projects Section: Tier 1 Flagship Case Studies + Tier 2 Secondary Builds Index
 export function ProjectsSection() {
-  const sortedProjects = [...portfolioData.projects].sort((a, b) => {
-    const orderA = STATUS_ORDER[a.status ?? 'Development'] ?? 99
-    const orderB = STATUS_ORDER[b.status ?? 'Development'] ?? 99
-    return orderA - orderB
-  })
+  const flagshipProjects = portfolioData.projects.filter(
+    (p) => p.tier === 'flagship',
+  )
+  const indexProjects = portfolioData.projects.filter((p) => p.tier === 'index')
 
   return (
-    <section id="projects" className="w-full py-16 border-t border-border/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="w-full py-16 lg:py-24">
+      <div className="editorial-container space-y-12">
         <SectionHeader
-          tag="Engineering &amp; System Architecture"
-          title="Featured Projects &amp; Software Delivery"
-          description="A curated gallery of software systems, web platforms, and mobile solutions engineered as Technical Project Manager and Full-Stack Developer."
+          indexLabel="01 / SELECTED ENGINEERING & DELIVERY"
+          title="Featured Systems & Case Studies"
+          description="Production platforms, telemetry pipelines, and organizational ledgers architected as Technical Project Manager and Full-Stack Engineer."
+          metaRight={`${String(portfolioData.projects.length).padStart(2, '0')} DOCUMENTED SYSTEMS`}
         />
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {sortedProjects.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} index={idx} />
+        {/* Tier 1: 4 Flagship Case Study Cards */}
+        <div className="space-y-8">
+          {flagshipProjects.map((project) => (
+            <FlagshipProjectCard key={project.id} project={project} />
           ))}
+        </div>
+
+        {/* Tier 2: Secondary Builds Index (Hairline Editorial Table) */}
+        <div className="pt-6 space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div className="inline-flex items-center gap-2">
+              <span className="size-1.5 bg-red shrink-0" />
+              <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground font-medium">
+                01.B / MORE SHIPPED SYSTEMS ({indexProjects.length})
+              </h3>
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground hidden sm:inline">
+              CLICK ROW FOR FULL DOSSIER
+            </span>
+          </div>
+
+          <div className="border-y border-border divide-y divide-border">
+            {indexProjects.map((project) => (
+              <CompactProjectRow key={project.id} project={project} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function getCategoryBadgeLabel(project: ProjectItem) {
-  if (project.id === 'presensi-kpri-bina-sejahtera') {
-    return 'Android & Web Dashboard'
-  }
-  if (project.id === 'deteksi-keramaian-ap-pmld') {
-    return 'Network Telemetry'
-  }
-  if (project.id === 'bbj-update-sistem') {
-    return 'Full-Stack Web Platform'
-  }
-  if (project.id === 'akuntansi-pemuda-nogotirto-5') {
-    return 'Financial Web App'
-  }
-  if (project.id === 'web-voting-lomba-nogotirto-5') {
-    return 'Real-Time Voting Web'
-  }
-  if (project.id === 'cerdas-cermat-proyektor-nogotirto') {
-    return 'Interactive Live Quiz'
-  }
-  if (project.id === 'akuntansi-koperasi-trisula') {
-    return 'Cooperative Web System'
-  }
-  if (project.id === 'trisula-link-shortener') {
-    return 'URL Shortener & Analytics'
-  }
-  if (project.category === 'iot' || project.category === 'network') {
-    return 'Network Telemetry'
-  }
-  if (project.category === 'mobile') return 'Mobile & Web'
-  return `${project.category} System`
-}
+function FlagshipProjectCard({ project }: { project: ProjectItem }) {
+  const displayTags = project.featuredTags ?? project.technologies.slice(0, 5)
+  const remainingCount = Math.max(
+    0,
+    project.technologies.length - displayTags.length,
+  )
+  const previewImage = project.gallery?.find((g) => g.type !== 'pdf')?.imageUrl
+  const captureCount = project.gallery?.length ?? 0
 
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: ProjectItem
-  index: number
-}) {
   return (
-    <Card className="h-full flex flex-col justify-between hover:border-red/40 hover:shadow-lg transition-all duration-300 group">
-      <CardHeader className="p-6 pb-4 space-y-4">
-        {/* Top Meta Row: Status & Category */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            {project.status === 'Live' && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live Platform
+    <Card className="overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Visual Column (7 cols): Mockup Frame + Mini Architecture Flow */}
+        <div className="lg:col-span-7 bg-secondary/40 bg-editorial-grid border-b lg:border-b-0 lg:border-r border-border p-4 sm:p-6 flex flex-col justify-between gap-4">
+          {/* Browser / Artifact Frame */}
+          <div className="rounded-md border border-border bg-card overflow-hidden">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-border bg-secondary/60">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                {project.code} // {project.categoryLabel}
               </span>
-            )}
-            {project.status === 'Development' && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                In Development
+              <span className="font-mono text-[11px] text-muted-foreground">
+                {captureCount} {captureCount === 1 ? 'capture' : 'captures'}
               </span>
-            )}
-            {project.status === 'Completed' && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                <Sparkles className="size-3" />
-                Completed
-              </span>
-            )}
-          </div>
-
-          <Badge variant="outline" className="text-[11px] font-sans">
-            {getCategoryBadgeLabel(project)}
-          </Badge>
-        </div>
-
-        {/* Project Title & Role */}
-        <div className="space-y-1.5">
-          <span className="text-[11px] font-mono text-muted-foreground block">
-            PROJ-0{index + 1} • {project.period}
-          </span>
-          <Link
-            to="/proyek/$slug"
-            params={{ slug: project.slug }}
-            className="group/title block"
-          >
-            <h3 className="font-sans font-bold text-lg text-foreground group-hover/title:text-red transition-colors leading-snug">
-              {project.title}
-            </h3>
-          </Link>
-          <div className="flex items-center gap-2 text-xs font-sans text-muted-foreground pt-0.5">
-            <span className="font-semibold text-foreground/90">Role:</span>
-            <Badge variant="redSoft" className="text-[11px]">
-              {project.role}
-            </Badge>
-          </div>
-        </div>
-
-        {/* Executive Summary */}
-        <p className="font-serif text-sm text-muted-foreground leading-relaxed">
-          {project.summary}
-        </p>
-      </CardHeader>
-
-      <CardContent className="p-6 pt-0 space-y-5">
-        {/* Tech Stack Pills */}
-        <div className="space-y-2 pt-3 border-t border-border/70">
-          <span className="text-[11px] font-sans font-semibold text-muted-foreground uppercase tracking-wider block">
-            Tech Architecture
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {project.technologies.map((tech) => (
-              <Badge
-                key={tech}
-                variant="pill"
-                className="text-[11px] font-sans py-0.5 px-2 text-muted-foreground"
+            </div>
+            {previewImage ? (
+              <Link
+                to="/proyek/$slug"
+                params={{ slug: project.slug }}
+                className="block aspect-video w-full overflow-hidden bg-secondary/30 group"
               >
-                {tech}
-              </Badge>
-            ))}
+                <img
+                  src={encodeURI(previewImage)}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transition-none"
+                  loading="lazy"
+                />
+              </Link>
+            ) : (
+              <div className="aspect-video w-full flex items-center justify-center font-mono text-xs text-muted-foreground">
+                ARCHITECTURE ARTIFACT SLOT
+              </div>
+            )}
           </div>
+
+          {/* Mini System Architecture Flow */}
+          {project.architectureNodes &&
+            project.architectureNodes.length > 0 && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {project.architectureNodes.map((node, idx) => (
+                  <div
+                    key={node.layer}
+                    className="rounded border border-border bg-card px-2.5 py-2 space-y-0.5"
+                  >
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-red block">
+                      0{idx + 1} {node.layer}
+                    </span>
+                    <span className="font-mono text-[11px] text-foreground block truncate">
+                      {node.detail}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
         </div>
 
-        {/* Action Buttons: Live URL, System Design, Repositories */}
-        <div className="pt-2 flex flex-wrap items-center gap-2">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 min-w-[120px]"
-            >
-              <Button
-                size="sm"
-                className="w-full text-xs font-sans gap-1.5 shadow-xs"
+        {/* Right Spec Sheet Column (5 cols) */}
+        <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="space-y-4">
+            {/* Code, Period & Status */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <span className="font-semibold text-red whitespace-nowrap">
+                  {project.code}
+                </span>
+                <span className="text-muted-foreground">&bull;</span>
+                <span className="text-muted-foreground whitespace-nowrap">
+                  {project.period}
+                </span>
+              </div>
+              <ProjectStatusBadge status={project.status} />
+            </div>
+
+            {/* Title & Role */}
+            <div className="space-y-1.5">
+              <Link
+                to="/proyek/$slug"
+                params={{ slug: project.slug }}
+                className="group/title block"
               >
-                <span>Live Demo</span>
+                <h3 className="font-sans font-bold text-xl sm:text-2xl text-foreground group-hover/title:text-red transition-colors leading-snug">
+                  {project.title}
+                </h3>
+              </Link>
+              <p className="font-mono text-xs text-muted-foreground">
+                ROLE:{' '}
+                <span className="text-foreground font-medium">
+                  {project.role}
+                </span>
+              </p>
+            </div>
+
+            {/* Grounded Summary */}
+            <p className="font-sans text-sm text-muted-foreground leading-relaxed">
+              {project.summary}
+            </p>
+
+            {/* Max 5 Tech Tags + Overflow Counter */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              {displayTags.map((tech) => (
+                <Badge key={tech} variant="tech">
+                  {tech}
+                </Badge>
+              ))}
+              {remainingCount > 0 && (
+                <Badge variant="mono">+{remainingCount} more</Badge>
+              )}
+            </div>
+          </div>
+
+          {/* Actions Footer */}
+          <div className="pt-4 border-t border-border flex flex-wrap items-center gap-2">
+            <Link to="/proyek/$slug" params={{ slug: project.slug }}>
+              <Button variant="default" size="sm" className="gap-1.5">
+                <span>
+                  Case Study ({captureCount}{' '}
+                  {captureCount === 1 ? 'capture' : 'captures'})
+                </span>
                 <ArrowUpRight className="size-3.5" />
               </Button>
-            </a>
-          )}
+            </Link>
 
-          {project.adminUrl && (
-            <a
-              href={project.adminUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 min-w-[120px]"
-            >
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-full text-xs font-sans gap-1.5"
-              >
-                <span>Admin Panel</span>
-                <ArrowUpRight className="size-3.5 opacity-70" />
-              </Button>
-            </a>
-          )}
-
-          {project.systemDesignUrl && (
-            <a
-              href={project.systemDesignUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 min-w-[120px]"
-            >
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-full text-xs font-sans gap-1.5"
-              >
-                <Radio className="size-3 text-red" />
-                <span>System Design</span>
-              </Button>
-            </a>
-          )}
-
-          {/* Dual Repos (FE & BE) or Single Repo */}
-          {project.feRepoUrl && project.beRepoUrl ? (
-            <div className="flex items-center gap-1.5 w-full">
+            {project.systemDesignUrl && (
               <a
-                href={project.feRepoUrl}
+                href={project.systemDesignUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1"
               >
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-full text-[11px] font-sans gap-1"
-                >
-                  <Github className="size-3" />
-                  <span>Frontend</span>
+                <Button variant="outline" size="sm" className="gap-1.5">
+                  <Radio className="size-3.5 text-red" />
+                  <span>System Design</span>
                 </Button>
               </a>
+            )}
+
+            {project.liveUrl && (
               <a
-                href={project.beRepoUrl}
+                href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1"
               >
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-full text-[11px] font-sans gap-1"
-                >
-                  <Github className="size-3" />
-                  <span>Backend</span>
+                <Button variant="outline" size="sm" className="gap-1.5">
+                  <span>Live Demo</span>
+                  <ArrowUpRight className="size-3.5 text-muted-foreground" />
                 </Button>
               </a>
-            </div>
-          ) : project.repoUrl ? (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={project.liveUrl ? '' : 'w-full'}
-            >
-              <Button
-                size="sm"
-                variant="outline"
-                className="text-xs font-sans gap-1.5"
-              >
-                <Github className="size-3.5" />
-                <span>Repository</span>
-              </Button>
-            </a>
-          ) : null}
+            )}
+
+            {project.repoUrl && (
+              <Tooltip content="Open GitHub repository" side="top">
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-8 w-8"
+                    aria-label={`Open ${project.title} GitHub repository`}
+                  >
+                    <Github className="size-3.5" />
+                  </Button>
+                </a>
+              </Tooltip>
+            )}
+          </div>
         </div>
+      </div>
+    </Card>
+  )
+}
 
-        {/* Case Study & Gallery Link */}
-        <div className="pt-3 border-t border-border/70 flex items-center justify-between">
+function CompactProjectRow({ project }: { project: ProjectItem }) {
+  const topTech = project.technologies.slice(0, 3)
+  const extraTech = Math.max(0, project.technologies.length - topTech.length)
+
+  return (
+    <div className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center group hover:bg-secondary/30 transition-colors px-2 -mx-2 rounded">
+      {/* Code & Period */}
+      <div className="lg:col-span-2 flex items-center lg:flex-col lg:items-start gap-2 lg:gap-0.5">
+        <span className="font-mono text-xs font-semibold text-red whitespace-nowrap">
+          {project.code}
+        </span>
+        <span className="font-mono text-[11px] text-muted-foreground whitespace-nowrap">
+          {project.period}
+        </span>
+      </div>
+
+      {/* Title, Category & Role */}
+      <div className="lg:col-span-5 space-y-1">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/proyek/$slug"
             params={{ slug: project.slug }}
-            className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-red hover:underline group-hover:translate-x-0.5 transition-transform"
+            className="font-sans font-bold text-base text-foreground group-hover:text-red transition-colors"
           >
-            <span>View Case Study &amp; Gallery</span>
-            <ArrowUpRight className="size-3.5" />
+            {project.title}
           </Link>
-
-          {project.gallery && project.gallery.length > 0 && (
-            <span className="text-[11px] font-sans text-muted-foreground font-mono">
-              {project.gallery.length} captures
-            </span>
-          )}
+          <Badge variant="mono">{project.categoryLabel}</Badge>
         </div>
-      </CardContent>
-    </Card>
+        <p className="font-mono text-xs text-muted-foreground">
+          {project.role}
+        </p>
+      </div>
+
+      {/* Top Tech Tags */}
+      <div className="lg:col-span-3 flex flex-wrap items-center gap-1.5">
+        {topTech.map((tech) => (
+          <Badge key={tech} variant="tech">
+            {tech}
+          </Badge>
+        ))}
+        {extraTech > 0 && <Badge variant="mono">+{extraTech}</Badge>}
+      </div>
+
+      {/* Status & Links */}
+      <div className="lg:col-span-2 flex items-center justify-between lg:justify-end gap-2">
+        <ProjectStatusBadge status={project.status} />
+        <Tooltip content={`Open ${project.code} case study`} side="top">
+          <Link to="/proyek/$slug" params={{ slug: project.slug }}>
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-8 w-8"
+              aria-label={`Open ${project.title} case study`}
+            >
+              <ArrowUpRight className="size-3.5" />
+            </Button>
+          </Link>
+        </Tooltip>
+      </div>
+    </div>
   )
 }

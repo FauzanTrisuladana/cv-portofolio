@@ -1,16 +1,14 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { getExperienceBySlug } from '#/data/portfolio-data'
+import { getExperienceBySlug, portfolioData } from '#/data/portfolio-data'
 import type { ExperienceItem } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
 import { Badge } from '#/components/ui/badge'
-import { Card, CardContent } from '#/components/ui/card'
 import {
   ArrowLeft,
+  ArrowRight,
+  Briefcase,
   ExternalLink,
   Github,
-  Calendar,
-  Briefcase,
-  CheckCircle2,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/pengalaman/$slug')({
@@ -26,139 +24,184 @@ export const Route = createFileRoute('/pengalaman/$slug')({
 
 function ExperienceDetailPage() {
   const experience = Route.useLoaderData()
+  const currentIdx = portfolioData.experiences.findIndex(
+    (e) => e.slug === experience.slug,
+  )
+  const prevExp =
+    currentIdx > 0 ? portfolioData.experiences[currentIdx - 1] : null
+  const nextExp =
+    currentIdx >= 0 && currentIdx < portfolioData.experiences.length - 1
+      ? portfolioData.experiences[currentIdx + 1]
+      : null
 
   return (
     <div className="w-full py-10 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Back Link */}
-        <div>
+      <div className="editorial-container space-y-12">
+        {/* Editorial Breadcrumb Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-border">
           <Link to="/">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="gap-2 text-muted-foreground hover:text-foreground"
-            >
+            <Button variant="ghost" size="sm" className="gap-2 px-0">
               <ArrowLeft className="size-4" />
-              <span>Back to Portfolio Overview</span>
+              <span>Back to Portfolio Index</span>
             </Button>
           </Link>
+          <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            EXPERIENCE DOSSIER // {experience.indexCode}
+          </span>
         </div>
 
-        {/* Case Study Header Card */}
-        <Card className="border-2 border-border/80 p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
-            <div className="flex items-start gap-4">
-              {/* Organization Logo */}
-              <div className="w-16 h-16 rounded-2xl bg-secondary border border-border p-2.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
-                {experience.logoUrl ? (
-                  <img
-                    src={experience.logoUrl}
-                    alt={`${experience.title} Logo`}
-                    className="w-full h-full object-contain"
-                  />
-                ) : (
-                  <Briefcase className="size-7 text-red" />
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="redSoft" className="capitalize">
-                    {experience.category}
-                  </Badge>
-                  <span className="text-xs font-sans text-muted-foreground flex items-center gap-1">
-                    <Calendar className="size-3 text-red" />
-                    {experience.period}
-                  </span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-sans text-foreground">
-                  {experience.title}
-                </h1>
-                <p className="text-base sm:text-lg font-sans font-medium text-red">
-                  {experience.role}
-                </p>
-              </div>
-            </div>
+        {/* Header Monograph */}
+        <div className="flex flex-col sm:flex-row items-start gap-6">
+          <div className="size-16 rounded-lg border border-border bg-card p-2.5 flex items-center justify-center shrink-0 overflow-hidden">
+            {experience.logoUrl ? (
+              <img
+                src={experience.logoUrl}
+                alt={`${experience.title} Logo`}
+                className="w-full h-full object-contain"
+              />
+            ) : (
+              <Briefcase className="size-7 text-red" />
+            )}
           </div>
 
-          <p className="font-serif text-base sm:text-lg text-muted-foreground leading-relaxed pt-2 border-t border-border/80">
-            {experience.summary}
-          </p>
-
-          {/* Action Links */}
-          {(experience.liveUrl || experience.repoUrl) && (
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              {experience.liveUrl && (
-                <a
-                  href={experience.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button variant="candFill" size="sm" className="gap-2">
-                    <ExternalLink className="size-4" />
-                    <span>Live Demonstration</span>
-                  </Button>
-                </a>
-              )}
-              {experience.repoUrl && (
-                <a
-                  href={experience.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button variant="outline" size="sm" className="gap-2">
-                    <Github className="size-4" />
-                    <span>GitHub Repository</span>
-                  </Button>
-                </a>
-              )}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="redSoft" className="capitalize">
+                {experience.category}
+              </Badge>
+              <Badge variant="mono">{experience.period}</Badge>
             </div>
-          )}
-        </Card>
 
-        {/* Key Responsibilities & Contributions */}
-        <div className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold font-sans text-foreground flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-red" />
-            <span>Key Contributions &amp; Strategic Impact</span>
-          </h2>
-          <Card>
-            <CardContent className="p-6 sm:p-8">
-              <ul className="space-y-4">
-                {experience.responsibilities.map((resp: string, i: number) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="size-5 text-red shrink-0 mt-0.5" />
-                    <span className="font-serif text-sm sm:text-base text-muted-foreground leading-relaxed">
-                      {resp}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+            <h1 className="text-3xl sm:text-4xl font-extrabold font-sans tracking-[-0.03em] text-foreground leading-[1.1]">
+              {experience.title}
+            </h1>
+
+            <p className="font-sans text-base sm:text-lg font-semibold text-red">
+              {experience.role}
+            </p>
+
+            <p className="font-serif text-base text-muted-foreground leading-relaxed max-w-3xl pt-1">
+              {experience.summary}
+            </p>
+
+            {(experience.liveUrl || experience.repoUrl) && (
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {experience.liveUrl && (
+                  <a
+                    href={experience.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button variant="default" size="sm" className="gap-2">
+                      <span>Open Live Platform</span>
+                      <ExternalLink className="size-3.5" />
+                    </Button>
+                  </a>
+                )}
+                {experience.repoUrl && (
+                  <a
+                    href={experience.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button variant="outline" size="sm" className="gap-2">
+                      <Github className="size-3.5" />
+                      <span>GitHub Repository</span>
+                    </Button>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Complete Technology Stack */}
-        <div className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold font-sans text-foreground flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-red" />
-            <span>Technologies &amp; Domain Tooling</span>
-          </h2>
-          <Card>
-            <CardContent className="p-6">
-              <div className="flex flex-wrap gap-2">
-                {experience.technologies.map((tech: string) => (
-                  <Badge
-                    key={tech}
-                    variant="pill"
-                    className="text-xs sm:text-sm font-sans py-1.5 px-3.5 border-border/80"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+        {/* 3-Cell Hairline Metadata Strip */}
+        <div className="border-y border-border grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
+          <div className="py-4 sm:px-5 first:sm:pl-0">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
+              INDEX CODE
+            </span>
+            <span className="font-mono text-sm font-semibold text-red mt-1 block">
+              {experience.indexCode}
+            </span>
+          </div>
+          <div className="py-4 sm:px-5">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
+              TENURE
+            </span>
+            <span className="font-mono text-sm font-medium text-foreground mt-1 block">
+              {experience.period}
+            </span>
+          </div>
+          <div className="py-4 sm:px-5 last:sm:pr-0">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
+              DOMAIN
+            </span>
+            <span className="font-sans text-sm font-semibold text-foreground capitalize mt-1 block">
+              {experience.category}
+            </span>
+          </div>
+        </div>
+
+        {/* Responsibilities & Tooling */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-8 space-y-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
+              01 / KEY CONTRIBUTIONS &amp; STRATEGIC IMPACT
+            </span>
+            <ol className="border-y border-border divide-y divide-border">
+              {experience.responsibilities.map((resp, idx) => (
+                <li key={idx} className="py-4 flex items-start gap-4">
+                  <span className="font-mono text-xs font-semibold text-red shrink-0 pt-0.5">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-sans text-sm sm:text-base text-foreground/90 leading-relaxed">
+                    {resp}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="lg:col-span-4 space-y-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
+              02 / TECHNOLOGIES &amp; TOOLING
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {experience.technologies.map((tech) => (
+                <Badge key={tech} variant="tech">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Previous / Next Experience Paginator */}
+        <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          {prevExp ? (
+            <Link to="/pengalaman/$slug" params={{ slug: prevExp.slug }}>
+              <Button variant="outline" size="default" className="gap-2">
+                <ArrowLeft className="size-4" />
+                <span>
+                  {prevExp.indexCode}: {prevExp.title}
+                </span>
+              </Button>
+            </Link>
+          ) : (
+            <div />
+          )}
+
+          {nextExp && (
+            <Link to="/pengalaman/$slug" params={{ slug: nextExp.slug }}>
+              <Button variant="outline" size="default" className="gap-2">
+                <span>
+                  {nextExp.indexCode}: {nextExp.title}
+                </span>
+                <ArrowRight className="size-4" />
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
     </div>

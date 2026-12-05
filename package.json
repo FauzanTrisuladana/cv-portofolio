@@ -11,6 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint",
+    "fix": "prettier --write . && eslint --fix",
     "format": "prettier --write . && eslint --fix",
     "check": "prettier --check ."
   },

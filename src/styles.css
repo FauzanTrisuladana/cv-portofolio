@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @import 'tw-animate-css';
@@ -32,7 +32,21 @@
   --border: #eddfe1;
   --input: #eddfe1;
   --ring: #b32635;
-  --radius: 1rem;
+  --radius: 0.5rem;
+
+  /* Status tokens (WCAG AA) */
+  --status-live-bg: #eaf6ef;
+  --status-live-fg: #17663a;
+  --status-live-border: #bfe3cd;
+  --status-live-dot: #1d8348;
+  --status-dev-bg: #fef4e6;
+  --status-dev-fg: #8a4b08;
+  --status-dev-border: #f5d6a7;
+  --status-dev-dot: #c87012;
+  --status-done-bg: #f1eff2;
+  --status-done-fg: #4a4346;
+  --status-done-border: #dcd5d8;
+  --status-done-dot: #6b6465;
 }
 
 .dark {
@@ -61,12 +75,27 @@
   --border: #332326;
   --input: #332326;
   --ring: #d13647;
+
+  /* Status tokens (WCAG AA Dark) */
+  --status-live-bg: #11261b;
+  --status-live-fg: #8ce0ad;
+  --status-live-border: #1f4731;
+  --status-live-dot: #34d399;
+  --status-dev-bg: #291c0d;
+  --status-dev-fg: #fcd38d;
+  --status-dev-border: #4d3316;
+  --status-dev-dot: #f59e0b;
+  --status-done-bg: #241c1e;
+  --status-done-fg: #cfc6c8;
+  --status-done-border: #3d2c30;
+  --status-done-dot: #a69b9d;
 }
 
 @theme inline {
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Plus Jakarta Sans', 'Poppins', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Lora', Georgia, serif;
-  --font-inter: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -92,12 +121,65 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 3px);
+  --color-status-live-bg: var(--status-live-bg);
+  --color-status-live-fg: var(--status-live-fg);
+  --color-status-live-border: var(--status-live-border);
+  --color-status-live-dot: var(--status-live-dot);
+  --color-status-dev-bg: var(--status-dev-bg);
+  --color-status-dev-fg: var(--status-dev-fg);
+  --color-status-dev-border: var(--status-dev-border);
+  --color-status-dev-dot: var(--status-dev-dot);
+  --color-status-done-bg: var(--status-done-bg);
+  --color-status-done-fg: var(--status-done-fg);
+  --color-status-done-border: var(--status-done-border);
+  --color-status-done-dot: var(--status-done-dot);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-full: 9999px;
+}
+
+/* Editorial 1200px container (120px side margins on 1440px, 20px on 390px) */
+.editorial-container {
+  width: 100%;
+  max-width: 75rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .editorial-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .editorial-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Subtle 1px architectural grid backdrop */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 65%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 65%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
 }
 
 html,

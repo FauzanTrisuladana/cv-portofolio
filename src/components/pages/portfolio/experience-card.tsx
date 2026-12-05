@@ -1,148 +1,196 @@
 import { Link } from '@tanstack/react-router'
 import { portfolioData } from '#/data/portfolio-data'
 import type { ExperienceItem } from '#/data/portfolio-data'
-import { Card, CardContent } from '#/components/ui/card'
 import { Badge } from '#/components/ui/badge'
-import { SectionHeader } from '#/components/shared/section-header'
-import { ArrowUpRight, Calendar, Briefcase } from 'lucide-react'
+import { Button } from '#/components/ui/button'
+import { ArrowUpRight, Briefcase } from 'lucide-react'
 
-export function ExperienceSection() {
+export type ExperienceTab = 'leadership' | 'creative' | 'all'
+
+interface ExperienceTabOption {
+  id: ExperienceTab
+  label: string
+  count: string
+}
+
+const EXPERIENCE_TABS: ExperienceTabOption[] = [
+  {
+    id: 'leadership',
+    label: 'Engineering & Organizational Leadership',
+    count: '04',
+  },
+  {
+    id: 'creative',
+    label: 'Creative Media, Music & Early Leadership',
+    count: '05',
+  },
+  {
+    id: 'all',
+    label: 'Complete Archive',
+    count: '09',
+  },
+]
+
+interface ExperienceSectionProps {
+  activeTab: ExperienceTab
+  onTabChange: (tab: ExperienceTab) => void
+}
+
+// Asymmetrical sticky split: 30% sticky header + tabs / 70% hairline index rows
+export function ExperienceSection({
+  activeTab,
+  onTabChange,
+}: ExperienceSectionProps) {
+  const filteredExperiences =
+    activeTab === 'all'
+      ? portfolioData.experiences
+      : portfolioData.experiences.filter((exp) => exp.tabGroup === activeTab)
+
   return (
-    <section id="experience" className="w-full py-16 border-t border-border/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          tag="Curriculum Vitae"
-          title="Experience &amp; Leadership"
-          description="Track record of engineering roles, student government governance, multimedia broadcast coordination, and community service."
-        />
+    <section
+      id="experience"
+      className="w-full py-16 lg:py-24 border-t border-border"
+    >
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Sticky Column (4 cols / ~33%) */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2">
+                <span className="size-1.5 bg-red shrink-0" />
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-red font-medium">
+                  02 / EXPERIENCE &amp; LEADERSHIP
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold font-sans tracking-[-0.02em] text-foreground leading-[1.15]">
+                Engineering &amp; Organizational Track Record
+              </h2>
+              <p className="text-sm text-muted-foreground font-sans leading-relaxed">
+                Technical project management, student government oversight,
+                multimedia broadcast coordination, and ensemble leadership.
+              </p>
+            </div>
 
-        {/* Experience Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {portfolioData.experiences.map((exp, index) => (
-            <ExperienceCardItem key={exp.id} item={exp} index={index} />
-          ))}
+            {/* Filter Tabs */}
+            <div
+              role="tablist"
+              aria-label="Experience categories"
+              className="border-y border-border divide-y divide-border"
+            >
+              {EXPERIENCE_TABS.map((tab) => {
+                const isActive = activeTab === tab.id
+                return (
+                  <Button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    variant="ghost"
+                    onClick={() => onTabChange(tab.id)}
+                    className={`w-full justify-between rounded-none px-3 py-3 h-auto text-left font-sans text-xs sm:text-sm ${
+                      isActive
+                        ? 'bg-red-soft text-red-soft-foreground font-semibold'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    <span className="pr-2 whitespace-normal leading-snug">
+                      {tab.label}
+                    </span>
+                    <span className="font-mono text-xs shrink-0">
+                      {tab.count}
+                    </span>
+                  </Button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Right Column (8 cols / ~67%): Hairline-Separated Index List */}
+          <div className="lg:col-span-8 border-y border-border divide-y divide-border">
+            {filteredExperiences.map((exp) => (
+              <ExperienceIndexRow key={exp.id} item={exp} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function ExperienceCardItem({
-  item,
-  index,
-}: {
-  item: ExperienceItem
-  index: number
-}) {
+function ExperienceIndexRow({ item }: { item: ExperienceItem }) {
   return (
-    <Card className="h-full flex flex-col justify-between hover:border-red/40 hover:shadow-md transition-all duration-300 group">
-      <CardContent className="p-6 space-y-5 flex-1 flex flex-col justify-between">
-        <div className="space-y-4">
-          {/* Header Row: Logo & Period */}
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-start gap-3 flex-1 min-w-0">
-              {/* Organization Logo Container */}
-              <Link
-                to="/pengalaman/$slug"
-                params={{ slug: item.slug }}
-                className="shrink-0 mt-0.5"
-                title={`View ${item.title} details`}
-              >
-                <div className="w-12 h-12 rounded-xl bg-secondary/80 border border-border flex items-center justify-center p-2 group-hover:scale-105 transition-transform overflow-hidden">
-                  {item.logoUrl ? (
-                    <img
-                      src={item.logoUrl}
-                      alt={`${item.title} Logo`}
-                      className="w-full h-full object-contain"
-                    />
-                  ) : (
-                    <Briefcase className="size-5 text-red" />
-                  )}
-                </div>
-              </Link>
+    <div className="py-6 flex flex-col sm:flex-row gap-5 items-start group">
+      {/* Monochrome-at-rest Organization Logo Slot */}
+      <Link
+        to="/pengalaman/$slug"
+        params={{ slug: item.slug }}
+        className="shrink-0"
+        title={`View ${item.title} dossier`}
+      >
+        <div className="size-12 rounded-md border border-border bg-card p-2 flex items-center justify-center overflow-hidden">
+          {item.logoUrl ? (
+            <img
+              src={item.logoUrl}
+              alt={`${item.title} Logo`}
+              className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-200 motion-reduce:transition-none"
+              loading="lazy"
+            />
+          ) : (
+            <Briefcase className="size-5 text-red" />
+          )}
+        </div>
+      </Link>
 
-              <div className="flex-1 min-w-0">
-                <span className="text-[11px] font-sans font-mono text-muted-foreground uppercase tracking-wider block">
-                  #{String(index + 1).padStart(2, '0')}
-                </span>
-                <Link
-                  to="/pengalaman/$slug"
-                  params={{ slug: item.slug }}
-                  className="group/title block"
-                >
-                  <h3 className="font-sans font-bold text-lg text-foreground group-hover/title:text-red transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-                </Link>
-
-                {/* Period Badge for Mobile (under organization name) */}
-                <div className="mt-2 sm:hidden">
-                  <Badge
-                    variant="redSoft"
-                    className="text-[11px] font-sans w-fit"
-                  >
-                    <Calendar className="size-3 mr-1" />
-                    {item.period}
-                  </Badge>
-                </div>
-              </div>
-            </div>
-
-            {/* Period Badge for Desktop */}
-            <Badge
-              variant="redSoft"
-              className="hidden sm:inline-flex shrink-0 text-[11px] font-sans"
+      {/* Main Content */}
+      <div className="flex-1 min-w-0 space-y-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div className="flex items-baseline gap-2.5 min-w-0">
+            <span className="font-mono text-xs font-semibold text-red shrink-0">
+              {item.indexCode}
+            </span>
+            <Link
+              to="/pengalaman/$slug"
+              params={{ slug: item.slug }}
+              className="font-sans font-bold text-lg text-foreground group-hover:text-red transition-colors leading-snug"
             >
-              <Calendar className="size-3 mr-1" />
-              {item.period}
-            </Badge>
+              {item.title}
+            </Link>
           </div>
-
-          {/* Role Title */}
-          <div className="pt-1">
-            <p className="text-sm font-sans font-semibold text-foreground/90">
-              {item.role}
-            </p>
-          </div>
-
-          {/* Executive Summary */}
-          <p className="font-serif text-sm text-muted-foreground leading-relaxed line-clamp-3">
-            {item.summary}
-          </p>
+          <span className="font-mono text-xs text-muted-foreground shrink-0">
+            {item.period}
+          </span>
         </div>
 
-        {/* Footer: Tech Stack Pills & Detail Case Study Link */}
-        <div className="space-y-4 pt-4 border-t border-border/70">
-          <div className="flex flex-wrap gap-1.5">
+        <p className="font-sans text-sm font-medium text-foreground/90">
+          {item.role}
+        </p>
+
+        <p className="font-sans text-sm text-muted-foreground leading-relaxed line-clamp-2">
+          {item.summary}
+        </p>
+
+        <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
             {item.technologies.slice(0, 4).map((tech) => (
-              <Badge
-                key={tech}
-                variant="pill"
-                className="text-[11px] font-sans py-0.5 px-2 text-muted-foreground"
-              >
+              <Badge key={tech} variant="tech">
                 {tech}
               </Badge>
             ))}
             {item.technologies.length > 4 && (
-              <Badge
-                variant="outline"
-                className="text-[10px] font-sans py-0.5 px-1.5"
-              >
-                +{item.technologies.length - 4} more
-              </Badge>
+              <Badge variant="mono">+{item.technologies.length - 4}</Badge>
             )}
           </div>
 
           <Link
             to="/pengalaman/$slug"
             params={{ slug: item.slug }}
-            className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-red hover:underline group-hover:translate-x-0.5 transition-transform"
+            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-red hover:underline shrink-0"
           >
-            <span>View Full Case Study</span>
+            <span>View Case Study</span>
             <ArrowUpRight className="size-3.5" />
           </Link>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

@@ -1,70 +1,117 @@
 import { portfolioData } from '#/data/portfolio-data'
-import { Card } from '#/components/ui/card'
+import { Button } from '#/components/ui/button'
+import { Badge } from '#/components/ui/badge'
 import { TechIcon } from '#/components/shared/tech-icon'
+import { ArrowRight, ChevronUp } from 'lucide-react'
 
-export function TechStackCard() {
-  const { techStack } = portfolioData
+interface TechStackCardProps {
+  isExpanded: boolean
+  onToggleExpand: () => void
+}
+
+// Expandable full 54-tool engineering ecosystem & creative media stack
+export function TechStackCard({
+  isExpanded,
+  onToggleExpand,
+}: TechStackCardProps) {
+  const { techStack, skills } = portfolioData
   const totalCount = techStack.dailyDrivers.length + techStack.otherTools.length
 
   return (
-    <Card id="technologies" className="overflow-hidden p-6 sm:p-8 space-y-7">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border/60">
-        <div>
-          <span className="text-xs font-sans uppercase font-bold tracking-wider text-muted-foreground block">
-            {techStack.title}
-          </span>
-        </div>
-        <span className="text-xs font-sans text-muted-foreground font-medium">
-          {totalCount} tools &amp; technologies
+    <div id="technologies" className="w-full">
+      <Button
+        type="button"
+        variant="ghost"
+        aria-expanded={isExpanded}
+        onClick={onToggleExpand}
+        className="w-full justify-between rounded-none border-b border-border py-4 px-2 h-auto hover:bg-secondary/50 text-left"
+      >
+        <span className="font-mono text-xs sm:text-sm text-foreground font-medium whitespace-normal">
+          Explore complete {totalCount}-tool engineering ecosystem &amp;
+          creative media stack
         </span>
-      </div>
+        {isExpanded ? (
+          <ChevronUp className="size-4 text-red shrink-0" />
+        ) : (
+          <ArrowRight className="size-4 text-red shrink-0" />
+        )}
+      </Button>
 
-      {/* 1. Core Stack / Daily Drivers */}
-      <div className="space-y-3.5">
-        <span className="text-[11px] font-sans uppercase font-bold tracking-wider text-muted-foreground block">
-          Core Stack / Daily Drivers
-        </span>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3">
-          {techStack.dailyDrivers.map((item) => (
-            <div
-              key={item.name}
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-border/80 bg-card text-foreground shadow-2xs hover:border-red/40 hover:bg-secondary/40 transition-all group cursor-default"
-            >
-              <TechIcon
-                name={item.name}
-                className="size-4.5 text-foreground shrink-0 group-hover:scale-110 group-hover:text-red transition-all"
-              />
-              <span className="text-xs sm:text-sm font-medium font-sans text-foreground truncate">
-                {item.name}
+      {isExpanded && (
+        <div className="pt-8 space-y-10">
+          {/* 1. Daily Drivers */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold">
+                Core Stack / Daily Drivers ({techStack.dailyDrivers.length})
+              </span>
+              <span className="font-mono text-[11px] text-muted-foreground">
+                PRIMARY PRODUCTION TOOLING
               </span>
             </div>
-          ))}
-        </div>
-      </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+              {techStack.dailyDrivers.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex items-center gap-2 px-3 py-2 rounded border border-border bg-card text-foreground"
+                >
+                  <TechIcon
+                    name={item.name}
+                    className="size-4 text-foreground shrink-0"
+                  />
+                  <span className="font-mono text-xs truncate">
+                    {item.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-      {/* 2. Other Tools & Ecosystem */}
-      <div className="space-y-3.5 pt-2">
-        <span className="text-[11px] font-sans uppercase font-bold tracking-wider text-muted-foreground block">
-          Other Tools &amp; Ecosystem
-        </span>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-          {techStack.otherTools.map((item) => (
-            <div
-              key={item.name}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-border/80 bg-card text-foreground shadow-2xs hover:border-red/40 hover:bg-secondary/40 transition-all group cursor-default"
-            >
-              <TechIcon
-                name={item.name}
-                className="size-4 text-foreground shrink-0 group-hover:scale-110 group-hover:text-red transition-all"
-              />
-              <span className="text-xs font-medium font-sans text-foreground truncate">
-                {item.name}
+          {/* 2. Other Tools & Ecosystem */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                Extended Ecosystem &amp; Frameworks (
+                {techStack.otherTools.length})
               </span>
             </div>
-          ))}
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+              {techStack.otherTools.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex items-center gap-2 px-2.5 py-1.5 rounded border border-border bg-secondary/40 text-foreground"
+                >
+                  <TechIcon
+                    name={item.name}
+                    className="size-3.5 text-muted-foreground shrink-0"
+                  />
+                  <span className="font-mono text-[11px] truncate">
+                    {item.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. Domain Competencies & Creative Media Operations */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-border">
+            {skills.map((group) => (
+              <div key={group.category} className="space-y-3">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold">
+                  {group.category}
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {group.skills.map((skill) => (
+                    <Badge key={skill} variant="tech">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </Card>
+      )}
+    </div>
   )
 }

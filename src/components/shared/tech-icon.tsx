@@ -63,6 +63,10 @@ import {
   SiVercel,
   SiVuedotjs,
   SiWordpress,
+  SiKotlin,
+  SiPusher,
+  SiFigma,
+  SiObsstudio,
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
 import { Code2 } from 'lucide-react'
@@ -160,6 +164,13 @@ const iconMap: Partial<Record<string, IconType>> = {
   vuejs: SiVuedotjs,
   vue: SiVuedotjs,
   wordpress: SiWordpress,
+  kotlin: SiKotlin,
+  'pusher / websocket': SiPusher,
+  pusher: SiPusher,
+  reverb: SiPusher,
+  figma: SiFigma,
+  'adobe illustrator / figma': SiFigma,
+  'obs studio': SiObsstudio,
 }
 
 export function TechIcon({

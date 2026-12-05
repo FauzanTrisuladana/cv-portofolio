@@ -25,12 +25,12 @@ export const Route = createRootRoute({
       },
       {
         title:
-          'Muhammad Fauzan Putra Trisuladana - Technical Project Manager & Web Developer',
+          'Muhammad Fauzan Putra Trisuladana — Technical Project Manager & Full-Stack Engineer',
       },
       {
         name: 'description',
         content:
-          'Personal Portfolio & Curriculum Vitae of Muhammad Fauzan Putra Trisuladana. Technical Project Manager and Full-Stack Developer from Universitas Gadjah Mada.',
+          'Editorial engineering portfolio & curriculum vitae of Muhammad Fauzan Putra Trisuladana. Technical Project Manager and Full-Stack Engineer at Universitas Gadjah Mada.',
       },
       // Open Graph Meta Tags
       {
@@ -121,18 +121,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       >
         {/* Sticky Top Navbar */}
         <Navbar />
-
-        {/* Ambient Top-Right Trisula Watermark */}
-        <div
-          aria-hidden="true"
-          className="fixed right-6 top-20 w-32 h-32 opacity-[0.03] dark:opacity-[0.05] pointer-events-none select-none z-0"
-        >
-          <img
-            src="/trisula-emblem-logo.png"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
 
         {/* Dynamic Route Content */}
         <main className="w-full flex-1 relative z-10">

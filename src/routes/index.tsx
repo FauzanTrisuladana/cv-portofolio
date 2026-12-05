@@ -1,38 +1,89 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import {
   Hero,
-  QuickInfoSection,
   ProjectsSection,
   ExperienceSection,
   TechStackSection,
-  AutobiographyCard,
+  QuickInfoSection,
   ContactSection,
 } from '#/components/pages/portfolio'
+import type { ExperienceTab } from '#/components/pages/portfolio/experience-card'
 
-export const Route = createFileRoute('/')({ component: HomePage })
+interface HomeSearch {
+  tab?: ExperienceTab
+  ecosystem?: boolean
+}
+
+export const Route = createFileRoute('/')({
+  validateSearch: (search: Record<string, unknown>): HomeSearch => {
+    const rawTab = search.tab
+    const tab: ExperienceTab | undefined =
+      rawTab === 'leadership' || rawTab === 'creative' || rawTab === 'all'
+        ? rawTab
+        : undefined
+    const ecosystem =
+      search.ecosystem === true || search.ecosystem === 'true'
+        ? true
+        : undefined
+    return {
+      ...(tab ? { tab } : {}),
+      ...(ecosystem ? { ecosystem } : {}),
+    }
+  },
+  component: HomePage,
+})
 
 function HomePage() {
+  const navigate = useNavigate()
+  const search = Route.useSearch()
+  const activeTab: ExperienceTab = search.tab ?? 'leadership'
+  const isEcosystemExpanded = Boolean(search.ecosystem)
+
+  const handleTabChange = (nextTab: ExperienceTab) => {
+    navigate({
+      to: '/',
+      search: (prev) => ({
+        ...prev,
+        tab: nextTab === 'leadership' ? undefined : nextTab,
+      }),
+      replace: true,
+      resetScroll: false,
+    })
+  }
+
+  const handleToggleEcosystem = () => {
+    navigate({
+      to: '/',
+      search: (prev) => ({
+        ...prev,
+        ecosystem: prev.ecosystem ? undefined : true,
+      }),
+      replace: true,
+      resetScroll: false,
+    })
+  }
+
   return (
-    <div className="w-full flex flex-col items-center">
-      {/* 1. Hero Introduction */}
+    <div className="w-full flex flex-col">
+      {/* Hero */}
       <Hero />
 
-      {/* 2. Quick Info: Personal Statement, Formal Education & Skills */}
-      <QuickInfoSection />
-
-      {/* 3. Featured Engineering & System Architecture Projects */}
+      {/* 01 / Selected Engineering & Delivery */}
       <ProjectsSection />
 
-      {/* 4. Experience & Leadership Cards with Institutional Logos */}
-      <ExperienceSection />
+      {/* 02 / Experience & Leadership */}
+      <ExperienceSection activeTab={activeTab} onTabChange={handleTabChange} />
 
-      {/* 5. Technologies & Tools Board */}
-      <TechStackSection />
+      {/* 03 / Capabilities & Curated Tech Matrix */}
+      <TechStackSection
+        isExpanded={isEcosystemExpanded}
+        onToggleExpand={handleToggleEcosystem}
+      />
 
-      {/* 6. Publications & Written Works: Autobiography 'Perjalananku' */}
-      <AutobiographyCard />
+      {/* 04 / Education, Honors & Beyond Engineering */}
+      <QuickInfoSection />
 
-      {/* 7. Contact & Collaboration Call to Action */}
+      {/* 05 / Contact CTA */}
       <ContactSection />
     </div>
   )

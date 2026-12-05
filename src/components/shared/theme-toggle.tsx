@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { Button } from '#/components/ui/button'
+import { Tooltip } from '#/components/ui/tooltip'
 
 const THEME_CHANGE_EVENT = 'portfolio-theme-change'
 
@@ -133,37 +134,45 @@ export function useTheme() {
   return { theme, toggleTheme }
 }
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({
+  className,
+  tooltipSide = 'bottom',
+}: {
+  className?: string
+  tooltipSide?: 'top' | 'bottom'
+}) {
   const { theme, toggleTheme } = useTheme()
+  const label = `Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      onClick={toggleTheme}
-      className={
-        className ??
-        'rounded-full w-9 h-9 border-border text-foreground hover:bg-secondary cursor-pointer'
-      }
-      title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-      aria-label={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-    >
-      <div className="relative size-4.5 flex items-center justify-center">
-        <Sun
-          className={`size-4.5 text-amber-400 transition-all duration-300 absolute ${
-            theme === 'dark'
-              ? 'rotate-0 scale-100 opacity-100'
-              : '-rotate-90 scale-0 opacity-0'
-          }`}
-        />
-        <Moon
-          className={`size-4.5 text-foreground transition-all duration-300 absolute ${
-            theme === 'light'
-              ? 'rotate-0 scale-100 opacity-100'
-              : 'rotate-90 scale-0 opacity-0'
-          }`}
-        />
-      </div>
-    </Button>
+    <Tooltip content={label} side={tooltipSide}>
+      <Button
+        variant="outline"
+        size="icon"
+        onClick={toggleTheme}
+        className={
+          className ??
+          'rounded-md w-9 h-9 border-border text-foreground hover:bg-secondary'
+        }
+        aria-label={label}
+      >
+        <div className="relative size-4.5 flex items-center justify-center">
+          <Sun
+            className={`size-4.5 text-amber-400 transition-all duration-300 absolute ${
+              theme === 'dark'
+                ? 'rotate-0 scale-100 opacity-100'
+                : '-rotate-90 scale-0 opacity-0'
+            }`}
+          />
+          <Moon
+            className={`size-4.5 text-foreground transition-all duration-300 absolute ${
+              theme === 'light'
+                ? 'rotate-0 scale-100 opacity-100'
+                : 'rotate-90 scale-0 opacity-0'
+            }`}
+          />
+        </div>
+      </Button>
+    </Tooltip>
   )
 }

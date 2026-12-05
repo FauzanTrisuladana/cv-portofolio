@@ -14,6 +14,8 @@ export interface EducationItem {
 
 export interface ExperienceItem {
   id: string
+  indexCode: string
+  tabGroup: 'leadership' | 'creative'
   slug: string
   title: string
   role: string
@@ -76,8 +78,16 @@ export interface ProjectGalleryItem {
   type?: 'image' | 'pdf'
 }
 
+export interface ArchitectureNode {
+  layer: string
+  detail: string
+}
+
 export interface ProjectItem {
   id: string
+  code: string
+  tier: 'flagship' | 'index'
+  categoryLabel: string
   slug: string
   title: string
   role: string
@@ -87,6 +97,9 @@ export interface ProjectItem {
   overview?: string
   keyFeatures?: string[]
   technologies: string[]
+  featuredTags?: string[]
+  problemStatement?: string
+  architectureNodes?: ArchitectureNode[]
   gallery?: ProjectGalleryItem[]
   liveUrl?: string
   adminUrl?: string
@@ -108,10 +121,18 @@ export interface CompetitionItem {
   summary: string
 }
 
+export interface CapabilityPillar {
+  code: string
+  title: string
+  subtitle: string
+  items: string[]
+}
+
 export interface ProfileData {
   name: string
   headline: string
   about: string
+  extendedPhilosophy: string[]
   location: string
   photoUrl: string
   badgeStatus: string
@@ -132,12 +153,17 @@ export interface ProfileData {
 
 export const portfolioData: ProfileData = {
   name: 'Muhammad Fauzan Putra Trisuladana',
-  headline: 'Project Manager & Full-Stack Developer',
+  headline: 'Technical Project Manager & Full-Stack Engineer',
   about:
-    'Undergraduate student in Software Engineering Technology at Universitas Gadjah Mada (UGM) and a Technical Project Manager & Software Engineer who bridges the gap between deep technical implementation, resilient system architecture, and strategic product delivery. I orchestrate cross-functional teams, translate stakeholder objectives into actionable engineering roadmaps, and oversee end-to-end product lifecycles from conception to production.',
+    'Software Engineering Technology (TRPL) undergraduate at Universitas Gadjah Mada. I lead cross-functional teams, architect resilient web systems, and ship end-to-end products from legacy migrations to production.',
+  extendedPhilosophy: [
+    'As an engineering undergraduate at Universitas Gadjah Mada (UGM), my core competence is anchored in Technical Project Management & Full-Stack Engineering. I operate as a technical lead and system facilitator who understands database design, infrastructure, and end-to-end product delivery.',
+    'With a T-shaped engineering mindset, I align complex software architecture, stakeholders, and operational execution—coordinating development teams, scoping sprint backlogs, and shipping reliable software on schedule.',
+    'From orchestrating modern stack migrations at Berbagi Bites Jogja to governing multi-disciplinary student committees, I turn ambitious technical requirements into structured, measurable outcomes.',
+  ],
   location: 'Nogotirto, Gamping, Sleman, D.I. Yogyakarta, Indonesia',
   photoUrl: '/fauzan-profil-cutout.png',
-  badgeStatus: 'Available for Technical Project Management & Roles',
+  badgeStatus: 'AVAILABLE FOR TECHNICAL PROJECT MANAGEMENT & ENGINEERING ROLES',
   fastFacts: [
     {
       label: 'Institution',
@@ -240,7 +266,7 @@ export const portfolioData: ProfileData = {
   ],
   techStack: {
     title: 'Technologies & Tools',
-    totalCount: 70,
+    totalCount: 54,
     dailyDrivers: [
       { name: 'PostgreSQL', category: 'daily' },
       { name: 'Cloudflare', category: 'daily' },
@@ -327,6 +353,8 @@ export const portfolioData: ProfileData = {
   experiences: [
     {
       id: 'berbagi-bites-jogja',
+      indexCode: '#01',
+      tabGroup: 'leadership',
       slug: 'berbagi-bites-jogja',
       title: 'Berbagi Bites Jogja',
       role: 'Vice Coordinator, Project Manager & System Analyst (QA & Frontend)',
@@ -360,6 +388,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'kmtedi-sv-ugm',
+      indexCode: '#02',
+      tabGroup: 'leadership',
       slug: 'anggota-kominfo-kmtedi-ugm',
       title:
         'KMTEDI SV UGM (Keluarga Mahasiswa Teknik Elektro dan Informatika)',
@@ -384,6 +414,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'java-al-alim-sv-ugm',
+      indexCode: '#03',
+      tabGroup: 'leadership',
       slug: 'anggota-visa-java-al-alim',
       title: "Jama'ah Vokasi Al-Alim (JAVA) SV UGM",
       role: 'Vocational Study of Al-Qur’an (VISA) Staff',
@@ -407,6 +439,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'pemuda-nogotirto-5',
+      indexCode: '#04',
+      tabGroup: 'leadership',
       slug: 'anggota-kepemudaan-pemuda-nogotirto-5',
       title: 'Pemuda Nogotirto 5',
       role: 'Youth Organization Executive Member',
@@ -428,6 +462,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'band-tudeis',
+      indexCode: '#05',
+      tabGroup: 'creative',
       slug: 'bassist-band-tudeis',
       title: 'Band Tudeis',
       role: 'Electric Bassist',
@@ -449,6 +485,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'lki-smada-2023',
+      indexCode: '#06',
+      tabGroup: 'creative',
       slug: 'koordinator-dokumentasi-lki-2023',
       title: 'Lomba Keagamaan Islam Smada 2023',
       role: 'Documentation Division Coordinator',
@@ -472,6 +510,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'silakbar-2022',
+      indexCode: '#07',
+      tabGroup: 'creative',
       slug: 'koordinator-media-silakbar-2022',
       title: 'Silakbar 2022',
       role: 'Media & Broadcasting Coordinator',
@@ -495,6 +535,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'mpk-sman2-yogyakarta',
+      indexCode: '#08',
+      tabGroup: 'creative',
       slug: 'anggota-komisi-e-mpk-sman-2-yogyakarta',
       title: 'Musyawarah Perwakilan Kelas (MPK) SMAN 2 Yogyakarta',
       role: 'Commission E (Extracurricular Oversight) Member',
@@ -517,6 +559,8 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'kharisma-rohis-smada',
+      indexCode: '#09',
+      tabGroup: 'creative',
       slug: 'anggota-media-dakwah-kharisma-rohis',
       title: 'Kharisma (Rohis) SMAN 2 Yogyakarta',
       role: 'Creative Media & Digital Publications Staff',
@@ -541,6 +585,9 @@ export const portfolioData: ProfileData = {
   projects: [
     {
       id: 'bbj-update-sistem',
+      code: 'PROJ-01',
+      tier: 'flagship',
+      categoryLabel: 'Full-Stack Web Platform',
       slug: 'bbj-update-sistem',
       title: 'Berbagi Bites Jogja — System Modernization',
       role: 'Project Manager, System Analyst & Full-Stack Developer',
@@ -567,6 +614,15 @@ export const portfolioData: ProfileData = {
         'Wordpress',
         'Nginx',
         'Cloudflare',
+      ],
+      featuredTags: ['Go', 'TanStack Start', 'PostgreSQL', 'Podman', 'Caddy'],
+      problemStatement:
+        'Legacy monolithic Laravel workflows introduced slow response times, tight coupling between public food rescue pages and dispatch operations, and rigid deployment constraints on shared VPS infrastructure.',
+      architectureNodes: [
+        { layer: 'Edge & Proxy', detail: 'Cloudflare DNS + Caddy2 TLS' },
+        { layer: 'Frontend SSR', detail: 'TanStack Start (React 19)' },
+        { layer: 'Core API', detail: 'Go Microservices + RBAC' },
+        { layer: 'Storage & Ops', detail: 'PostgreSQL + RustFS + Podman' },
       ],
       gallery: [
         {
@@ -600,6 +656,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'deteksi-keramaian-ap-pmld',
+      code: 'PROJ-02',
+      tier: 'flagship',
+      categoryLabel: 'Network Telemetry',
       slug: 'deteksi-keramaian-ap-pmld',
       title: 'Crowd Density Detection via Network Access Points',
       role: 'UI/UX Designer & Frontend Developer',
@@ -620,6 +679,21 @@ export const portfolioData: ProfileData = {
         'Tanstack Start',
         'Docker',
         'Cloudflare',
+      ],
+      featuredTags: [
+        'TanStack Start',
+        'Laravel',
+        'MySQL',
+        'Tailwind CSS',
+        'Docker',
+      ],
+      problemStatement:
+        'Campus facility managers lacked privacy-compliant visibility into real-time room and building occupancy without deploying invasive camera hardware across academic zones.',
+      architectureNodes: [
+        { layer: 'Telemetry Ingest', detail: 'Wireless AP nClients & PPS' },
+        { layer: 'Processing API', detail: 'Laravel Telemetry Engine' },
+        { layer: 'Time-Series DB', detail: 'MySQL Spatial Occupancy' },
+        { layer: 'Visualization', detail: 'TanStack Start Heatmap UI' },
       ],
       gallery: [
         {
@@ -644,6 +718,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'akuntansi-koperasi-trisula',
+      code: 'PROJ-03',
+      tier: 'flagship',
+      categoryLabel: 'Cooperative Web Ledger',
       slug: 'akuntansi-koperasi-trisula',
       title: 'Trisula Cooperative Accounting System',
       role: 'Project Manager',
@@ -666,6 +743,21 @@ export const portfolioData: ProfileData = {
         'Podman',
         'Vercel',
         'Cloudflare',
+      ],
+      featuredTags: [
+        'TanStack Start',
+        'Laravel',
+        'Spatie RBAC',
+        'MySQL',
+        'Podman',
+      ],
+      problemStatement:
+        'Offline Excel spreadsheets caused manual reconciliation errors, lacked multi-role audit trails between treasurer and committee reviewers, and delayed monthly balance sheet reporting.',
+      architectureNodes: [
+        { layer: 'Client Portal', detail: 'TanStack Start + Tailwind' },
+        { layer: 'Access Control', detail: 'Spatie RBAC Multi-Role' },
+        { layer: 'Ledger Engine', detail: 'Laravel Double-Entry API' },
+        { layer: 'Audit Storage', detail: 'MySQL + Podman Container' },
       ],
       gallery: [
         {
@@ -694,6 +786,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'akuntansi-pemuda-nogotirto-5',
+      code: 'PROJ-04',
+      tier: 'index',
+      categoryLabel: 'Financial Web App',
       slug: 'akuntansi-pemuda-nogotirto-5',
       title: 'Youth Financial & Accounting System (Nogotirto 5)',
       role: 'Full-Stack Developer',
@@ -747,6 +842,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'presensi-kpri-bina-sejahtera',
+      code: 'PROJ-05',
+      tier: 'flagship',
+      categoryLabel: 'Android & Web Dashboard',
       slug: 'presensi-kpri-bina-sejahtera',
       title: 'KPRI Bina Sejahtera Attendance System',
       role: 'Project Manager, Backend Developer & System Analyst',
@@ -770,6 +868,21 @@ export const portfolioData: ProfileData = {
         'MySQL',
         'Cloudflare',
       ],
+      featuredTags: [
+        'Kotlin',
+        'Geofencing',
+        'Laravel',
+        'TanStack Start',
+        'MySQL',
+      ],
+      problemStatement:
+        'Manual attendance logs were vulnerable to off-site check-ins and required time-consuming monthly spreadsheet aggregation for cooperative payroll and shift verification.',
+      architectureNodes: [
+        { layer: 'Mobile Client', detail: 'Kotlin Android + GPS Fence' },
+        { layer: 'Validation API', detail: 'Laravel Perimeter Check' },
+        { layer: 'Admin Console', detail: 'TanStack Start Dashboard' },
+        { layer: 'Data & Edge', detail: 'MySQL + Podman + Cloudflare' },
+      ],
       gallery: [
         {
           title: 'Mobile GPS Attendance Check-In Screen',
@@ -790,6 +903,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'web-voting-lomba-nogotirto-5',
+      code: 'PROJ-06',
+      tier: 'index',
+      categoryLabel: 'Real-Time Voting Web',
       slug: 'web-voting-lomba-nogotirto-5',
       title: 'Real-Time Community Voting Platform (Nogotirto 5)',
       role: 'Full-Stack Developer',
@@ -833,6 +949,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'cerdas-cermat-proyektor-nogotirto',
+      code: 'PROJ-07',
+      tier: 'index',
+      categoryLabel: 'Interactive Live Quiz',
       slug: 'cerdas-cermat-proyektor-nogotirto',
       title: 'Interactive Live Projection & Quiz System (Cerdas Cermat & TTS)',
       role: 'Full-Stack Developer',
@@ -896,6 +1015,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'trisula-link-shortener',
+      code: 'PROJ-08',
+      tier: 'index',
+      categoryLabel: 'URL Shortener & Analytics',
       slug: 'trisula-link-shortener',
       title: 'URL Shortener & Link Analytics Platform',
       role: 'Full-Stack Developer',
@@ -944,6 +1066,9 @@ export const portfolioData: ProfileData = {
     },
     {
       id: 'sia-ugm-pad',
+      code: 'PROJ-09',
+      tier: 'index',
+      categoryLabel: 'Academic System',
       slug: 'sia-ugm-pad',
       title: 'Academic Information & Admission System (SIA UGM - PAD)',
       role: 'Project Manager',
@@ -1026,3 +1151,76 @@ export function getProjectBySlug(slug: string): ProjectItem | undefined {
     (item) => item.slug === slug || item.id === slug,
   )
 }
+
+export const quickProofItems = [
+  {
+    label: 'INSTITUTION',
+    value: 'Universitas Gadjah Mada (TRPL)',
+  },
+  {
+    label: 'FOCUS',
+    value: 'TPM, Architecture & Full-Stack',
+  },
+  {
+    label: 'LOCATION',
+    value: 'Sleman, Yogyakarta, ID',
+  },
+  {
+    label: 'RECOGNITION',
+    value: 'Gemastik 18 • Budaya Go 2025',
+  },
+] as const
+
+export const capabilityPillars: CapabilityPillar[] = [
+  {
+    code: '01',
+    title: 'Technical Project Management',
+    subtitle: 'Delivery, Governance & Architecture',
+    items: [
+      'Agile & Scrum',
+      'Sprint Scoping',
+      'System Architecture',
+      'Risk & QA',
+      'Stakeholder Alignment',
+    ],
+  },
+  {
+    code: '02',
+    title: 'Frontend & Mobile',
+    subtitle: 'Type-Safe Interfaces & Clients',
+    items: [
+      'TypeScript',
+      'React',
+      'TanStack Start',
+      'Next.js',
+      'Tailwind CSS',
+      'Kotlin',
+    ],
+  },
+  {
+    code: '03',
+    title: 'Backend & Data',
+    subtitle: 'APIs, Ledgers & Relational Stores',
+    items: [
+      'Go (Golang)',
+      'Laravel / PHP',
+      'RESTful APIs',
+      'PostgreSQL',
+      'MySQL',
+    ],
+  },
+  {
+    code: '04',
+    title: 'Infrastructure & Ops',
+    subtitle: 'Containers, Edge & Linux Servers',
+    items: [
+      'Podman',
+      'Docker',
+      'Caddy',
+      'Nginx',
+      'Linux (Debian)',
+      'Cloudflare',
+      'Git / CI-CD',
+    ],
+  },
+]
