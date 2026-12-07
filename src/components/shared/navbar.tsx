@@ -1,27 +1,24 @@
 import * as React from 'react'
 import { Link } from '@tanstack/react-router'
 import { ThemeToggle } from './theme-toggle'
+import { LanguageToggle } from './language-toggle'
 import { Button } from '#/components/ui/button'
 import { Tooltip } from '#/components/ui/tooltip'
+import { useLocale } from '#/locales'
 import { FileText, ArrowUpRight, Menu, X } from 'lucide-react'
 
-interface NavItem {
-  code: string
-  label: string
-  href: string
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { code: '01', label: 'Projects', href: '/#projects' },
-  { code: '02', label: 'Experience', href: '/#experience' },
-  { code: '03', label: 'Stack', href: '/#stack' },
-  { code: '04', label: 'About & Memoir', href: '/#about' },
-  { code: '05', label: 'Contact', href: '/#contact' },
-]
-
-// Sticky top navigation with desktop links and mobile drawer
+// Sticky top navigation with desktop links, language switcher, and mobile drawer
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false)
+  const { t } = useLocale()
+
+  const navItems = [
+    { code: '01', label: t.nav.projects, href: '/#projects' },
+    { code: '02', label: t.nav.experience, href: '/#experience' },
+    { code: '03', label: t.nav.stack, href: '/#stack' },
+    { code: '04', label: t.nav.aboutMemoir, href: '/#about' },
+    { code: '05', label: t.nav.contact, href: '/#contact' },
+  ]
 
   return (
     <header className="no-print sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors">
@@ -43,7 +40,7 @@ export function Navbar() {
               Fauzan Trisuladana
             </span>
             <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground hidden sm:block">
-              TPM &amp; Full-Stack
+              {t.nav.subtitle}
             </span>
           </div>
         </Link>
@@ -53,7 +50,7 @@ export function Navbar() {
           aria-label="Main Navigation"
           className="hidden md:flex items-center gap-6 text-xs font-sans font-medium text-muted-foreground"
         >
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -64,37 +61,35 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Download CV, Theme Toggle & Mobile Menu Trigger */}
+        {/* Right: Download CV, Language Switcher, Theme Toggle & Mobile Menu Trigger */}
         <div className="flex items-center gap-2">
           <a
-            href="/CV.pdf"
-            download="CV.pdf"
+            href={t.nav.cvHref}
+            download={t.nav.cvDownloadName}
             className="hidden sm:inline-flex"
-            title="Download Official Curriculum Vitae (PDF)"
+            title={t.nav.downloadCvTitle}
           >
             <Button variant="outline" size="sm" className="gap-1.5 text-xs">
               <FileText className="size-3.5 text-red" />
-              <span>Download CV</span>
+              <span>{t.nav.downloadCv}</span>
               <ArrowUpRight className="size-3 text-muted-foreground" />
             </Button>
           </a>
+
+          <LanguageToggle tooltipSide="bottom" />
 
           <ThemeToggle tooltipSide="bottom" />
 
           <div className="md:hidden">
             <Tooltip
-              content={
-                mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
-              }
+              content={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
               side="bottom"
             >
               <Button
                 variant="outline"
                 size="icon"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                aria-label={
-                  mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
-                }
+                aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
                 aria-expanded={mobileOpen}
               >
                 {mobileOpen ? (
@@ -116,7 +111,7 @@ export function Navbar() {
               aria-label="Mobile Navigation"
               className="divide-y divide-border border-y border-border"
             >
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -132,20 +127,20 @@ export function Navbar() {
             </nav>
 
             <a
-              href="/CV.pdf"
-              download="CV.pdf"
+              href={t.nav.cvHref}
+              download={t.nav.cvDownloadName}
               className="block"
               onClick={() => setMobileOpen(false)}
             >
               <Button variant="default" size="default" className="w-full gap-2">
                 <FileText className="size-4" />
-                <span>Download CV (PDF)</span>
+                <span>{t.nav.downloadCvFull}</span>
                 <ArrowUpRight className="size-3.5" />
               </Button>
             </a>
 
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground text-center">
-              Sleman, D.I. Yogyakarta • Available for TPM &amp; Engineering
+              {t.nav.mobileFooter}
             </p>
           </div>
         </div>

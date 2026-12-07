@@ -1,13 +1,12 @@
 import * as React from 'react'
 import { ArrowUpRight, Github } from 'lucide-react'
 import { Button } from '#/components/ui/button'
+import { useLocale } from '#/locales'
 import type {
   ContributionDay,
   ContributionLevel,
   GithubContributionsData,
 } from '#/services/githubService'
-
-const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', ''] as const
 
 const LEVEL_CLASSES: Record<ContributionLevel, string> = {
   0: 'bg-contrib-0',
@@ -17,24 +16,24 @@ const LEVEL_CLASSES: Record<ContributionLevel, string> = {
   4: 'bg-contrib-4',
 }
 
-const SHORT_MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-] as const
+const EN_TO_MONTH_INDEX: Record<string, number> = {
+  Jan: 0,
+  Feb: 1,
+  Mar: 2,
+  Apr: 3,
+  May: 4,
+  Jun: 5,
+  Jul: 6,
+  Aug: 7,
+  Sep: 8,
+  Oct: 9,
+  Nov: 10,
+  Dec: 11,
+}
 
-function formatUtcDate(dateStr: string): string {
+function formatUtcDate(dateStr: string, months: readonly string[]): string {
   const date = new Date(`${dateStr}T00:00:00Z`)
-  const month = SHORT_MONTHS[date.getUTCMonth()] ?? ''
+  const month = months[date.getUTCMonth()] ?? ''
   const day = date.getUTCDate()
   const year = date.getUTCFullYear()
   return `${month} ${day}, ${year}`
@@ -46,6 +45,7 @@ export function GithubContributions({
 }: {
   data: GithubContributionsData
 }) {
+  const { locale, t } = useLocale()
   const [hoveredDay, setHoveredDay] = React.useState<ContributionDay | null>(
     null,
   )
@@ -53,10 +53,12 @@ export function GithubContributions({
   const monthByWeek = React.useMemo(() => {
     const map = new Map<number, string>()
     for (const item of data.monthLabels) {
-      map.set(item.weekIndex, item.label)
+      const idx = EN_TO_MONTH_INDEX[item.label]
+      const localized = t.github.months[idx] ?? item.label
+      map.set(item.weekIndex, localized)
     }
     return map
-  }, [data.monthLabels])
+  }, [data.monthLabels, t.github.months])
 
   return (
     <section
@@ -71,23 +73,25 @@ export function GithubContributions({
               <div className="inline-flex items-center gap-2">
                 <span className="size-1.5 bg-red shrink-0" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground font-medium">
-                  01.C // GITHUB CONTRIBUTION GRAPH
+                  {t.github.indexLabel}
                 </span>
               </div>
               {data.status === 'ok' ? (
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <p className="font-sans text-sm sm:text-base font-bold text-foreground">
-                    {data.totalContributions.toLocaleString('en-US')}{' '}
-                    contributions in the last year
+                    {data.totalContributions.toLocaleString(
+                      locale === 'id' ? 'id-ID' : 'en-US',
+                    )}{' '}
+                    {t.github.contributionsSuffix}
                   </p>
                   <span className="font-mono text-xs text-muted-foreground">
-                    {data.activeDays} active days &bull; {data.longestStreak}d
-                    best streak
+                    {data.activeDays} {t.github.activeDaysLabel} &bull;{' '}
+                    {data.longestStreak}d {t.github.bestStreakLabel}
                   </span>
                 </div>
               ) : (
                 <p className="font-sans text-sm font-semibold text-foreground">
-                  GitHub Activity (@{data.username})
+                  {t.github.activityFallbackTitle} (@{data.username})
                 </p>
               )}
             </div>
@@ -133,7 +137,7 @@ export function GithubContributions({
                   {/* Weekday Labels + 7-Row Week Columns */}
                   <div className="flex items-stretch gap-2 w-full">
                     <div className="grid grid-rows-7 gap-1 w-6 shrink-0">
-                      {WEEKDAY_LABELS.map((label, dayIdx) => (
+                      {t.github.weekdays.map((label, dayIdx) => (
                         <span
                           key={dayIdx}
                           className="flex items-center font-mono text-[10px] text-muted-foreground select-none"
@@ -145,7 +149,7 @@ export function GithubContributions({
 
                     <div
                       role="grid"
-                      aria-label="GitHub contributions calendar"
+                      aria-label={t.github.indexLabel}
                       className="flex-1 flex gap-1 min-w-0"
                       onMouseLeave={() => setHoveredDay(null)}
                     >
@@ -160,7 +164,7 @@ export function GithubContributions({
                                 key={day.date}
                                 role="gridcell"
                                 tabIndex={0}
-                                aria-label={`${day.count} contributions on ${formatUtcDate(day.date)}`}
+                                aria-label={`${day.count} ${day.count === 1 ? t.github.contributionSingular : t.github.contributionPlural} ${t.github.onWord} ${formatUtcDate(day.date, t.github.months)}`}
                                 onMouseEnter={() => setHoveredDay(day)}
                                 onFocus={() => setHoveredDay(day)}
                                 className={`w-full aspect-square rounded-[3px] ${LEVEL_CLASSES[day.level]} transition-transform duration-100 hover:ring-1 hover:ring-foreground/50 focus:outline-none focus:ring-1 focus:ring-foreground/70`}
@@ -184,12 +188,12 @@ export function GithubContributions({
               <div className="px-5 py-3 border-t border-border bg-secondary/40 flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-xs text-muted-foreground">
                   {hoveredDay
-                    ? `${hoveredDay.count} ${hoveredDay.count === 1 ? 'contribution' : 'contributions'} on ${formatUtcDate(hoveredDay.date)}`
-                    : 'Hover any square to inspect daily contributions'}
+                    ? `${hoveredDay.count} ${hoveredDay.count === 1 ? t.github.contributionSingular : t.github.contributionPlural} ${t.github.onWord} ${formatUtcDate(hoveredDay.date, t.github.months)}`
+                    : t.github.hoverPrompt}
                 </span>
 
                 <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                  <span>Less</span>
+                  <span>{t.github.less}</span>
                   {([0, 1, 2, 3, 4] as const).map((lvl) => (
                     <span
                       key={lvl}
@@ -197,15 +201,14 @@ export function GithubContributions({
                       aria-hidden="true"
                     />
                   ))}
-                  <span>More</span>
+                  <span>{t.github.more}</span>
                 </div>
               </div>
             </>
           ) : (
             <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <p className="font-sans text-sm text-muted-foreground">
-                Live GitHub contribution telemetry is currently unavailable.
-                View the full commit history directly on GitHub.
+                {t.github.unavailableMessage}
               </p>
               <a
                 href={data.profileUrl}
@@ -214,7 +217,7 @@ export function GithubContributions({
                 className="shrink-0"
               >
                 <Button variant="default" size="sm" className="gap-1.5">
-                  <span>View Profile on GitHub</span>
+                  <span>{t.github.viewProfileBtn}</span>
                   <ArrowUpRight className="size-3.5" />
                 </Button>
               </a>

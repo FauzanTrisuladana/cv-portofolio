@@ -1,7 +1,8 @@
-import { portfolioData } from '#/data/portfolio-data'
+import { getPortfolioData } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
 import { Badge } from '#/components/ui/badge'
 import { TechIcon } from '#/components/shared/tech-icon'
+import { useLocale } from '#/locales'
 import { ArrowRight, ChevronUp } from 'lucide-react'
 
 interface TechStackCardProps {
@@ -14,7 +15,8 @@ export function TechStackCard({
   isExpanded,
   onToggleExpand,
 }: TechStackCardProps) {
-  const { techStack, skills } = portfolioData
+  const { locale, t } = useLocale()
+  const { techStack, skills } = getPortfolioData(locale)
   const totalCount = techStack.dailyDrivers.length + techStack.otherTools.length
 
   return (
@@ -27,8 +29,8 @@ export function TechStackCard({
         className="w-full justify-between rounded-none border-b border-border py-4 px-2 h-auto hover:bg-secondary/50 text-left"
       >
         <span className="font-mono text-xs sm:text-sm text-foreground font-medium whitespace-normal">
-          Explore complete {totalCount}-tool engineering ecosystem &amp;
-          creative media stack
+          {t.stack.explorePrefix} {totalCount}
+          {t.stack.exploreSuffix}
         </span>
         {isExpanded ? (
           <ChevronUp className="size-4 text-red shrink-0" />
@@ -43,10 +45,10 @@ export function TechStackCard({
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-2">
               <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold">
-                Core Stack / Daily Drivers ({techStack.dailyDrivers.length})
+                {t.stack.dailyDriversHeading} ({techStack.dailyDrivers.length})
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
-                PRIMARY PRODUCTION TOOLING
+                {t.stack.primaryToolingLabel}
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
@@ -71,7 +73,7 @@ export function TechStackCard({
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-2">
               <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground font-semibold">
-                Extended Ecosystem &amp; Frameworks (
+                {t.stack.extendedEcosystemHeading} (
                 {techStack.otherTools.length})
               </span>
             </div>

@@ -1,0 +1,274 @@
+# === Pengalaman & Kepemimpinan (11 Entri) ===
+experiences:
+  # --- Tab 1: Rekayasa, Akademik & Kepemimpinan Organisasi (#01 - #06) ---
+  - id: berbagi-bites-jogja
+    indexCode: '#01'
+    tabGroup: leadership
+    slug: berbagi-bites-jogja
+    title: Berbagi Bites Jogja
+    role: Wakil Koordinator, Project Manager & System Analyst (QA & Frontend)
+    period: 2024 – Sekarang
+    category: organization
+    logoUrl: /logos/bbj-logo.svg
+    summary: >-
+      Menjabat sebagai Wakil Koordinator, Technical Project Manager, dan System
+      Analyst. Memimpin transisi platform dari monolit Laravel lama ke
+      TanStack Start & Go, sekaligus berkontribusi aktif pada quality assurance
+      (QA) dan pengembangan frontend.
+    responsibilities:
+      - Mengoordinasikan operasi lintas divisi, analisis arsitektur sistem, dan sprint rilis sebagai Wakil Koordinator dan Technical Project Manager.
+      - Memimpin modernisasi arsitektur full-stack dari Laravel monolit ke TanStack Start (React 19) dan layanan Go (aktif di bbj.trisuladana.com).
+      - Melaksanakan pengujian quality assurance (QA) menyeluruh dan membangun komponen antarmuka yang tangguh dan aksesibel di sisi frontend.
+      - Merancang pipeline deployment VPS, pemantauan sistem otomatis, dan routing reverse proxy melalui Caddy2.
+    technologies:
+      - Go
+      - PostgreSQL
+      - Tanstack Start
+      - NextJS
+      - Podman
+      - Caddy
+      - RustFS
+      - Laravel
+      - MySQL
+      - Wordpress
+      - Nginx
+      - Cloudflare
+    liveUrl: https://bbj.trisuladana.com
+    repoUrl: https://github.com/FauzanTrisuladana
+
+  - id: asisten-praktikum-mobile-ugm
+    indexCode: '#02'
+    tabGroup: leadership
+    slug: asisten-praktikum-mobile-ugm
+    title: Praktikum Pemrograman Perangkat Bergerak Dasar 1 — SV UGM
+    role: Asisten Praktikum Laboratorium
+    period: Agu – Des 2026
+    category: academic
+    logoUrl: /logos/ugm-logo.png
+    summary: >-
+      Membantu dosen pengampu (Dr. Irkham Huda, S.Kom., M.Cs.) mengajar sesi
+      praktikum pengembangan aplikasi Android mingguan bagi 25 mahasiswa TRPL,
+      membimbing arsitektur UI, navigasi, dan basis data lokal.
+    responsibilities:
+      - Membantu dosen dalam sesi praktikum Android Studio mingguan untuk 25 mahasiswa TRPL, membimbing penyiapan SDK/AVD, debugging langsung, dan alur kerja rekayasa mobile.
+      - Membimbing modul praktik meliputi XML styling, Options Menu, TabLayout & ViewPager2, BottomNavigationView & Fragments, RecyclerView adapter, Jetpack Compose, dan Room Database CRUD.
+      - Menyusun dan memelihara repositori templat laporan praktikum LaTeX resmi (Template-Laprak-PPPB) dengan format standar SV UGM, sitasi IEEE biblatex, dan pewarnaan sintaks Kotlin/Java.
+      - Mengevaluasi implementasi kode sumber mingguan, laporan teknis, video demonstrasi aplikasi, serta progress report proyek akhir di lebih dari 10 modul menggunakan rubrik terstruktur.
+    technologies:
+      - Kotlin
+      - Android Studio
+      - Jetpack Compose
+      - Room Database
+      - XML & Material UI
+      - LaTeX
+      - Technical Mentorship
+    repoUrl: https://github.com/FauzanTrisuladana/Template-Laprak-PPPB
+
+  - id: asisten-praktikum-ptiik-ugm
+    indexCode: '#03'
+    tabGroup: leadership
+    slug: asisten-praktikum-ptiik-ugm
+    title: Praktikum Teknologi Informasi dan Instalasi Komputer — SV UGM
+    role: Asisten Praktikum Laboratorium
+    period: Agu – Des 2026
+    category: academic
+    logoUrl: /logos/ugm-logo.png
+    summary: >-
+      Membantu dosen pengampu (Dr.Eng. Ir. Ganjar Alfian, S.T., M.Eng.) dalam
+      praktikum perakitan perangkat keras komputer, diagnostik UEFI/BIOS,
+      virtualisasi OS, dan kloning disk bagi 26 mahasiswa TRPL Kelas A2.
+    responsibilities:
+      - Membantu dosen mengawasi praktikum perangkat keras dan instalasi sistem mingguan untuk 26 mahasiswa TRPL Kelas A2 dengan prosedur keselamatan komponen yang tertib.
+      - Membimbing praktik bongkar pasang PC (motherboard, soket CPU LGA, RAM DDR, penyimpanan SATA, PSU), troubleshooting injeksi gangguan POST, dan konfigurasi firmware ASUS UEFI/BIOS.
+      - Memfasilitasi praktikum virtualisasi OS menggunakan Oracle VM VirtualBox (instalasi Windows & Ubuntu Linux, partisi disk, alokasi penyimpanan VDI) serta kloning disk dengan Clonezilla Live.
+      - Menilai laporan eksperimen mingguan, ujian praktik lab, dan presentasi kelompok teknologi terkini sesuai standar sitasi akademik (APA/IEEE) dan penulisan teknis.
+    technologies:
+      - PC Hardware & UEFI/BIOS
+      - VirtualBox
+      - Ubuntu Linux
+      - Windows OS
+      - Clonezilla
+      - System Diagnostics
+      - Technical Mentorship
+
+  - id: kmtedi-sv-ugm
+    indexCode: '#04'
+    tabGroup: leadership
+    slug: anggota-kominfo-kmtedi-ugm
+    title: KMTEDI SV UGM (Keluarga Mahasiswa Teknik Elektro dan Informatika)
+    role: Staf Komunikasi dan Informasi (Kominfo)
+    period: 2024 – Sekarang
+    category: organization
+    logoUrl: /logos/kmtedi-ugm.png
+    summary: >-
+      Staf aktif di divisi Kominfo yang bertanggung jawab merancang poster
+      informasi publik, aset visual media sosial resmi, dan kampanye promosi
+      acara di Instagram.
+    responsibilities:
+      - Merancang poster kreatif berinteraksi tinggi dan materi karosel informatif untuk akun Instagram resmi @kmtedi.
+      - Berkoordinasi dengan divisi departemen untuk mengkurasi dan menyiarkan informasi akademik, kesejahteraan mahasiswa, dan agenda acara tepat waktu.
+      - Menjaga konsistensi identitas visual dan standar tipografi di seluruh kanal media himpunan mahasiswa.
+    technologies:
+      - Graphic Design
+      - Social Media Strategy
+      - Adobe Illustrator / Figma
+      - Visual Typography
+      - Creative Media
+
+  - id: java-al-alim-sv-ugm
+    indexCode: '#05'
+    tabGroup: leadership
+    slug: anggota-visa-java-al-alim
+    title: Jama'ah Vokasi Al-Alim (JAVA) SV UGM
+    role: Staf Vocational Study of Al-Qur'an (VISA)
+    period: 2024 – Sekarang
+    category: organization
+    logoUrl: /logos/java-al-alim.png
+    summary: >-
+      Anggota aktif divisi VISA yang berdedikasi menumbuhkan keterlibatan kajian
+      Al-Qur'an di lingkungan kampus melalui lingkaran studi terstruktur,
+      simposium keagamaan, dan pembacaan Al-Ma'tsurat akhir pekan.
+    responsibilities:
+      - Menyelenggarakan dan memfasilitasi forum kajian Islam kampus rutin serta pertemuan rohani Al-Ma'tsurat akhir pekan.
+      - Mendorong inisiatif literasi Al-Qur'an dan dukungan komunitas spiritual bagi mahasiswa fakultas vokasi.
+      - Mengoordinasikan logistik acara, penjadwalan promosi, dan manajemen peserta untuk program kerohanian tingkat fakultas.
+    technologies:
+      - Community Engagement
+      - Event Operations
+      - Spiritual Mentorship
+      - Public Communication
+      - Program Scheduling
+
+  - id: pemuda-nogotirto-5
+    indexCode: '#06'
+    tabGroup: leadership
+    slug: anggota-kepemudaan-pemuda-nogotirto-5
+    title: Pemuda Nogotirto 5
+    role: Anggota Pengurus Organisasi Kepemudaan
+    period: 2022 – Sekarang
+    category: organization
+    logoUrl: /logos/pemuda-nogotirto-5.png
+    summary: >-
+      Kontributor aktif dalam pengembangan komunitas, program kesejahteraan
+      warga, dan perayaan hari kemerdekaan nasional di Nogotirto 5.
+    responsibilities:
+      - Mengorganisasi perayaan budaya kepemudaan tahunan, turnamen olahraga, dan kegiatan bakti masyarakat.
+      - Memimpin penyiapan teknis tata suara dan presentasi visual untuk forum warga setempat.
+    technologies:
+      - Civic Leadership
+      - Team Coordination
+      - Event Operations
+      - Community Engagement
+
+  # --- Tab 2: Media Kreatif, Musik & Kepemimpinan Awal (#07 - #11) ---
+  - id: band-tudeis
+    indexCode: '#07'
+    tabGroup: creative
+    slug: bassist-band-tudeis
+    title: Band Tudeis
+    role: Pemain Bas Elektrik
+    period: 2019 – Sekarang
+    category: creative
+    logoUrl: /logos/tudeis.png
+    summary: >-
+      Pemain bas elektrik yang membawakan alur ritmis, aransemen musik
+      kolaboratif, dan penampilan panggung langsung.
+    responsibilities:
+      - Menyusun fondasi ritmis low-end dan garis harmoni di berbagai repertoar pop-rock.
+      - Berpartisipasi aktif dalam latihan ansambel, aransemen lagu, dan soundcheck panggung langsung.
+    technologies:
+      - Electric Bass
+      - Stage Ensemble
+      - Musical Arrangement
+      - Live Audio
+
+  - id: lki-smada-2023
+    indexCode: '#08'
+    tabGroup: creative
+    slug: koordinator-dokumentasi-lki-2023
+    title: Lomba Keagamaan Islam Smada 2023
+    role: Koordinator Divisi Dokumentasi
+    period: 2022 – 2023
+    category: committee
+    logoUrl: /logos/sman2-yogyakarta.png
+    summary: >-
+      Memimpin divisi dokumentasi dalam merekam dan mengarsipkan seluruh tahapan
+      kompetisi melalui fotografi, videografi sinematik, dan kurasi
+      pasca-produksi.
+    responsibilities:
+      - Mengawasi penjadwalan dan pembagian tugas fotografer serta videografer lapangan selama rangkaian acara multi-hari.
+      - Mengelola arsip media digital beresolusi tinggi dan mengatur rilis sorotan harian untuk kanal media sosial resmi.
+      - Memastikan standar kualitas visual siaran di seluruh kategori lomba yang direkam.
+    technologies:
+      - Photography
+      - Videography
+      - Media Asset Management
+      - Color Grading
+      - Visual Journalism
+
+  - id: silakbar-2022
+    indexCode: '#09'
+    tabGroup: creative
+    slug: koordinator-media-silakbar-2022
+    title: Silakbar 2022
+    role: Koordinator Media & Penyiaran
+    period: '2022'
+    category: committee
+    logoUrl: /logos/silakbar.png
+    summary: >-
+      Mengelola strategi publikasi media, branding grafis promosi, serta
+      produksi siaran multi-kamera langsung untuk Silakbar 2022.
+    responsibilities:
+      - Merancang identitas merek digital dan membuat materi pemasaran media sosial berkonversi tinggi.
+      - Merancang alur kerja live streaming menggunakan OBS Studio dan konfigurasi audio multi-kanal.
+      - Memantau metrik keterlibatan digital dan jangkauan audiens selama siaran langsung berlangsung.
+    technologies:
+      - Live Streaming
+      - Graphic Design
+      - OBS Studio
+      - Broadcasting
+      - Digital Publishing
+
+  - id: mpk-sman2-yogyakarta
+    indexCode: '#10'
+    tabGroup: creative
+    slug: anggota-komisi-e-mpk-sman-2-yogyakarta
+    title: Musyawarah Perwakilan Kelas (MPK) SMAN 2 Yogyakarta
+    role: Anggota Komisi E (Pengawasan Ekstrakurikuler)
+    period: 2021 – 2023
+    category: organization
+    logoUrl: /logos/mpk-smada.png
+    summary: >-
+      Mengawasi, mengevaluasi, dan membina 20+ organisasi ekstrakurikuler serta
+      menyalurkan aspirasi siswa langsung ke pihak manajemen sekolah.
+    responsibilities:
+      - Melaksanakan tinjauan legislatif rutin dan evaluasi kinerja program kerja seluruh ekstrakurikuler siswa.
+      - Menyusun laporan evaluasi resmi dan rekomendasi kebijakan strategis untuk peningkatan ekstrakurikuler.
+      - Memediasi alokasi sumber daya dan kebutuhan siswa kepada pimpinan eksekutif institusi sekolah.
+    technologies:
+      - Organizational Governance
+      - Policy Review
+      - Strategic Communication
+      - Program Monitoring
+
+  - id: kharisma-rohis-smada
+    indexCode: '#11'
+    tabGroup: creative
+    slug: anggota-media-dakwah-kharisma-rohis
+    title: Kharisma (Rohis) SMAN 2 Yogyakarta
+    role: Staf Media Kreatif & Publikasi Digital
+    period: 2021 – 2023
+    category: organization
+    logoUrl: /logos/kharisma-rohis.png
+    summary: >-
+      Memproduksi konten visual Islami kreatif, buletin edukatif, dan fotografi
+      dokumenter untuk inisiatif kerohanian tingkat sekolah.
+    responsibilities:
+      - Merancang umpan buletin visual, poster digital motivatif, dan aset kampanye musiman.
+      - Mendokumentasikan kajian mingguan serta simposium keagamaan melalui fotografi.
+      - Menjadwalkan dan memelihara kalender editorial media digital komunitas.
+    technologies:
+      - Visual Design
+      - Social Media Strategy
+      - Digital Illustration
+      - Event Photography

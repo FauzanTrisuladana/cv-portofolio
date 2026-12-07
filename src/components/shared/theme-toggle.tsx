@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { Button } from '#/components/ui/button'
 import { Tooltip } from '#/components/ui/tooltip'
+import { useLocale } from '#/locales'
 
 const THEME_CHANGE_EVENT = 'portfolio-theme-change'
 
@@ -142,7 +143,8 @@ export function ThemeToggle({
   tooltipSide?: 'top' | 'bottom'
 }) {
   const { theme, toggleTheme } = useTheme()
-  const label = `Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`
+  const { t } = useLocale()
+  const label = theme === 'light' ? t.theme.switchToDark : t.theme.switchToLight
 
   return (
     <Tooltip content={label} side={tooltipSide}>

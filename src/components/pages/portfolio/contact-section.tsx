@@ -1,10 +1,13 @@
-import { portfolioData } from '#/data/portfolio-data'
+import { getPortfolioData } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
+import { useLocale } from '#/locales'
 import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react'
 
 // Section 05: Editorial Contact CTA
 export function ContactSection() {
-  const publicSocials = portfolioData.socials.filter(
+  const { locale, t } = useLocale()
+  const data = getPortfolioData(locale)
+  const publicSocials = data.socials.filter(
     (s) => s.name !== 'Email' && s.name !== 'WhatsApp',
   )
 
@@ -18,21 +21,20 @@ export function ContactSection() {
           <div className="inline-flex items-center gap-2">
             <span className="size-1.5 bg-red shrink-0" />
             <span className="font-mono text-xs uppercase tracking-[0.08em] text-red font-medium">
-              05 / DIRECT CHANNEL &amp; COLLABORATION
+              {t.contact.indexLabel}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans tracking-[-0.03em] text-foreground leading-[1.08]">
-            Let&apos;s Build{' '}
+            {t.contact.headingLead}{' '}
             <span className="font-serif italic font-normal text-red">
-              Structured, High-Impact
+              {t.contact.headingAccent}
             </span>{' '}
-            Systems.
+            {t.contact.headingTail}
           </h2>
 
           <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-            Open for Technical Project Management, System Architecture, and
-            Full-Stack Engineering collaborations.
+            {t.contact.description}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">

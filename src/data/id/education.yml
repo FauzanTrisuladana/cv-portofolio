@@ -1,0 +1,42 @@
+# === Pendidikan Formal ===
+education:
+  - institution: Universitas Gadjah Mada (UGM)
+    period: 2024 – Sekarang
+    degree: Sarjana Terapan (S.Tr.Kom)
+    major: Teknologi Rekayasa Perangkat Lunak (TRPL)
+    notes: >-
+      Berfokus pada arsitektur perangkat lunak terdistribusi, metodologi
+      manajemen proyek, dan framework web yang tangguh.
+
+  - institution: SMAN 2 Yogyakarta
+    period: 2021 – 2024
+    degree: Sekolah Menengah Atas
+    notes: >-
+      Aktif dalam kepemimpinan di Majelis Perwakilan Kelas (MPK Komisi E) dan
+      Media Kreatif Kharisma Rohis.
+
+# === Kompetisi & Penghargaan ===
+competitions:
+  - id: gemastik-18-2025
+    title: Gemastik 18 (Pagelaran Mahasiswa Nasional Bidang TIK)
+    organizer: Balai Pengembangan Talenta Indonesia (BPTI / Kemendikbudristek)
+    year: '2025'
+    division: Pemrograman Kompetitif
+    achievement: Babak Penyisihan Nasional
+    isFinalist: true
+    summary: >-
+      Berkompetisi dalam pemecahan masalah algoritmik tingkat nasional,
+      merancang struktur data optimal serta menyelesaikan tantangan graf dan
+      pemrograman dinamis berbatas waktu eksekusi ketat.
+
+  - id: budaya-go-2025
+    title: Budaya Go 2025
+    organizer: Kementerian Kebudayaan & Inovasi Digital
+    year: '2025'
+    division: Inovasi Digital
+    achievement: Peserta Resmi Inovasi Digital
+    isFinalist: false
+    summary: >-
+      Merancang dan mengajukan prototipe inovasi digital yang dirancang untuk
+      menghubungkan keterlibatan budaya generasi muda dengan teknologi perangkat
+      lunak interaktif.

@@ -1,10 +1,14 @@
-import { portfolioData } from '#/data/portfolio-data'
+import { getPortfolioData } from '#/data/portfolio-data'
 import { Badge } from '#/components/ui/badge'
 import { SectionHeader } from '#/components/shared/section-header'
+import { useLocale } from '#/locales'
 import { AutobiographyCard } from './autobiography-card'
 
 // Section 04: Formal Education, Competitions & Honors, Philosophy & Memoir
 export function QuickInfoSection() {
+  const { locale, t } = useLocale()
+  const data = getPortfolioData(locale)
+
   return (
     <section
       id="about"
@@ -12,9 +16,9 @@ export function QuickInfoSection() {
     >
       <div className="editorial-container space-y-12">
         <SectionHeader
-          indexLabel="04 / ACADEMIC, HONORS & PERSONAL DOSSIER"
-          title="Education, Recognition & Beyond Engineering"
-          description="Academic grounding at Universitas Gadjah Mada, national competitive programming participation, strategic interests, and published memoir."
+          indexLabel={t.about.indexLabel}
+          title={t.about.title}
+          description={t.about.description}
         />
 
         {/* Top Sub-grid: Hairline 2-Column (Education | Competitions & Honors) */}
@@ -22,11 +26,11 @@ export function QuickInfoSection() {
           {/* Formal Education */}
           <div id="education" className="py-8 lg:pr-10 space-y-6">
             <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-              04.A // FORMAL EDUCATION
+              {t.about.educationLabel}
             </span>
 
             <div className="divide-y divide-border">
-              {portfolioData.education.map((edu) => (
+              {data.education.map((edu) => (
                 <div
                   key={edu.institution}
                   className="py-5 first:pt-0 last:pb-0 space-y-1.5"
@@ -57,11 +61,11 @@ export function QuickInfoSection() {
           {/* Competitions & Honors */}
           <div className="py-8 lg:pl-10 space-y-6">
             <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-              04.B // COMPETITIONS &amp; HONORS
+              {t.about.competitionsLabel}
             </span>
 
             <div className="divide-y divide-border">
-              {portfolioData.competitions.map((comp) => (
+              {data.competitions.map((comp) => (
                 <div
                   key={comp.id}
                   className="py-5 first:pt-0 last:pb-0 space-y-2"
@@ -93,26 +97,25 @@ export function QuickInfoSection() {
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-                  04.C // PHILOSOPHY &amp; INTERESTS
+                  {t.about.philosophyLabel}
                 </span>
                 <blockquote className="font-serif italic text-xl text-foreground leading-snug">
-                  &ldquo;Structured delivery turns complex technical systems
-                  into durable, everyday infrastructure.&rdquo;
+                  &ldquo;{t.about.quote}&rdquo;
                 </blockquote>
               </div>
 
               <div className="space-y-3 font-sans text-sm text-muted-foreground leading-relaxed">
-                {portfolioData.extendedPhilosophy.map((paragraph, idx) => (
+                {data.extendedPhilosophy.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
 
               <div className="pt-4 border-t border-border space-y-3">
                 <span className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold block">
-                  Passions &amp; Intellectual Interests
+                  {t.about.interestsLabel}
                 </span>
                 <ul className="divide-y divide-border border-y border-border">
-                  {portfolioData.hobbies.map((hobby) => (
+                  {data.hobbies.map((hobby) => (
                     <li
                       key={hobby}
                       className="py-2 font-sans text-xs sm:text-sm text-foreground/90"

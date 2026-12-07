@@ -1,28 +1,29 @@
 import { Link } from '@tanstack/react-router'
 import type { ProjectItem } from '#/data/portfolio-data'
-import { portfolioData } from '#/data/portfolio-data'
+import { getPortfolioData } from '#/data/portfolio-data'
 import { Card } from '#/components/ui/card'
 import { Badge, ProjectStatusBadge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { Tooltip } from '#/components/ui/tooltip'
 import { SectionHeader } from '#/components/shared/section-header'
+import { useLocale } from '#/locales'
 import { ArrowUpRight, Github, Radio } from 'lucide-react'
 
 // Tiered Projects Section: Tier 1 Flagship Case Studies + Tier 2 Secondary Builds Index
 export function ProjectsSection() {
-  const flagshipProjects = portfolioData.projects.filter(
-    (p) => p.tier === 'flagship',
-  )
-  const indexProjects = portfolioData.projects.filter((p) => p.tier === 'index')
+  const { locale, t } = useLocale()
+  const data = getPortfolioData(locale)
+  const flagshipProjects = data.projects.filter((p) => p.tier === 'flagship')
+  const indexProjects = data.projects.filter((p) => p.tier === 'index')
 
   return (
     <section id="projects" className="w-full py-16 lg:py-24">
       <div className="editorial-container space-y-12">
         <SectionHeader
-          indexLabel="01 / SELECTED ENGINEERING & DELIVERY"
-          title="Featured Systems & Case Studies"
-          description="Production platforms, telemetry pipelines, and organizational ledgers architected as Technical Project Manager and Full-Stack Engineer."
-          metaRight={`${String(portfolioData.projects.length).padStart(2, '0')} DOCUMENTED SYSTEMS`}
+          indexLabel={t.projects.indexLabel}
+          title={t.projects.title}
+          description={t.projects.description}
+          metaRight={`${String(data.projects.length).padStart(2, '0')} ${t.projects.documentedSuffix}`}
         />
 
         {/* Tier 1: 4 Flagship Case Study Cards */}
@@ -38,11 +39,11 @@ export function ProjectsSection() {
             <div className="inline-flex items-center gap-2">
               <span className="size-1.5 bg-red shrink-0" />
               <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground font-medium">
-                01.B / MORE SHIPPED SYSTEMS ({indexProjects.length})
+                {t.projects.moreShippedTitle} ({indexProjects.length})
               </h3>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground hidden sm:inline">
-              CLICK ROW FOR FULL DOSSIER
+              {t.projects.clickRowHint}
             </span>
           </div>
 
@@ -58,6 +59,7 @@ export function ProjectsSection() {
 }
 
 function FlagshipProjectCard({ project }: { project: ProjectItem }) {
+  const { t } = useLocale()
   const displayTags = project.featuredTags ?? project.technologies.slice(0, 5)
   const remainingCount = Math.max(
     0,
@@ -65,6 +67,8 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
   )
   const previewImage = project.gallery?.find((g) => g.type !== 'pdf')?.imageUrl
   const captureCount = project.gallery?.length ?? 0
+  const captureWord =
+    captureCount === 1 ? t.projects.captureSingular : t.projects.capturePlural
 
   return (
     <Card className="overflow-hidden">
@@ -78,7 +82,7 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
                 {project.code} // {project.categoryLabel}
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
-                {captureCount} {captureCount === 1 ? 'capture' : 'captures'}
+                {captureCount} {captureWord}
               </span>
             </div>
             {previewImage ? (
@@ -96,7 +100,7 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
               </Link>
             ) : (
               <div className="aspect-video w-full flex items-center justify-center font-mono text-xs text-muted-foreground">
-                ARCHITECTURE ARTIFACT SLOT
+                {t.projects.artifactSlot}
               </div>
             )}
           </div>
@@ -151,7 +155,7 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
                 </h3>
               </Link>
               <p className="font-mono text-xs text-muted-foreground">
-                ROLE:{' '}
+                {t.projects.rolePrefix}{' '}
                 <span className="text-foreground font-medium">
                   {project.role}
                 </span>
@@ -171,7 +175,9 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
                 </Badge>
               ))}
               {remainingCount > 0 && (
-                <Badge variant="mono">+{remainingCount} more</Badge>
+                <Badge variant="mono">
+                  +{remainingCount} {t.projects.moreSuffix}
+                </Badge>
               )}
             </div>
           </div>
@@ -181,8 +187,7 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
             <Link to="/proyek/$slug" params={{ slug: project.slug }}>
               <Button variant="default" size="sm" className="gap-1.5">
                 <span>
-                  Case Study ({captureCount}{' '}
-                  {captureCount === 1 ? 'capture' : 'captures'})
+                  {t.projects.caseStudyBtn} ({captureCount} {captureWord})
                 </span>
                 <ArrowUpRight className="size-3.5" />
               </Button>
@@ -196,7 +201,7 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
               >
                 <Button variant="outline" size="sm" className="gap-1.5">
                   <Radio className="size-3.5 text-red" />
-                  <span>System Design</span>
+                  <span>{t.projects.systemDesignBtn}</span>
                 </Button>
               </a>
             )}
@@ -208,14 +213,14 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
                 rel="noopener noreferrer"
               >
                 <Button variant="outline" size="sm" className="gap-1.5">
-                  <span>Live Demo</span>
+                  <span>{t.projects.liveDemoBtn}</span>
                   <ArrowUpRight className="size-3.5 text-muted-foreground" />
                 </Button>
               </a>
             )}
 
             {project.repoUrl && (
-              <Tooltip content="Open GitHub repository" side="top">
+              <Tooltip content={t.projects.repoTooltip} side="top">
                 <a
                   href={project.repoUrl}
                   target="_blank"
@@ -225,7 +230,7 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
                     variant="outline"
                     size="icon"
                     className="h-8 w-8"
-                    aria-label={`Open ${project.title} GitHub repository`}
+                    aria-label={`${project.title} ${t.projects.repoTooltip}`}
                   >
                     <Github className="size-3.5" />
                   </Button>
@@ -240,6 +245,7 @@ function FlagshipProjectCard({ project }: { project: ProjectItem }) {
 }
 
 function CompactProjectRow({ project }: { project: ProjectItem }) {
+  const { t } = useLocale()
   const topTech = project.technologies.slice(0, 3)
   const extraTech = Math.max(0, project.technologies.length - topTech.length)
 
@@ -285,13 +291,16 @@ function CompactProjectRow({ project }: { project: ProjectItem }) {
       {/* Status & Links */}
       <div className="lg:col-span-2 flex items-center justify-between lg:justify-end gap-2">
         <ProjectStatusBadge status={project.status} />
-        <Tooltip content={`Open ${project.code} case study`} side="top">
+        <Tooltip
+          content={`${project.code} ${t.projects.openCaseStudyTooltip}`}
+          side="top"
+        >
           <Link to="/proyek/$slug" params={{ slug: project.slug }}>
             <Button
               variant="outline"
               size="icon"
               className="h-8 w-8"
-              aria-label={`Open ${project.title} case study`}
+              aria-label={`${project.title} ${t.projects.openCaseStudyTooltip}`}
             >
               <ArrowUpRight className="size-3.5" />
             </Button>

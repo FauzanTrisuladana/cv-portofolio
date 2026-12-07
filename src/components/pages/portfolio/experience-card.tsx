@@ -1,40 +1,12 @@
 import { Link } from '@tanstack/react-router'
-import { portfolioData } from '#/data/portfolio-data'
+import { getPortfolioData } from '#/data/portfolio-data'
 import type { ExperienceItem } from '#/data/portfolio-data'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
+import { useLocale } from '#/locales'
 import { ArrowUpRight, Briefcase } from 'lucide-react'
 
 export type ExperienceTab = 'leadership' | 'creative' | 'all'
-
-interface ExperienceTabOption {
-  id: ExperienceTab
-  label: string
-  count: string
-}
-
-const EXPERIENCE_TABS: ExperienceTabOption[] = [
-  {
-    id: 'leadership',
-    label: 'Engineering, Academic & Organizational Leadership',
-    count: String(
-      portfolioData.experiences.filter((e) => e.tabGroup === 'leadership')
-        .length,
-    ).padStart(2, '0'),
-  },
-  {
-    id: 'creative',
-    label: 'Creative Media, Music & Early Leadership',
-    count: String(
-      portfolioData.experiences.filter((e) => e.tabGroup === 'creative').length,
-    ).padStart(2, '0'),
-  },
-  {
-    id: 'all',
-    label: 'Complete Archive',
-    count: String(portfolioData.experiences.length).padStart(2, '0'),
-  },
-]
 
 interface ExperienceSectionProps {
   activeTab: ExperienceTab
@@ -46,10 +18,36 @@ export function ExperienceSection({
   activeTab,
   onTabChange,
 }: ExperienceSectionProps) {
+  const { locale, t } = useLocale()
+  const data = getPortfolioData(locale)
+
+  const experienceTabs: { id: ExperienceTab; label: string; count: string }[] =
+    [
+      {
+        id: 'leadership',
+        label: t.experience.tabLeadership,
+        count: String(
+          data.experiences.filter((e) => e.tabGroup === 'leadership').length,
+        ).padStart(2, '0'),
+      },
+      {
+        id: 'creative',
+        label: t.experience.tabCreative,
+        count: String(
+          data.experiences.filter((e) => e.tabGroup === 'creative').length,
+        ).padStart(2, '0'),
+      },
+      {
+        id: 'all',
+        label: t.experience.tabAll,
+        count: String(data.experiences.length).padStart(2, '0'),
+      },
+    ]
+
   const filteredExperiences =
     activeTab === 'all'
-      ? portfolioData.experiences
-      : portfolioData.experiences.filter((exp) => exp.tabGroup === activeTab)
+      ? data.experiences
+      : data.experiences.filter((exp) => exp.tabGroup === activeTab)
 
   return (
     <section
@@ -64,25 +62,24 @@ export function ExperienceSection({
               <div className="inline-flex items-center gap-2">
                 <span className="size-1.5 bg-red shrink-0" />
                 <span className="font-mono text-xs uppercase tracking-[0.08em] text-red font-medium">
-                  02 / EXPERIENCE &amp; LEADERSHIP
+                  {t.experience.indexLabel}
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold font-sans tracking-[-0.02em] text-foreground leading-[1.15]">
-                Engineering &amp; Organizational Track Record
+                {t.experience.title}
               </h2>
               <p className="text-sm text-muted-foreground font-sans leading-relaxed">
-                Technical project management, student government oversight,
-                multimedia broadcast coordination, and ensemble leadership.
+                {t.experience.description}
               </p>
             </div>
 
             {/* Filter Tabs */}
             <div
               role="tablist"
-              aria-label="Experience categories"
+              aria-label={t.experience.indexLabel}
               className="border-y border-border divide-y divide-border"
             >
-              {EXPERIENCE_TABS.map((tab) => {
+              {experienceTabs.map((tab) => {
                 const isActive = activeTab === tab.id
                 return (
                   <Button
@@ -123,6 +120,8 @@ export function ExperienceSection({
 }
 
 function ExperienceIndexRow({ item }: { item: ExperienceItem }) {
+  const { t } = useLocale()
+
   return (
     <div className="py-6 flex flex-col sm:flex-row gap-5 items-start group">
       {/* Monochrome-at-rest Organization Logo Slot */}
@@ -130,7 +129,7 @@ function ExperienceIndexRow({ item }: { item: ExperienceItem }) {
         to="/pengalaman/$slug"
         params={{ slug: item.slug }}
         className="shrink-0"
-        title={`View ${item.title} dossier`}
+        title={item.title}
       >
         <div className="size-12 rounded-md border border-border bg-card p-2 flex items-center justify-center overflow-hidden">
           {item.logoUrl ? (
@@ -191,7 +190,7 @@ function ExperienceIndexRow({ item }: { item: ExperienceItem }) {
             params={{ slug: item.slug }}
             className="inline-flex items-center gap-1 font-mono text-xs font-medium text-red hover:underline shrink-0"
           >
-            <span>View Case Study</span>
+            <span>{t.experience.viewCaseStudy}</span>
             <ArrowUpRight className="size-3.5" />
           </Link>
         </div>

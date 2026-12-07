@@ -1,9 +1,14 @@
-import { portfolioData, quickProofItems } from '#/data/portfolio-data'
+import { getPortfolioData, getQuickProofItems } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
+import { useLocale } from '#/locales'
 import { ArrowDown, ArrowRight, FileText } from 'lucide-react'
 
 // Editorial Hero: asymmetrical 7/5 split with architectural portrait frame & 4-cell proof bar
 export function Hero() {
+  const { locale, t } = useLocale()
+  const data = getPortfolioData(locale)
+  const proofItems = getQuickProofItems(locale)
+
   return (
     <section className="w-full pt-10 pb-0 lg:pt-14">
       <div className="editorial-container">
@@ -14,23 +19,23 @@ export function Hero() {
             <div className="inline-flex items-center gap-2.5">
               <span className="size-2 bg-red shrink-0" />
               <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.08em] text-red font-medium">
-                {portfolioData.badgeStatus}
+                {data.badgeStatus}
               </span>
             </div>
 
             {/* Display H1 & Editorial Subtitle */}
             <div className="space-y-3">
               <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold font-sans tracking-[-0.03em] text-foreground leading-[1.05]">
-                {portfolioData.name}
+                {data.name}
               </h1>
               <p className="text-lg sm:text-xl font-sans font-medium text-muted-foreground leading-snug">
-                {portfolioData.headline} — shaping{' '}
+                {data.headline} — {t.hero.subtitlePrefix}{' '}
                 <span className="font-serif italic text-foreground">
-                  structured delivery
+                  {t.hero.subtitleDelivery}
                 </span>{' '}
-                &amp;{' '}
+                {t.hero.subtitleAnd}{' '}
                 <span className="font-serif italic text-foreground">
-                  resilient system architecture
+                  {t.hero.subtitleArchitecture}
                 </span>
                 .
               </p>
@@ -38,26 +43,26 @@ export function Hero() {
 
             {/* Concise 3-Line Bio */}
             <p className="text-sm sm:text-base font-sans text-muted-foreground leading-[1.6] max-w-2xl">
-              {portfolioData.about}
+              {data.about}
             </p>
 
             {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a href="#projects">
                 <Button variant="default" size="lg" className="gap-2">
-                  <span>View Flagship Work</span>
+                  <span>{t.hero.viewFlagshipWork}</span>
                   <ArrowDown className="size-4" />
                 </Button>
               </a>
 
               <a
-                href="/CV.pdf"
-                download="CV.pdf"
-                title="Download Official Curriculum Vitae (PDF)"
+                href={t.nav.cvHref}
+                download={t.nav.cvDownloadName}
+                title={t.nav.downloadCvTitle}
               >
                 <Button variant="outline" size="lg" className="gap-2">
                   <FileText className="size-4 text-red" />
-                  <span>Download CV (PDF)</span>
+                  <span>{t.nav.downloadCvFull}</span>
                 </Button>
               </a>
 
@@ -67,7 +72,7 @@ export function Hero() {
                   size="default"
                   className="gap-1.5 px-2 text-sm font-serif italic"
                 >
-                  <span>Read Memoir</span>
+                  <span>{t.hero.readMemoir}</span>
                   <ArrowRight className="size-3.5" />
                 </Button>
               </a>
@@ -80,10 +85,10 @@ export function Hero() {
               {/* Top Mono Artifact Bar */}
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-card">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                  FIG. 01 // PORTRAIT
+                  {t.hero.portraitCaption}
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-red font-medium">
-                  SLEMAN, YK
+                  {t.hero.portraitLocation}
                 </span>
               </div>
 
@@ -101,8 +106,8 @@ export function Hero() {
                 </div>
 
                 <img
-                  src={portfolioData.photoUrl}
-                  alt={portfolioData.name}
+                  src={data.photoUrl}
+                  alt={data.name}
                   className="relative z-10 w-full h-full object-contain object-bottom"
                 />
               </div>
@@ -112,7 +117,7 @@ export function Hero() {
 
         {/* Bottom 4-Cell Hairline Quick-Proof Bar */}
         <div className="mt-10 lg:mt-12 border-y border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
-          {quickProofItems.map((item) => (
+          {proofItems.map((item) => (
             <div
               key={item.label}
               className="py-4 sm:px-5 first:sm:pl-0 last:sm:pr-0"

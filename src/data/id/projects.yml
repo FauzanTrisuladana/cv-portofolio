@@ -1,0 +1,449 @@
+# === Sistem Rekayasa Terdokumentasi (PROJ-01 - PROJ-09) ===
+projects:
+  - id: bbj-update-sistem
+    code: PROJ-01
+    tier: flagship
+    categoryLabel: Platform Web Full-Stack
+    slug: bbj-update-sistem
+    title: Berbagi Bites Jogja — Modernisasi Sistem
+    role: Project Manager, System Analyst & Full-Stack Developer
+    period: Okt 2026 – Sekarang
+    category: web
+    status: Development
+    summary: >-
+      Transformasi arsitektur platform Berbagi Bites Jogja dari monolit Laravel
+      lama menuju backend Go berkecepatan tinggi dan frontend TanStack Start
+      (React 19), mengutamakan kecepatan respons, UI/UX intuitif, dan alur
+      penyelamatan pangan publik yang ringkas.
+    problemStatement: >-
+      Alur kerja monolit Laravel lama menimbulkan waktu respons lambat,
+      keterikatan erat antara halaman penyelamatan pangan publik dan operasi
+      distribusi, serta keterbatasan deployment pada infrastruktur VPS bersama.
+    keyFeatures:
+      - Modernisasi arsitektur dari Laravel monolit lama menuju backend Go berperforma tinggi dan frontend TanStack Start.
+      - Role-Based Access Control (RBAC) untuk donatur, organisasi mitra, dan relawan kurir.
+      - Arsitektur layanan mikro terkontainerisasi dengan Podman dan reverse-proxy melalui Caddy2.
+      - Deployment aktif pada infrastruktur VPS khusus dengan perlindungan edge Cloudflare.
+    technologies:
+      - Go
+      - PostgreSQL
+      - Tanstack Start
+      - NextJS
+      - Podman
+      - Caddy
+      - RustFS
+      - Laravel
+      - MySQL
+      - Wordpress
+      - Nginx
+      - Cloudflare
+    featuredTags:
+      - Go
+      - TanStack Start
+      - PostgreSQL
+      - Podman
+      - Caddy
+    architectureNodes:
+      - layer: Edge & Proxy
+        detail: Cloudflare DNS + Caddy2 TLS
+      - layer: Frontend SSR
+        detail: TanStack Start (React 19)
+      - layer: Core API
+        detail: Layanan Mikro Go + RBAC
+      - layer: Penyimpanan & Ops
+        detail: PostgreSQL + RustFS + Podman
+    gallery:
+      - title: Halaman Utama & Hero Berbagi Bites Jogja
+        imageUrl: /dokumentasi/bbj/bbj-halaman-utama.png
+        caption: Halaman publik yang menampilkan misi, penghitung dampak penyelamatan pangan, dan jalur donasi cepat.
+      - title: Alur Distribusi Penyelamatan Pangan
+        imageUrl: /dokumentasi/bbj/bbj-alur-distribusi.png
+        caption: Antarmuka operasional distribusi yang menghubungkan donatur pangan, relawan logistik, dan titik penerima.
+      - title: Manajemen Inventaris Pangan Surplus
+        imageUrl: /dokumentasi/bbj/bbj-inventaris-surplus.png
+        caption: Buku besar inventaris administratif untuk melacak kuantitas penyelamatan, jadwal kedaluwarsa, dan status penyimpanan.
+      - title: Telemetri Sistem Langsung & Metrik Dampak
+        imageUrl: /dokumentasi/bbj/bbj-analitik-dampak.png
+        caption: Visualisasi data real-time volume pangan terselamatkan, mitigasi CO2, dan simpul komunitas aktif.
+    liveUrl: https://bbj.trisuladana.com
+    repoUrl: https://github.com/FauzanTrisuladana
+
+  - id: deteksi-keramaian-ap-pmld
+    code: PROJ-02
+    tier: flagship
+    categoryLabel: Telemetri Jaringan
+    slug: deteksi-keramaian-ap-pmld
+    title: Deteksi Kepadatan Keramaian melalui Access Point Jaringan
+    role: UI/UX Designer & Frontend Developer
+    period: Agu – Des 2026
+    category: network
+    status: Development
+    summary: >-
+      Proyek rekayasa universitas lintas disiplin (PMLD) yang mengembangkan
+      sistem deteksi kepadatan keramaian dan okupansi ruang kampus secara
+      real-time dengan menganalisis telemetri Access Point (AP) nirkabel—klien
+      terhubung aktif (nClients), throughput WiFi, dan laju paket TX/RX per detik.
+    problemStatement: >-
+      Pengelola fasilitas kampus belum memiliki visibilitas okupansi ruang dan
+      gedung secara real-time yang menjaga privasi tanpa memasang perangkat
+      kamera di seluruh zona akademik.
+    keyFeatures:
+      - Estimasi kepadatan spasial tingkat kampus memanfaatkan telemetri Access Point nirkabel.
+      - Analisis real-time klien aktif (nClients), konsumsi bandwidth, dan kecepatan paket TX/RX per detik.
+      - Pemantauan spasial tanpa kamera untuk menjamin kepatuhan privasi mahasiswa dan dosen.
+      - Spesifikasi desain arsitektur sistem interaktif tersedia di pmld.trisuladana.com/desain.
+    technologies:
+      - Laravel
+      - MySQL
+      - Tailwind CSS
+      - Tanstack Start
+      - Docker
+      - Cloudflare
+    featuredTags:
+      - TanStack Start
+      - Laravel
+      - MySQL
+      - Tailwind CSS
+      - Docker
+    architectureNodes:
+      - layer: Ingest Telemetri
+        detail: AP Nirkabel nClients & PPS
+      - layer: API Pemrosesan
+        detail: Mesin Telemetri Laravel
+      - layer: Basis Data Time-Series
+        detail: Okupansi Spasial MySQL
+      - layer: Visualisasi
+        detail: UI Heatmap TanStack Start
+    gallery:
+      - title: Peta Panas Kepadatan Keramaian Access Point Kampus
+        imageUrl: /dokumentasi/crowd-detection/crowd-ap-heatmap-kepadatan.png
+        caption: Visualisasi spasial yang memetakan tingkat kepadatan keramaian dan okupansi perangkat aktif per zona AP nirkabel.
+      - title: Konsol Analisis Throughput & Paket Telemetri
+        imageUrl: /dokumentasi/crowd-detection/crowd-ap-analisis-throughput.png
+        caption: Analitik terperinci untuk melacak koneksi klien (nClients), konsumsi bandwidth, dan kecepatan paket TX/RX per detik.
+    repoUrl: https://github.com/kaireiras/WP4
+    liveUrl: https://pmld.trisuladana.com
+    systemDesignUrl: https://pmld.trisuladana.com/desain
+
+  - id: akuntansi-koperasi-trisula
+    code: PROJ-03
+    tier: flagship
+    categoryLabel: Buku Besar Web Koperasi
+    slug: akuntansi-koperasi-trisula
+    title: Sistem Akuntansi Koperasi Trisula
+    role: Project Manager
+    period: '2026'
+    category: system
+    status: Development
+    summary: >-
+      Modernisasi mesin akuntansi koperasi Trisula, mengubah alur pembukuan
+      Excel luring lama menjadi aplikasi web otomatis berbasis peran dengan
+      kemampuan neraca keuangan dan buku besar.
+    problemStatement: >-
+      Spreadsheet Excel luring menimbulkan kesalahan rekonsiliasi manual,
+      ketiadaan jejak audit multi-peran antara bendahara dan peninjau pengurus,
+      serta keterlambatan pelaporan neraca bulanan.
+    keyFeatures:
+      - Mengubah spreadsheet Excel luring lama menjadi aplikasi web otomatis berbasis peran.
+      - Mesin pembukuan berpasangan (double-entry) dengan pembuatan buku besar otomatis.
+      - Integrasi Spatie RBAC untuk peran pengurus, bendahara, dan auditor.
+      - Pembuatan instan neraca, laporan laba rugi, dan jurnal umum.
+    technologies:
+      - Tanstack Start
+      - Tailwind CSS
+      - MySQL
+      - Laravel
+      - Spatie Role-Based Access Control
+      - Podman
+      - Vercel
+      - Cloudflare
+    featuredTags:
+      - TanStack Start
+      - Laravel
+      - Spatie RBAC
+      - MySQL
+      - Podman
+    architectureNodes:
+      - layer: Portal Klien
+        detail: TanStack Start + Tailwind
+      - layer: Kontrol Akses
+        detail: Spatie RBAC Multi-Peran
+      - layer: Mesin Buku Besar
+        detail: API Double-Entry Laravel
+      - layer: Penyimpanan Audit
+        detail: MySQL + Kontainer Podman
+    gallery:
+      - title: Buku Besar & Jurnal Kas Koperasi
+        imageUrl: /dokumentasi/trisula/trisula-koperasi-buku-besar.png
+        caption: Antarmuka pembukuan berpasangan otomatis yang menggantikan spreadsheet lama dengan jurnal umum terstruktur.
+      - title: Validasi Voucher Transaksi Keuangan
+        imageUrl: /dokumentasi/trisula/trisula-koperasi-jurnal-transaksi.png
+        caption: Layar pencatatan debit/kredit berbasis peran dengan pengecekan saldo real-time dan verifikasi audit bertingkat.
+      - title: Neraca Keuangan & Laporan Audit Finansial
+        imageUrl: /dokumentasi/trisula/trisula-koperasi-neraca-keuangan.png
+        caption: Neraca otomatis, laporan laba rugi, dan lembar audit keuangan yang dapat diekspor.
+    repoUrl: https://github.com/Akuntansi-Koperasi/
+    liveUrl: https://kop.trisuladana.com
+
+  - id: akuntansi-pemuda-nogotirto-5
+    code: PROJ-04
+    tier: index
+    categoryLabel: Aplikasi Web Keuangan
+    slug: akuntansi-pemuda-nogotirto-5
+    title: Sistem Keuangan & Akuntansi Pemuda (Nogotirto 5)
+    role: Full-Stack Developer
+    period: Juni 2026
+    category: web
+    status: Live
+    summary: >-
+      Aplikasi web akuntansi dan manajemen kas end-to-end untuk organisasi
+      pemuda Nogotirto 5, menggantikan pencatatan manual dengan rekonsiliasi arus
+      kas otomatis, akses buku besar berbasis peran, dan pelaporan digital.
+    keyFeatures:
+      - Rekonsiliasi arus kas otomatis dan pencatatan kas kecil.
+      - Digitalisasi bukti pembayaran kuitansi dan rincian kategori anggaran.
+      - Laporan keuangan yang dapat diekspor untuk rapat pertanggungjawaban warga.
+      - Repositori terpisah antara frontend (TanStack Start) dan backend (Laravel REST API).
+    technologies:
+      - Tanstack Start
+      - Tailwind CSS
+      - MySQL
+      - Laravel
+      - Podman
+      - Vercel
+      - Cloudflare
+    gallery:
+      - title: Dasbor Kas Pemuda & Rekonsiliasi Tunai
+        imageUrl: /dokumentasi/keuangan-pemuda/keuangan-pemuda-dasbor-kas.png
+        caption: Ringkasan keuangan real-time yang menampilkan saldo kas saat ini, arus kas operasional, dan pengeluaran bulanan.
+      - title: Digitalisasi Kuitansi & Klasifikasi Pengeluaran
+        imageUrl: /dokumentasi/keuangan-pemuda/keuangan-pemuda-kuitansi-pengeluaran.png
+        caption: Arsip kuitansi digital yang mengklasifikasikan nota kas kecil, tagihan vendor, dan anggaran kegiatan.
+      - title: Laporan Keuangan & Ekspor Pertanggungjawaban
+        imageUrl: /dokumentasi/keuangan-pemuda/keuangan-pemuda-laporan-keuangan.png
+        caption: Pembuatan buku besar pertanggungjawaban untuk rapat rutin pemuda bulanan dan pelaporan tahunan.
+    liveUrl: https://kpngt5.trisuladana.com/
+    repoUrl: https://github.com/FauzanTrisuladana/FE-Akuntansi-Pemuda
+    feRepoUrl: https://github.com/FauzanTrisuladana/FE-Akuntansi-Pemuda
+    beRepoUrl: https://github.com/FauzanTrisuladana/BE-Akuntansi-Pemuda
+
+  - id: presensi-kpri-bina-sejahtera
+    code: PROJ-05
+    tier: flagship
+    categoryLabel: Android & Dasbor Web
+    slug: presensi-kpri-bina-sejahtera
+    title: Sistem Presensi KPRI Bina Sejahtera
+    role: Project Manager, Backend Developer & System Analyst
+    period: Februari 2026
+    category: mobile
+    status: Live
+    summary: >-
+      Sistem pelacakan kehadiran pegawai dan anggota koperasi terintegrasi yang
+      memadukan aplikasi mobile Android dengan dasbor manajemen web terpusat
+      untuk validasi kehadiran dan pengawasan administratif.
+    problemStatement: >-
+      Pencatatan kehadiran manual rentan terhadap absensi di luar lokasi dan
+      memerlukan rekapitulasi spreadsheet bulanan yang menyita waktu untuk
+      penggajian dan verifikasi shift koperasi.
+    keyFeatures:
+      - Klien presensi mobile Android dengan geofencing GPS berpresisi tinggi.
+      - Mekanisme pencegahan kecurangan yang memastikan check-in hanya sah di dalam perimeter kantor resmi.
+      - Dasbor web administratif untuk pemantauan shift real-time dan persetujuan kehadiran.
+      - Rekap kehadiran bulanan otomatis dan laporan penggajian yang dapat diekspor.
+    technologies:
+      - Kotlin
+      - Mobile Maps & Geofencing
+      - Tanstack Start
+      - Tailwind CSS
+      - Laravel
+      - Podman
+      - MySQL
+      - Cloudflare
+    featuredTags:
+      - Kotlin
+      - Geofencing
+      - Laravel
+      - TanStack Start
+      - MySQL
+    architectureNodes:
+      - layer: Klien Mobile
+        detail: Android Kotlin + GPS Fence
+      - layer: API Validasi
+        detail: Pengecekan Perimeter Laravel
+      - layer: Konsol Admin
+        detail: Dasbor TanStack Start
+      - layer: Data & Edge
+        detail: MySQL + Podman + Cloudflare
+    gallery:
+      - title: Layar Check-In Presensi GPS Mobile
+        imageUrl: /dokumentasi/presensi/presensi-mobile-geofencing-gps.png
+        caption: Antarmuka klien Android yang memvalidasi kecocokan koordinat GPS real-time di dalam geofence kantor resmi.
+      - title: Konsol Pemantauan Admin Kehadiran Terpusat
+        imageUrl: /dokumentasi/presensi/presensi-admin-konsol-kehadiran.png
+        caption: Dasbor administratif web untuk memantau kehadiran pegawai, jadwal shift, dan perizinan.
+    liveUrl: https://presensi-beta.trisuladana.com/
+    repoUrl: https://github.com/Presensi-KPRI-Bina-Sejahtera
+
+  - id: web-voting-lomba-nogotirto-5
+    code: PROJ-06
+    tier: index
+    categoryLabel: Web Voting Real-Time
+    slug: web-voting-lomba-nogotirto-5
+    title: Platform Voting Komunitas Real-Time (Nogotirto 5)
+    role: Full-Stack Developer
+    period: Agustus 2026
+    category: web
+    status: Completed
+    summary: >-
+      Aplikasi web pemilihan dan pemungutan suara lomba komunitas secara
+      real-time untuk warga Nogotirto 5, dibangun dengan Laravel REST API
+      terkontainerisasi dan TanStack Start untuk pembaruan perolehan suara
+      instan, pemungutan suara aman, dan verifikasi otomatis.
+    keyFeatures:
+      - Pengiriman surat suara digital berkonkurensi tinggi untuk pemilihan komunitas lokal.
+      - Verifikasi token tunggal aman untuk mencegah suara ganda atau palsu.
+      - Penghitungan suara real-time dengan umpan balik visual seketika.
+      - API Laravel terkontainerisasi yang dipasangkan dengan frontend TanStack Start.
+    technologies:
+      - Tanstack Start
+      - Tailwind CSS
+      - MySQL
+      - Laravel
+      - Podman
+      - Cloudflare
+    gallery:
+      - title: Antarmuka Surat Suara Voting Komunitas
+        imageUrl: /dokumentasi/voting/voting-surat-suara-kandidat.png
+        caption: Surat suara responsif mobile dengan pratinjau kandidat, tab kategori, dan verifikasi token tunggal.
+      - title: Dasbor Rekapitulasi & Validasi Suara Real-Time
+        imageUrl: /dokumentasi/voting/voting-dasbor-rekapitulasi-suara.png
+        caption: Mesin agregasi suara langsung yang menghitung persentase real-time, statistik partisipasi, dan log suara.
+    liveUrl: https://vote.trisuladana.com
+    repoUrl: https://github.com/FauzanTrisuladana/Fe-Voting
+    feRepoUrl: https://github.com/FauzanTrisuladana/Fe-Voting
+    beRepoUrl: https://github.com/FauzanTrisuladana/Be-Voting
+
+  - id: cerdas-cermat-proyektor-nogotirto
+    code: PROJ-07
+    tier: index
+    categoryLabel: Kuis Proyektor Langsung
+    slug: cerdas-cermat-proyektor-nogotirto
+    title: Sistem Proyeksi & Kuis Interaktif Langsung (Cerdas Cermat & TTS)
+    role: Full-Stack Developer
+    period: Agustus 2026
+    category: web
+    status: Completed
+    summary: >-
+      Platform proyeksi audiens langsung dan kompetisi interaktif untuk lomba
+      cerdas cermat serta teka-teki silang warga, menyinkronkan antarmuka juri
+      dan layar proyektor secara real-time melalui Pusher.io WebSockets.
+    keyFeatures:
+      - Arsitektur layar ganda yang menyinkronkan laptop juri dan proyektor panggung.
+      - Komunikasi event real-time sub-detik berbasis Pusher.io WebSockets.
+      - 'Format kuis panggung interaktif: pengisian teka-teki silang langsung dan tebak gambar bertahap.'
+      - Penghitungan skor otomatis dan animasi papan peringkat instan.
+    technologies:
+      - Tanstack Start
+      - Tailwind CSS
+      - Pusher / WebSocket
+      - Laravel
+      - Podman
+      - MySQL
+      - Cloudflare
+    gallery:
+      - title: Arena Permainan Interaktif Layar Proyektor
+        imageUrl: /dokumentasi/cc/cc-arena-proyektor.png
+        caption: Tampilan proyektor panggung yang menampilkan soal kuis interaktif, indikator peserta aktif, dan pewaktu.
+      - title: Konsol Kontrol & Penilaian Juri
+        imageUrl: /dokumentasi/cc/cc-kontrol-skor-juri.png
+        caption: Antarmuka laptop juri untuk memberi skor, memicu perpindahan soal, dan mengatur babak permainan secara real-time.
+      - title: Grid Teka-Teki Silang (TTS) Panggung Interaktif
+        imageUrl: /dokumentasi/cc/cc-grid-teka-teki-silang.png
+        caption: Grid TTS dinamis yang mengisi huruf secara real-time saat peserta menjawab benar.
+      - title: Panggung Ungkap Tebak Gambar
+        imageUrl: /dokumentasi/cc/cc-panggung-tebak-gambar.png
+        caption: Teka-teki gambar multi-ubin yang membuka petunjuk visual secara bertahap berdasarkan jawaban benar.
+      - title: Penghitungan Poin Langsung & Papan Peringkat
+        imageUrl: /dokumentasi/cc/cc-papan-peringkat-live.png
+        caption: Penghitungan poin instan dan klasemen podium yang tersinkronisasi melalui Pusher.io WebSockets.
+    liveUrl: https://cc.trisuladana.com/proyektor
+    adminUrl: https://cc.trisuladana.com/admin
+    repoUrl: https://github.com/FauzanTrisuladana/Fe-Cerdas-Cermat
+    feRepoUrl: https://github.com/FauzanTrisuladana/Fe-Cerdas-Cermat
+    beRepoUrl: https://github.com/FauzanTrisuladana/Be-Cerdas-Cermat
+
+  - id: trisula-link-shortener
+    code: PROJ-08
+    tier: index
+    categoryLabel: Pemendek URL & Analitik
+    slug: trisula-link-shortener
+    title: Platform Pemendek URL & Analitik Tautan
+    role: Full-Stack Developer
+    period: Desember 2025
+    category: web
+    status: Completed
+    summary: >-
+      Platform pemendek dan pengalihan URL berperforma tinggi berbasis Laravel
+      full-stack, dikemas dengan Podman di balik Cloudflare CDN, dilengkapi
+      pembuatan alias kustom dan pelacakan analitik klik real-time.
+    keyFeatures:
+      - Mesin pengalihan tautan berthroughput tinggi berbasis Laravel full-stack.
+      - Pembuatan alias kustom dan vanity slug dengan pengecekan benturan duplikat.
+      - Generator kode QR otomatis untuk berbagi tautan mobile secara instan.
+      - Analitik klik pengunjung real-time, telemetri perangkat, dan pelacakan sumber rujukan.
+      - Deployment kontainer produksi menggunakan Podman di balik proxy SSL Cloudflare.
+    technologies:
+      - Laravel
+      - MySQL
+      - Tailwind CSS
+      - Podman
+      - Cloudflare
+      - RESTful API
+    gallery:
+      - title: Dasbor Pengelolaan Pemendek URL
+        imageUrl: /dokumentasi/shortener/shortener-dasbor-daftar-tautan.png
+        caption: Antarmuka administratif untuk membuat tautan pendek dan mengelola tujuan pengalihan.
+      - title: Analitik & Metrik Klik Tautan Real-Time
+        imageUrl: /dokumentasi/shortener/shortener-analitik-klik-pengunjung.png
+        caption: Dasbor telemetri yang menampilkan klik pengunjung, agen peramban, dan sumber perujuk.
+      - title: Konfigurasi Slug Kustom & Kode QR
+        imageUrl: /dokumentasi/shortener/shortener-konfigurasi-alias-qrcode.png
+        caption: Tampilan pembuatan vanity slug kustom dengan pratinjau kode QR dinamis.
+
+  - id: sia-ugm-pad
+    code: PROJ-09
+    tier: index
+    categoryLabel: Sistem Akademik
+    slug: sia-ugm-pad
+    title: Sistem Informasi Akademik & Penerimaan Mahasiswa (SIA UGM - PAD)
+    role: Project Manager
+    period: 2025 – 2026
+    category: system
+    status: Completed
+    summary: >-
+      Proyek aplikasi dasar universitas (PAD) yang merancang dan mengembangkan
+      Sistem Informasi Akademik (SIA) komprehensif beserta portal penerimaan
+      dan pendaftaran mahasiswa baru (PMB) untuk perguruan tinggi.
+    keyFeatures:
+      - Sistem Informasi Akademik (SIA) komprehensif dan portal penerimaan mahasiswa baru (PMB).
+      - Pengisian KRS modular, penghitungan SKS otomatis, dan evaluasi IPK.
+      - Arsitektur basis data relasional ekstensif dengan spesifikasi ERD lengkap.
+      - Dokumentasi operasional penuh dan buku panduan pengguna.
+    technologies:
+      - NextJS
+      - Tailwind CSS
+      - MySQL
+      - Laravel
+      - Reverb
+      - Pusher
+      - Podman
+      - Vercel
+    gallery:
+      - title: Diagram ERD Relasional Sistem Akademik Komprehensif
+        imageUrl: /dokumentasi/sia/sia-diagram-erd-relasi.jpg
+        caption: Skema basis data relasional berukuran 6000x7000px yang merinci tabel, foreign key, dan logika bisnis akademik.
+      - title: Arsitektur Sistem Lengkap & Buku Panduan Operasional
+        imageUrl: /dokumentasi/sia/sia-buku-panduan-operasional.pdf
+        caption: Buku panduan operasional resmi yang mendokumentasikan alur kerja administratif, manajemen mata kuliah, dan penggunaan portal.
+        type: pdf
+    repoUrl: https://github.com/SIA-UGN

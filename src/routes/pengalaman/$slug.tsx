@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { getExperienceBySlug, portfolioData } from '#/data/portfolio-data'
+import { getExperienceBySlug, getPortfolioData } from '#/data/portfolio-data'
 import type { ExperienceItem } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
 import { Badge } from '#/components/ui/badge'
+import { useLocale } from '#/locales'
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,15 +24,17 @@ export const Route = createFileRoute('/pengalaman/$slug')({
 })
 
 function ExperienceDetailPage() {
-  const experience = Route.useLoaderData()
-  const currentIdx = portfolioData.experiences.findIndex(
-    (e) => e.slug === experience.slug,
-  )
-  const prevExp =
-    currentIdx > 0 ? portfolioData.experiences[currentIdx - 1] : null
+  const loaderExperience = Route.useLoaderData()
+  const { locale, t } = useLocale()
+  const experience =
+    getExperienceBySlug(loaderExperience.slug, locale) ?? loaderExperience
+  const allExperiences = getPortfolioData(locale).experiences
+
+  const currentIdx = allExperiences.findIndex((e) => e.slug === experience.slug)
+  const prevExp = currentIdx > 0 ? allExperiences[currentIdx - 1] : null
   const nextExp =
-    currentIdx >= 0 && currentIdx < portfolioData.experiences.length - 1
-      ? portfolioData.experiences[currentIdx + 1]
+    currentIdx >= 0 && currentIdx < allExperiences.length - 1
+      ? allExperiences[currentIdx + 1]
       : null
 
   return (
@@ -42,11 +45,11 @@ function ExperienceDetailPage() {
           <Link to="/">
             <Button variant="ghost" size="sm" className="gap-2 px-0">
               <ArrowLeft className="size-4" />
-              <span>Back to Portfolio Index</span>
+              <span>{t.experienceDetail.backToIndex}</span>
             </Button>
           </Link>
           <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            EXPERIENCE DOSSIER // {experience.indexCode}
+            {t.experienceDetail.headerTag} // {experience.indexCode}
           </span>
         </div>
 
@@ -93,7 +96,7 @@ function ExperienceDetailPage() {
                     rel="noopener noreferrer"
                   >
                     <Button variant="default" size="sm" className="gap-2">
-                      <span>Open Live Platform</span>
+                      <span>{t.experienceDetail.openLivePlatform}</span>
                       <ExternalLink className="size-3.5" />
                     </Button>
                   </a>
@@ -106,7 +109,7 @@ function ExperienceDetailPage() {
                   >
                     <Button variant="outline" size="sm" className="gap-2">
                       <Github className="size-3.5" />
-                      <span>GitHub Repository</span>
+                      <span>{t.experienceDetail.githubRepo}</span>
                     </Button>
                   </a>
                 )}
@@ -119,7 +122,7 @@ function ExperienceDetailPage() {
         <div className="border-y border-border grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
           <div className="py-4 sm:px-5 first:sm:pl-0">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
-              INDEX CODE
+              {t.experienceDetail.indexCode}
             </span>
             <span className="font-mono text-sm font-semibold text-red mt-1 block">
               {experience.indexCode}
@@ -127,7 +130,7 @@ function ExperienceDetailPage() {
           </div>
           <div className="py-4 sm:px-5">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
-              TENURE
+              {t.experienceDetail.tenure}
             </span>
             <span className="font-mono text-sm font-medium text-foreground mt-1 block">
               {experience.period}
@@ -135,7 +138,7 @@ function ExperienceDetailPage() {
           </div>
           <div className="py-4 sm:px-5 last:sm:pr-0">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
-              DOMAIN
+              {t.experienceDetail.domain}
             </span>
             <span className="font-sans text-sm font-semibold text-foreground capitalize mt-1 block">
               {experience.category}
@@ -147,7 +150,7 @@ function ExperienceDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-8 space-y-4">
             <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-              01 / KEY CONTRIBUTIONS &amp; STRATEGIC IMPACT
+              {t.experienceDetail.contributionsHeading}
             </span>
             <ol className="border-y border-border divide-y divide-border">
               {experience.responsibilities.map((resp, idx) => (
@@ -165,7 +168,7 @@ function ExperienceDetailPage() {
 
           <div className="lg:col-span-4 space-y-4">
             <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-              02 / TECHNOLOGIES &amp; TOOLING
+              {t.experienceDetail.toolingHeading}
             </span>
             <div className="flex flex-wrap gap-2">
               {experience.technologies.map((tech) => (

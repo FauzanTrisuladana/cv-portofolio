@@ -1,10 +1,11 @@
 import * as React from 'react'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { getProjectBySlug, portfolioData } from '#/data/portfolio-data'
+import { getPortfolioData, getProjectBySlug } from '#/data/portfolio-data'
 import type { ProjectItem, ProjectGalleryItem } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
 import { Badge, ProjectStatusBadge } from '#/components/ui/badge'
 import { Tooltip } from '#/components/ui/tooltip'
+import { useLocale } from '#/locales'
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,7 +32,11 @@ export const Route = createFileRoute('/proyek/$slug')({
 })
 
 function ProjectDetailPage() {
-  const project = Route.useLoaderData()
+  const loaderProject = Route.useLoaderData()
+  const { locale, t } = useLocale()
+  const project = getProjectBySlug(loaderProject.slug, locale) ?? loaderProject
+  const allProjects = getPortfolioData(locale).projects
+
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
 
   const gallery = project.gallery ?? []
@@ -39,14 +44,11 @@ function ProjectDetailPage() {
   const activeModalItem: ProjectGalleryItem | null =
     activeIndex !== null ? (imageGallery[activeIndex] ?? null) : null
 
-  const currentIdx = portfolioData.projects.findIndex(
-    (p) => p.slug === project.slug,
-  )
-  const prevProject =
-    currentIdx > 0 ? portfolioData.projects[currentIdx - 1] : null
+  const currentIdx = allProjects.findIndex((p) => p.slug === project.slug)
+  const prevProject = currentIdx > 0 ? allProjects[currentIdx - 1] : null
   const nextProject =
-    currentIdx >= 0 && currentIdx < portfolioData.projects.length - 1
-      ? portfolioData.projects[currentIdx + 1]
+    currentIdx >= 0 && currentIdx < allProjects.length - 1
+      ? allProjects[currentIdx + 1]
       : null
 
   React.useEffect(() => {
@@ -78,11 +80,11 @@ function ProjectDetailPage() {
           <Link to="/">
             <Button variant="ghost" size="sm" className="gap-2 px-0">
               <ArrowLeft className="size-4" />
-              <span>Back to Portfolio Index</span>
+              <span>{t.projectDetail.backToIndex}</span>
             </Button>
           </Link>
           <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            ENGINEERING CASE STUDY // {project.code}
+            {t.projectDetail.headerTag} // {project.code}
           </span>
         </div>
 
@@ -110,7 +112,7 @@ function ProjectDetailPage() {
                 rel="noopener noreferrer"
               >
                 <Button variant="default" size="default" className="gap-2">
-                  <span>Open Live Platform</span>
+                  <span>{t.projectDetail.openLivePlatform}</span>
                   <ExternalLink className="size-4" />
                 </Button>
               </a>
@@ -123,7 +125,7 @@ function ProjectDetailPage() {
                 rel="noopener noreferrer"
               >
                 <Button variant="outline" size="default" className="gap-2">
-                  <span>Admin Console</span>
+                  <span>{t.projectDetail.adminConsole}</span>
                   <ExternalLink className="size-4 text-muted-foreground" />
                 </Button>
               </a>
@@ -137,7 +139,7 @@ function ProjectDetailPage() {
               >
                 <Button variant="outline" size="default" className="gap-2">
                   <Radio className="size-4 text-red" />
-                  <span>System Design Spec</span>
+                  <span>{t.projectDetail.systemDesignSpec}</span>
                 </Button>
               </a>
             )}
@@ -151,7 +153,7 @@ function ProjectDetailPage() {
                 >
                   <Button variant="outline" size="default" className="gap-2">
                     <Github className="size-4" />
-                    <span>Frontend Repo</span>
+                    <span>{t.projectDetail.frontendRepo}</span>
                   </Button>
                 </a>
                 <a
@@ -161,7 +163,7 @@ function ProjectDetailPage() {
                 >
                   <Button variant="outline" size="default" className="gap-2">
                     <Github className="size-4" />
-                    <span>Backend Repo</span>
+                    <span>{t.projectDetail.backendRepo}</span>
                   </Button>
                 </a>
               </>
@@ -173,7 +175,7 @@ function ProjectDetailPage() {
               >
                 <Button variant="outline" size="default" className="gap-2">
                   <Github className="size-4" />
-                  <span>GitHub Repository</span>
+                  <span>{t.projectDetail.githubRepo}</span>
                 </Button>
               </a>
             ) : null}
@@ -184,7 +186,7 @@ function ProjectDetailPage() {
         <div className="border-y border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
           <div className="py-4 sm:px-5 first:sm:pl-0">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
-              DOCUMENT ID
+              {t.projectDetail.documentId}
             </span>
             <span className="font-mono text-sm font-semibold text-red mt-1 block">
               {project.code}
@@ -192,7 +194,7 @@ function ProjectDetailPage() {
           </div>
           <div className="py-4 sm:px-5">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
-              ROLE &amp; OWNERSHIP
+              {t.projectDetail.roleOwnership}
             </span>
             <span className="font-sans text-sm font-semibold text-foreground mt-1 block">
               {project.role}
@@ -200,7 +202,7 @@ function ProjectDetailPage() {
           </div>
           <div className="py-4 sm:px-5">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
-              DELIVERY TIMELINE
+              {t.projectDetail.deliveryTimeline}
             </span>
             <span className="font-mono text-sm font-medium text-foreground mt-1 block">
               {project.period}
@@ -208,10 +210,10 @@ function ProjectDetailPage() {
           </div>
           <div className="py-4 sm:px-5 last:sm:pr-0">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
-              DOCUMENTATION
+              {t.projectDetail.documentation}
             </span>
             <span className="font-mono text-sm font-medium text-foreground mt-1 block">
-              {gallery.length} Visual Artifacts
+              {gallery.length} {t.projectDetail.artifactsSuffix}
             </span>
           </div>
         </div>
@@ -220,7 +222,7 @@ function ProjectDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-border">
           <div className="lg:col-span-5 space-y-3">
             <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-              01 / PROBLEM &amp; OPERATIONAL CONTEXT
+              {t.projectDetail.problemHeading}
             </span>
             <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed">
               {project.problemStatement ?? project.summary}
@@ -230,7 +232,7 @@ function ProjectDetailPage() {
           {project.keyFeatures && project.keyFeatures.length > 0 && (
             <div className="lg:col-span-7 space-y-4">
               <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-                02 / KEY ENGINEERING DELIVERABLES
+                {t.projectDetail.deliverablesHeading}
               </span>
               <ol className="border-y border-border divide-y divide-border">
                 {project.keyFeatures.map((feat, idx) => (
@@ -251,7 +253,7 @@ function ProjectDetailPage() {
         {/* 03 System Architecture Diagram Frame & Complete Tech Stack */}
         <div className="space-y-6 pb-12 border-b border-border">
           <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-            03 / SYSTEM ARCHITECTURE &amp; DOMAIN TOOLING
+            {t.projectDetail.architectureHeading}
           </span>
 
           {project.architectureNodes &&
@@ -259,10 +261,10 @@ function ProjectDetailPage() {
               <div className="rounded-lg border border-border bg-secondary/40 bg-editorial-grid p-6 sm:p-8 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                    TOPOLOGY PIPELINE // {project.code}
+                    {t.projectDetail.topologyPrefix} // {project.code}
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                    4-STAGE FLOW
+                    {t.projectDetail.stageFlowLabel}
                   </span>
                 </div>
 
@@ -273,7 +275,7 @@ function ProjectDetailPage() {
                       className="rounded-md border border-border bg-card p-4 space-y-1.5"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-wider text-red font-semibold block">
-                        STAGE 0{idx + 1}
+                        {t.projectDetail.stagePrefix} 0{idx + 1}
                       </span>
                       <p className="font-sans font-bold text-sm text-foreground">
                         {node.layer}
@@ -301,10 +303,10 @@ function ProjectDetailPage() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold">
-                04 / SYSTEM DOCUMENTATION &amp; CAPTURE GALLERY
+                {t.projectDetail.galleryHeading}
               </span>
               <span className="font-mono text-xs text-muted-foreground">
-                CLICK CAPTURE TO INSPECT FULL RESOLUTION
+                {t.projectDetail.galleryHint}
               </span>
             </div>
 
@@ -344,7 +346,7 @@ function ProjectDetailPage() {
                           className="w-full gap-2"
                         >
                           <Download className="size-3.5" />
-                          <span>Open &amp; Download Document (PDF)</span>
+                          <span>{t.projectDetail.downloadPdf}</span>
                         </Button>
                       </a>
                     </div>
@@ -364,13 +366,16 @@ function ProjectDetailPage() {
                       <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                         FIG. {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <Tooltip content="Expand capture fullscreen" side="top">
+                      <Tooltip
+                        content={t.projectDetail.expandCapture}
+                        side="top"
+                      >
                         <Button
                           variant="ghost"
                           size="icon"
                           className="h-7 w-7"
                           onClick={() => setActiveIndex(imgIdx)}
-                          aria-label={`Expand ${item.title} fullscreen`}
+                          aria-label={`${t.projectDetail.expandCapture}: ${item.title}`}
                         >
                           <Maximize2 className="size-3.5" />
                         </Button>
@@ -457,7 +462,10 @@ function ProjectDetailPage() {
                 <div className="flex items-center gap-1.5 shrink-0">
                   {imageGallery.length > 1 && (
                     <>
-                      <Tooltip content="Previous capture" side="bottom">
+                      <Tooltip
+                        content={t.projectDetail.previousCapture}
+                        side="bottom"
+                      >
                         <Button
                           variant="outline"
                           size="icon"
@@ -468,12 +476,15 @@ function ProjectDetailPage() {
                                 imageGallery.length,
                             )
                           }
-                          aria-label="Previous capture"
+                          aria-label={t.projectDetail.previousCapture}
                         >
                           <ChevronLeft className="size-4" />
                         </Button>
                       </Tooltip>
-                      <Tooltip content="Next capture" side="bottom">
+                      <Tooltip
+                        content={t.projectDetail.nextCapture}
+                        side="bottom"
+                      >
                         <Button
                           variant="outline"
                           size="icon"
@@ -483,20 +494,23 @@ function ProjectDetailPage() {
                               (activeIndex + 1) % imageGallery.length,
                             )
                           }
-                          aria-label="Next capture"
+                          aria-label={t.projectDetail.nextCapture}
                         >
                           <ChevronRight className="size-4" />
                         </Button>
                       </Tooltip>
                     </>
                   )}
-                  <Tooltip content="Close lightbox" side="bottom">
+                  <Tooltip
+                    content={t.projectDetail.closeLightbox}
+                    side="bottom"
+                  >
                     <Button
                       variant="outline"
                       size="icon"
                       className="h-8 w-8"
                       onClick={() => setActiveIndex(null)}
-                      aria-label="Close lightbox"
+                      aria-label={t.projectDetail.closeLightbox}
                     >
                       <X className="size-4" />
                     </Button>

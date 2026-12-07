@@ -1,8 +1,16 @@
-import profileRaw from './profile.yml'
-import educationRaw from './education.yml'
-import capabilitiesRaw from './capabilities.yml'
-import experiencesRaw from './experiences.yml'
-import projectsRaw from './projects.yml'
+import enProfileRaw from './en/profile.yml'
+import enEducationRaw from './en/education.yml'
+import enCapabilitiesRaw from './en/capabilities.yml'
+import enExperiencesRaw from './en/experiences.yml'
+import enProjectsRaw from './en/projects.yml'
+
+import idProfileRaw from './id/profile.yml'
+import idEducationRaw from './id/education.yml'
+import idCapabilitiesRaw from './id/capabilities.yml'
+import idExperiencesRaw from './id/experiences.yml'
+import idProjectsRaw from './id/projects.yml'
+
+import type { Locale } from '#/locales'
 
 export interface SocialLink {
   name: string
@@ -197,65 +205,124 @@ interface ProjectsYml {
   projects: ProjectItem[]
 }
 
-const profile = profileRaw as ProfileYml
-const education = educationRaw as EducationYml
-const capabilities = capabilitiesRaw as CapabilitiesYml
-const experiences = experiencesRaw as ExperiencesYml
-const projects = projectsRaw as ProjectsYml
+function assembleLocaleData(
+  profileRaw: unknown,
+  educationRaw: unknown,
+  capabilitiesRaw: unknown,
+  experiencesRaw: unknown,
+  projectsRaw: unknown,
+): {
+  portfolioData: ProfileData
+  quickProofItems: QuickProofItem[]
+  capabilityPillars: CapabilityPillar[]
+} {
+  const profile = profileRaw as ProfileYml
+  const education = educationRaw as EducationYml
+  const capabilities = capabilitiesRaw as CapabilitiesYml
+  const experiences = experiencesRaw as ExperiencesYml
+  const projects = projectsRaw as ProjectsYml
 
-const dailyDrivers: TechToolItem[] = capabilities.techStack.dailyDrivers.map(
-  (name) => ({
-    name,
-    category: 'daily',
-  }),
-)
+  const dailyDrivers: TechToolItem[] = capabilities.techStack.dailyDrivers.map(
+    (name) => ({
+      name,
+      category: 'daily',
+    }),
+  )
 
-const otherTools: TechToolItem[] = capabilities.techStack.otherTools.map(
-  (name) => ({
-    name,
-    category: 'other',
-  }),
-)
+  const otherTools: TechToolItem[] = capabilities.techStack.otherTools.map(
+    (name) => ({
+      name,
+      category: 'other',
+    }),
+  )
 
-export const portfolioData: ProfileData = {
-  name: profile.name,
-  headline: profile.headline,
-  about: profile.about,
-  extendedPhilosophy: profile.extendedPhilosophy,
-  location: profile.location,
-  photoUrl: profile.photoUrl,
-  badgeStatus: profile.badgeStatus,
-  fastFacts: profile.fastFacts,
-  education: education.education,
-  socials: profile.socials,
-  skills: capabilities.skills,
-  techStack: {
-    title: capabilities.techStack.title,
-    totalCount: dailyDrivers.length + otherTools.length,
-    dailyDrivers,
-    otherTools,
-  },
-  hobbies: profile.hobbies,
-  featuredAutobiography: profile.featuredAutobiography,
-  experiences: experiences.experiences,
-  projects: projects.projects,
-  competitions: education.competitions,
+  return {
+    portfolioData: {
+      name: profile.name,
+      headline: profile.headline,
+      about: profile.about,
+      extendedPhilosophy: profile.extendedPhilosophy,
+      location: profile.location,
+      photoUrl: profile.photoUrl,
+      badgeStatus: profile.badgeStatus,
+      fastFacts: profile.fastFacts,
+      education: education.education,
+      socials: profile.socials,
+      skills: capabilities.skills,
+      techStack: {
+        title: capabilities.techStack.title,
+        totalCount: dailyDrivers.length + otherTools.length,
+        dailyDrivers,
+        otherTools,
+      },
+      hobbies: profile.hobbies,
+      featuredAutobiography: profile.featuredAutobiography,
+      experiences: experiences.experiences,
+      projects: projects.projects,
+      competitions: education.competitions,
+    },
+    quickProofItems: profile.quickProofItems,
+    capabilityPillars: capabilities.capabilityPillars,
+  }
 }
 
-export const quickProofItems: QuickProofItem[] = profile.quickProofItems
+const dataByLocale: Record<
+  Locale,
+  {
+    portfolioData: ProfileData
+    quickProofItems: QuickProofItem[]
+    capabilityPillars: CapabilityPillar[]
+  }
+> = {
+  en: assembleLocaleData(
+    enProfileRaw,
+    enEducationRaw,
+    enCapabilitiesRaw,
+    enExperiencesRaw,
+    enProjectsRaw,
+  ),
+  id: assembleLocaleData(
+    idProfileRaw,
+    idEducationRaw,
+    idCapabilitiesRaw,
+    idExperiencesRaw,
+    idProjectsRaw,
+  ),
+}
+
+export const portfolioData: ProfileData = dataByLocale.en.portfolioData
+export const quickProofItems: QuickProofItem[] = dataByLocale.en.quickProofItems
 export const capabilityPillars: CapabilityPillar[] =
-  capabilities.capabilityPillars
+  dataByLocale.en.capabilityPillars
 
-export function getPortfolioData(): ProfileData {
-  return portfolioData
+export function getPortfolioData(locale: Locale = 'en'): ProfileData {
+  return dataByLocale[locale].portfolioData
 }
 
-export function getExperienceBySlug(slug: string): ExperienceItem | undefined {
-  return portfolioData.experiences.find((item) => item.slug === slug)
+export function getQuickProofItems(locale: Locale = 'en'): QuickProofItem[] {
+  return dataByLocale[locale].quickProofItems
 }
 
-export function getProjectBySlug(slug: string): ProjectItem | undefined {
-  return portfolioData.projects.find(
+export function getCapabilityPillars(
+  locale: Locale = 'en',
+): CapabilityPillar[] {
+  return dataByLocale[locale].capabilityPillars
+}
+
+export function getExperienceBySlug(
+  slug: string,
+  locale: Locale = 'en',
+): ExperienceItem | undefined {
+  return dataByLocale[locale].portfolioData.experiences.find(
+    (item) => item.slug === slug,
+  )
+}
+
+export function getProjectBySlug(
+  slug: string,
+  locale: Locale = 'en',
+): ProjectItem | undefined {
+  return dataByLocale[locale].portfolioData.projects.find(
     (item) => item.slug === slug || item.id === slug,
   )
 }

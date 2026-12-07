@@ -1,0 +1,135 @@
+# === 4 Pilar Kapabilitas Terkurasi ===
+capabilityPillars:
+  - code: '01'
+    title: Technical Project Management
+    subtitle: Pengiriman, Tata Kelola & Arsitektur
+    items:
+      - Trello
+      - GitHub Projects
+      - Notion
+      - Spreadsheet
+
+  - code: '02'
+    title: Frontend & Mobile
+    subtitle: Antarmuka Aman-Tipe & Klien
+    items:
+      - TypeScript
+      - React
+      - TanStack Start
+      - Next.js
+      - Tailwind CSS
+      - Kotlin
+
+  - code: '03'
+    title: Backend & Data
+    subtitle: API, Buku Besar & Basis Data Relasional
+    items:
+      - Go (Golang)
+      - Laravel / PHP
+      - RESTful APIs
+      - PostgreSQL
+      - MySQL
+
+  - code: '04'
+    title: Infrastruktur & Ops
+    subtitle: Kontainer, Edge & Server Linux
+    items:
+      - Podman
+      - Docker
+      - Caddy
+      - Nginx
+      - Linux (Debian)
+      - Cloudflare
+      - Git / CI-CD
+
+# === Kompetensi Domain ===
+skills:
+  - category: Manajemen Proyek & Kepemimpinan (Kekuatan Utama)
+    skills:
+      - Technical Project Management
+      - Kepemimpinan Tim Lintas Fungsi
+      - Agile, Scrum & Perencanaan Sprint
+      - Arsitektur Sistem & Penentuan Ruang Lingkup
+      - Siklus Hidup Produk & Pengiriman Roadmap
+      - Mitigasi Risiko & Quality Assurance
+      - Komunikasi Pemangku Kepentingan & Publik
+      - Alokasi Sumber Daya & Tugas
+
+  - category: Rekayasa Perangkat Lunak & Arsitektur Web
+    skills:
+      - React & TanStack Start
+      - TypeScript & JavaScript
+      - Next.js & Tailwind CSS
+      - Go (Golang)
+      - Laravel & PHP
+      - RESTful API & Arsitektur Backend
+      - PostgreSQL & MySQL
+      - Kontrol Versi Git & CI/CD
+      - Deployment Server & Administrasi Linux
+
+  - category: Media Kreatif & Operasi Multimedia
+    skills:
+      - Siaran Media & Live Streaming
+      - Dokumentasi Acara & Fotografi
+      - Penyuntingan Video & Pasca-Produksi
+      - Koordinasi Identitas Merek
+
+# === Ekosistem Lengkap 54 Perangkat Rekayasa ===
+techStack:
+  title: Teknologi & Perangkat
+  dailyDrivers:
+    - PostgreSQL
+    - Cloudflare
+    - Caddy
+    - Debian
+    - Git
+    - Linux
+    - Bruno
+    - Podman
+    - Tanstack Start
+    - TypeScript
+    - Tailwind CSS
+    - React
+    - Laravel
+    - MySQL
+  otherTools:
+    - CSS
+    - Cucumber
+    - Docker
+    - ExpressJS
+    - FastAPI
+    - Flask
+    - Flutter
+    - Gin
+    - GitHub Actions
+    - Go
+    - Google Cloud
+    - Goose
+    - Grafana
+    - Hono
+    - HTML
+    - Java
+    - JavaScript
+    - Joblib
+    - JUnit
+    - MinIO
+    - Monad
+    - Neon
+    - Networking
+    - Nginx
+    - OpenAPI
+    - OpenStreetMap
+    - Pandas
+    - PHP
+    - Postman
+    - Prometheus
+    - Python
+    - React Native
+    - Scikit-learn
+    - shadcn/ui
+    - Solidity
+    - Swagger
+    - TensorFlow
+    - Vercel
+    - Vue.js
+    - Wordpress

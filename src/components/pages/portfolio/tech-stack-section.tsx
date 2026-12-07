@@ -1,6 +1,7 @@
-import { capabilityPillars } from '#/data/portfolio-data'
+import { getCapabilityPillars } from '#/data/portfolio-data'
 import { SectionHeader } from '#/components/shared/section-header'
 import { TechIcon } from '#/components/shared/tech-icon'
+import { useLocale } from '#/locales'
 import { TechStackCard } from './tech-stack-card'
 
 interface TechStackSectionProps {
@@ -13,6 +14,9 @@ export function TechStackSection({
   isExpanded,
   onToggleExpand,
 }: TechStackSectionProps) {
+  const { locale, t } = useLocale()
+  const pillars = getCapabilityPillars(locale)
+
   return (
     <section
       id="stack"
@@ -20,15 +24,15 @@ export function TechStackSection({
     >
       <div className="editorial-container space-y-10">
         <SectionHeader
-          indexLabel="03 / CAPABILITIES & STACK"
-          title="Capabilities & Curated Tech Matrix"
-          description="Core engineering pillars across project governance, type-safe interfaces, backend ledgers, and containerized Linux infrastructure."
-          metaRight="04 CORE PILLARS"
+          indexLabel={t.stack.indexLabel}
+          title={t.stack.title}
+          description={t.stack.description}
+          metaRight={t.stack.metaRight}
         />
 
         {/* 4 Structured Columns with 1px Hairline Dividers */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
-          {capabilityPillars.map((pillar) => (
+          {pillars.map((pillar) => (
             <div
               key={pillar.code}
               className="py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0 space-y-4"

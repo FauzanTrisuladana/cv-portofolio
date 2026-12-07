@@ -2,11 +2,13 @@ import * as React from 'react'
 import { ArrowUp } from 'lucide-react'
 import { Button } from '#/components/ui/button'
 import { Tooltip } from '#/components/ui/tooltip'
+import { useLocale } from '#/locales'
 import { ThemeToggle } from './theme-toggle'
 
 // Floating quick utility bar visible after scrolling
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = React.useState(false)
+  const { t } = useLocale()
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -34,13 +36,13 @@ export function ScrollToTop() {
     >
       <ThemeToggle tooltipSide="top" />
       <div className="w-px h-5 bg-border" />
-      <Tooltip content="Scroll to top" side="top">
+      <Tooltip content={t.scrollToTop.label} side="top">
         <Button
           variant="default"
           size="icon"
           onClick={scrollToTop}
           className="w-9 h-9 rounded-md"
-          aria-label="Scroll to top"
+          aria-label={t.scrollToTop.label}
         >
           <ArrowUp className="size-4" />
         </Button>

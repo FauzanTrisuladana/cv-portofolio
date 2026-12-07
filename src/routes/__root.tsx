@@ -13,6 +13,7 @@ import {
 import { ScrollToTop } from '#/components/shared/scroll-to-top'
 import { Navbar } from '#/components/shared/navbar'
 import { Footer } from '#/components/shared/footer'
+import { LocaleProvider } from '#/locales'
 
 import appCss from '../styles.css?url'
 
@@ -108,19 +109,21 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         suppressHydrationWarning
         className="min-h-full flex flex-col font-sans bg-background text-foreground relative selection:bg-red-soft selection:text-red transition-colors"
       >
-        {/* Sticky Top Navbar */}
-        <Navbar />
+        <LocaleProvider>
+          {/* Sticky Top Navbar */}
+          <Navbar />
 
-        {/* Dynamic Route Content */}
-        <main className="w-full flex-1 relative z-10">
-          {children ? children : <Outlet />}
-        </main>
+          {/* Dynamic Route Content */}
+          <main className="w-full flex-1 relative z-10">
+            {children ? children : <Outlet />}
+          </main>
 
-        {/* Floating Scroll to Top Button */}
-        <ScrollToTop />
+          {/* Floating Scroll to Top Button */}
+          <ScrollToTop />
 
-        {/* Footer */}
-        <Footer />
+          {/* Footer */}
+          <Footer />
+        </LocaleProvider>
 
         <TanStackDevtools
           config={{

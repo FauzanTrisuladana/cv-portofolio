@@ -2,6 +2,7 @@ import * as React from 'react'
 import { cva } from 'class-variance-authority'
 import type { VariantProps } from 'class-variance-authority'
 import { cn } from '#/lib/utils'
+import { useLocale } from '#/locales'
 
 const badgeVariants = cva(
   'inline-flex items-center justify-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 motion-reduce:transition-none',
@@ -52,11 +53,13 @@ export function ProjectStatusBadge({
   status?: 'Live' | 'Development' | 'Completed'
   className?: string
 }) {
+  const { t } = useLocale()
+
   if (status === 'Live') {
     return (
       <Badge variant="statusLive" className={className}>
         <span className="size-1.5 rounded-xs bg-status-live-dot shrink-0" />
-        <span>Live Platform</span>
+        <span>{t.status.live}</span>
       </Badge>
     )
   }
@@ -65,7 +68,7 @@ export function ProjectStatusBadge({
     return (
       <Badge variant="statusDev" className={className}>
         <span className="size-1.5 rounded-xs bg-status-dev-dot shrink-0" />
-        <span>In Development</span>
+        <span>{t.status.development}</span>
       </Badge>
     )
   }
@@ -73,7 +76,7 @@ export function ProjectStatusBadge({
   return (
     <Badge variant="statusCompleted" className={className}>
       <span className="size-1.5 rounded-xs bg-status-done-dot shrink-0" />
-      <span>Completed</span>
+      <span>{t.status.completed}</span>
     </Badge>
   )
 }
