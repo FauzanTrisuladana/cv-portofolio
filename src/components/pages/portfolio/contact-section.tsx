@@ -38,10 +38,14 @@ export function ContactSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a href="mailto:fauzantrisuladana@gmail.com">
-              <Button variant="default" size="lg" className="gap-2">
-                <Mail className="size-4" />
-                <span>fauzantrisuladana@gmail.com</span>
+            <a href="mailto:fauzantrisuladana@gmail.com" className="max-w-full">
+              <Button
+                variant="default"
+                size="lg"
+                className="gap-2 max-w-full px-4 sm:px-6 text-xs sm:text-sm"
+              >
+                <Mail className="size-4 shrink-0" />
+                <span className="truncate">fauzantrisuladana@gmail.com</span>
               </Button>
             </a>
 
@@ -49,11 +53,16 @@ export function ContactSection() {
               href="https://wa.me/6285712216860"
               target="_blank"
               rel="noopener noreferrer"
+              className="max-w-full"
             >
-              <Button variant="outline" size="lg" className="gap-2">
-                <MessageSquare className="size-4 text-red" />
-                <span>WhatsApp (+62 857 1221 6860)</span>
-                <ArrowUpRight className="size-3.5 text-muted-foreground" />
+              <Button
+                variant="outline"
+                size="lg"
+                className="gap-2 max-w-full px-4 sm:px-6 text-xs sm:text-sm"
+              >
+                <MessageSquare className="size-4 text-red shrink-0" />
+                <span className="truncate">WhatsApp (+62 857 1221 6860)</span>
+                <ArrowUpRight className="size-3.5 text-muted-foreground shrink-0" />
               </Button>
             </a>
           </div>

@@ -250,7 +250,7 @@ function CompactProjectRow({ project }: { project: ProjectItem }) {
   const extraTech = Math.max(0, project.technologies.length - topTech.length)
 
   return (
-    <div className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center group hover:bg-secondary/30 transition-colors px-2 -mx-2 rounded">
+    <div className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center group hover:bg-secondary/30 transition-colors sm:px-2 sm:-mx-2 rounded">
       {/* Code & Period */}
       <div className="lg:col-span-2 flex items-center lg:flex-col lg:items-start gap-2 lg:gap-0.5">
         <span className="font-mono text-xs font-semibold text-red whitespace-nowrap">
@@ -294,6 +294,7 @@ function CompactProjectRow({ project }: { project: ProjectItem }) {
         <Tooltip
           content={`${project.code} ${t.projects.openCaseStudyTooltip}`}
           side="top"
+          align="end"
         >
           <Link to="/proyek/$slug" params={{ slug: project.slug }}>
             <Button

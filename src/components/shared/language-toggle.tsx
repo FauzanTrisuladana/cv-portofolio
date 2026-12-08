@@ -11,7 +11,7 @@ export function LanguageToggle({
   const { locale, toggleLocale, t } = useLocale()
 
   return (
-    <Tooltip content={t.language.switchTooltip} side={tooltipSide}>
+    <Tooltip content={t.language.switchTooltip} side={tooltipSide} align="end">
       <Button
         type="button"
         variant="outline"

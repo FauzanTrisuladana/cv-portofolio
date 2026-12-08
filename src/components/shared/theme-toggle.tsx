@@ -147,7 +147,7 @@ export function ThemeToggle({
   const label = theme === 'light' ? t.theme.switchToDark : t.theme.switchToLight
 
   return (
-    <Tooltip content={label} side={tooltipSide}>
+    <Tooltip content={label} side={tooltipSide} align="end">
       <Button
         variant="outline"
         size="icon"

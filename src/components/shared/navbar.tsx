@@ -22,21 +22,21 @@ export function Navbar() {
 
   return (
     <header className="no-print sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors">
-      <div className="editorial-container h-16 flex items-center justify-between gap-4">
+      <div className="editorial-container h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Trisula Emblem + Identity */}
         <Link
           to="/"
-          className="flex items-center gap-3 group shrink-0"
+          className="flex items-center gap-2.5 sm:gap-3 group min-w-0"
           onClick={() => setMobileOpen(false)}
         >
           <img
             src="/trisula-emblem-logo.png"
             alt="Trisula Emblem"
-            className="w-7 h-7 object-contain"
+            className="w-7 h-7 object-contain shrink-0"
           />
-          <span className="h-5 w-px bg-border hidden sm:block" />
-          <div className="flex flex-col">
-            <span className="font-sans font-bold text-sm text-foreground leading-tight tracking-tight group-hover:text-red transition-colors">
+          <span className="h-5 w-px bg-border hidden sm:block shrink-0" />
+          <div className="flex flex-col min-w-0">
+            <span className="font-sans font-bold text-sm text-foreground leading-tight tracking-tight group-hover:text-red transition-colors truncate">
               Fauzan Trisuladana
             </span>
             <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground hidden sm:block">
@@ -62,7 +62,7 @@ export function Navbar() {
         </nav>
 
         {/* Right: Download CV, Language Switcher, Theme Toggle & Mobile Menu Trigger */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href={t.nav.cvHref}
             download={t.nav.cvDownloadName}
@@ -84,6 +84,7 @@ export function Navbar() {
             <Tooltip
               content={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
               side="bottom"
+              align="end"
             >
               <Button
                 variant="outline"

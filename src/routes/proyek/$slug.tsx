@@ -369,6 +369,7 @@ function ProjectDetailPage() {
                       <Tooltip
                         content={t.projectDetail.expandCapture}
                         side="top"
+                        align="end"
                       >
                         <Button
                           variant="ghost"
@@ -414,9 +415,17 @@ function ProjectDetailPage() {
         {/* Previous / Next Case Study Paginator */}
         <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           {prevProject ? (
-            <Link to="/proyek/$slug" params={{ slug: prevProject.slug }}>
-              <Button variant="outline" size="default" className="gap-2">
-                <ArrowLeft className="size-4" />
+            <Link
+              to="/proyek/$slug"
+              params={{ slug: prevProject.slug }}
+              className="min-w-0 max-w-full"
+            >
+              <Button
+                variant="outline"
+                size="default"
+                className="gap-2 w-full sm:w-auto max-w-full whitespace-normal h-auto py-2.5 text-left justify-start sm:justify-center"
+              >
+                <ArrowLeft className="size-4 shrink-0" />
                 <span>
                   {prevProject.code}: {prevProject.title}
                 </span>
@@ -427,12 +436,20 @@ function ProjectDetailPage() {
           )}
 
           {nextProject && (
-            <Link to="/proyek/$slug" params={{ slug: nextProject.slug }}>
-              <Button variant="outline" size="default" className="gap-2">
+            <Link
+              to="/proyek/$slug"
+              params={{ slug: nextProject.slug }}
+              className="min-w-0 max-w-full"
+            >
+              <Button
+                variant="outline"
+                size="default"
+                className="gap-2 w-full sm:w-auto max-w-full whitespace-normal h-auto py-2.5 text-left justify-between sm:justify-center"
+              >
                 <span>
                   {nextProject.code}: {nextProject.title}
                 </span>
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4 shrink-0" />
               </Button>
             </Link>
           )}
@@ -504,6 +521,7 @@ function ProjectDetailPage() {
                   <Tooltip
                     content={t.projectDetail.closeLightbox}
                     side="bottom"
+                    align="end"
                   >
                     <Button
                       variant="outline"

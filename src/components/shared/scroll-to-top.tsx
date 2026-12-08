@@ -28,7 +28,7 @@ export function ScrollToTop() {
 
   return (
     <div
-      className={`no-print fixed bottom-6 right-6 z-40 flex items-center gap-1.5 p-1.5 rounded-md bg-card/95 backdrop-blur-md border border-border shadow-xs transition-all duration-200 motion-reduce:transition-none ${
+      className={`no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-1.5 p-1.5 rounded-md bg-card/95 backdrop-blur-md border border-border shadow-xs transition-all duration-200 motion-reduce:transition-none ${
         isVisible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-3 pointer-events-none'
@@ -36,7 +36,7 @@ export function ScrollToTop() {
     >
       <ThemeToggle tooltipSide="top" />
       <div className="w-px h-5 bg-border" />
-      <Tooltip content={t.scrollToTop.label} side="top">
+      <Tooltip content={t.scrollToTop.label} side="top" align="end">
         <Button
           variant="default"
           size="icon"

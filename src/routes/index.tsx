@@ -68,7 +68,7 @@ function HomePage() {
   }
 
   return (
-    <div className="w-full flex flex-col">
+    <div className="w-full min-w-0 flex flex-col">
       {/* Hero */}
       <Hero />
 
