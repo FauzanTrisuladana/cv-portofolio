@@ -222,8 +222,8 @@ body {
 /* Transisi halus saat pergantian tema */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.4s;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 ::view-transition-old(root) {
@@ -232,6 +232,37 @@ body {
 
 ::view-transition-new(root) {
   z-index: 2;
+}
+
+@keyframes editorial-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes editorial-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.animate-editorial-caret {
+  animation: editorial-caret-blink 0.85s steps(1, end) infinite;
+}
+
+.animate-editorial-pulse {
+  animation: editorial-dot-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* Fallback transisi CSS untuk peramban tanpa View Transitions API */
@@ -261,6 +292,11 @@ html.theme-transition *::after {
   html.theme-transition *::before,
   html.theme-transition *::after {
     transition: none !important;
+  }
+
+  .animate-editorial-caret,
+  .animate-editorial-pulse {
+    animation: none !important;
   }
 }
 

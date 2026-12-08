@@ -3,6 +3,7 @@ import { getExperienceBySlug, getPortfolioData } from '#/data/portfolio-data'
 import type { ExperienceItem } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
 import { Badge } from '#/components/ui/badge'
+import { ScrollReveal } from '#/components/shared/scroll-reveal'
 import { useLocale } from '#/locales'
 import {
   ArrowLeft,
@@ -147,38 +148,40 @@ function ExperienceDetailPage() {
         </div>
 
         {/* Responsibilities & Tooling */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-8 space-y-4">
-            <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-              {t.experienceDetail.contributionsHeading}
-            </span>
-            <ol className="border-y border-border divide-y divide-border">
-              {experience.responsibilities.map((resp, idx) => (
-                <li key={idx} className="py-4 flex items-start gap-4">
-                  <span className="font-mono text-xs font-semibold text-red shrink-0 pt-0.5">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-sans text-sm sm:text-base text-foreground/90 leading-relaxed">
-                    {resp}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <ScrollReveal y={20}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-8 space-y-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
+                {t.experienceDetail.contributionsHeading}
+              </span>
+              <ol className="border-y border-border divide-y divide-border">
+                {experience.responsibilities.map((resp, idx) => (
+                  <li key={idx} className="py-4 flex items-start gap-4">
+                    <span className="font-mono text-xs font-semibold text-red shrink-0 pt-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-sans text-sm sm:text-base text-foreground/90 leading-relaxed">
+                      {resp}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-          <div className="lg:col-span-4 space-y-4">
-            <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
-              {t.experienceDetail.toolingHeading}
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {experience.technologies.map((tech) => (
-                <Badge key={tech} variant="tech">
-                  {tech}
-                </Badge>
-              ))}
+            <div className="lg:col-span-4 space-y-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-red font-semibold block">
+                {t.experienceDetail.toolingHeading}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {experience.technologies.map((tech) => (
+                  <Badge key={tech} variant="tech">
+                    {tech}
+                  </Badge>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Previous / Next Experience Paginator */}
         <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">

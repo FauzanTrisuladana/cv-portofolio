@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
+import { AnimatePresence, motion } from 'motion/react'
 import { getPortfolioData } from '#/data/portfolio-data'
 import type { ExperienceItem } from '#/data/portfolio-data'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
+import { ScrollReveal } from '#/components/shared/scroll-reveal'
 import { useLocale } from '#/locales'
 import { ArrowUpRight, Briefcase } from 'lucide-react'
 
@@ -58,20 +60,22 @@ export function ExperienceSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Sticky Column (4 cols / ~33%) */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2">
-                <span className="size-1.5 bg-red shrink-0" />
-                <span className="font-mono text-xs uppercase tracking-[0.08em] text-red font-medium">
-                  {t.experience.indexLabel}
-                </span>
+            <ScrollReveal y={20}>
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2">
+                  <span className="size-1.5 bg-red shrink-0" />
+                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-red font-medium">
+                    {t.experience.indexLabel}
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold font-sans tracking-[-0.02em] text-foreground leading-[1.15]">
+                  {t.experience.title}
+                </h2>
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed">
+                  {t.experience.description}
+                </p>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold font-sans tracking-[-0.02em] text-foreground leading-[1.15]">
-                {t.experience.title}
-              </h2>
-              <p className="text-sm text-muted-foreground font-sans leading-relaxed">
-                {t.experience.description}
-              </p>
-            </div>
+            </ScrollReveal>
 
             {/* Filter Tabs */}
             <div
@@ -89,12 +93,22 @@ export function ExperienceSection({
                     aria-selected={isActive}
                     variant="ghost"
                     onClick={() => onTabChange(tab.id)}
-                    className={`w-full justify-between rounded-none px-3 py-3 h-auto text-left font-sans text-xs sm:text-sm ${
+                    className={`relative w-full justify-between rounded-none px-3 py-3 h-auto text-left font-sans text-xs sm:text-sm ${
                       isActive
-                        ? 'bg-red-soft text-red-soft-foreground font-semibold'
+                        ? 'text-red-soft-foreground font-semibold'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="experience-active-tab"
+                        transition={{
+                          duration: 0.28,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="absolute inset-0 bg-red-soft -z-10"
+                      />
+                    )}
                     <span className="pr-2 whitespace-normal leading-snug">
                       {tab.label}
                     </span>
@@ -108,10 +122,23 @@ export function ExperienceSection({
           </div>
 
           {/* Right Column (8 cols / ~67%): Hairline-Separated Index List */}
-          <div className="lg:col-span-8 border-y border-border divide-y divide-border">
-            {filteredExperiences.map((exp) => (
-              <ExperienceIndexRow key={exp.id} item={exp} />
-            ))}
+          <div className="lg:col-span-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="border-y border-border divide-y divide-border"
+              >
+                {filteredExperiences.map((exp, idx) => (
+                  <ScrollReveal key={exp.id} delay={idx * 0.04} y={18}>
+                    <ExperienceIndexRow item={exp} />
+                  </ScrollReveal>
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

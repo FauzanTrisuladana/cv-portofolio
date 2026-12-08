@@ -6,6 +6,7 @@ import { Badge, ProjectStatusBadge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { Tooltip } from '#/components/ui/tooltip'
 import { SectionHeader } from '#/components/shared/section-header'
+import { ScrollReveal } from '#/components/shared/scroll-reveal'
 import { useLocale } from '#/locales'
 import { ArrowUpRight, Github, Radio } from 'lucide-react'
 
@@ -19,37 +20,45 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="w-full py-16 lg:py-24">
       <div className="editorial-container space-y-12">
-        <SectionHeader
-          indexLabel={t.projects.indexLabel}
-          title={t.projects.title}
-          description={t.projects.description}
-          metaRight={`${String(data.projects.length).padStart(2, '0')} ${t.projects.documentedSuffix}`}
-        />
+        <ScrollReveal y={20}>
+          <SectionHeader
+            indexLabel={t.projects.indexLabel}
+            title={t.projects.title}
+            description={t.projects.description}
+            metaRight={`${String(data.projects.length).padStart(2, '0')} ${t.projects.documentedSuffix}`}
+          />
+        </ScrollReveal>
 
         {/* Tier 1: 4 Flagship Case Study Cards */}
         <div className="space-y-8">
-          {flagshipProjects.map((project) => (
-            <FlagshipProjectCard key={project.id} project={project} />
+          {flagshipProjects.map((project, idx) => (
+            <ScrollReveal key={project.id} delay={idx * 0.05} y={24}>
+              <FlagshipProjectCard project={project} />
+            </ScrollReveal>
           ))}
         </div>
 
         {/* Tier 2: Secondary Builds Index (Hairline Editorial Table) */}
         <div className="pt-6 space-y-4">
-          <div className="flex items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2">
-              <span className="size-1.5 bg-red shrink-0" />
-              <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground font-medium">
-                {t.projects.moreShippedTitle} ({indexProjects.length})
-              </h3>
+          <ScrollReveal y={16}>
+            <div className="flex items-center justify-between gap-4">
+              <div className="inline-flex items-center gap-2">
+                <span className="size-1.5 bg-red shrink-0" />
+                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground font-medium">
+                  {t.projects.moreShippedTitle} ({indexProjects.length})
+                </h3>
+              </div>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground hidden sm:inline">
+                {t.projects.clickRowHint}
+              </span>
             </div>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground hidden sm:inline">
-              {t.projects.clickRowHint}
-            </span>
-          </div>
+          </ScrollReveal>
 
           <div className="border-y border-border divide-y divide-border">
-            {indexProjects.map((project) => (
-              <CompactProjectRow key={project.id} project={project} />
+            {indexProjects.map((project, idx) => (
+              <ScrollReveal key={project.id} delay={idx * 0.04} y={16}>
+                <CompactProjectRow project={project} />
+              </ScrollReveal>
             ))}
           </div>
         </div>

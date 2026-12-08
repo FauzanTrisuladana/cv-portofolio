@@ -1,10 +1,12 @@
 import * as React from 'react'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { AnimatePresence, motion } from 'motion/react'
 import { getPortfolioData, getProjectBySlug } from '#/data/portfolio-data'
 import type { ProjectItem, ProjectGalleryItem } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
 import { Badge, ProjectStatusBadge } from '#/components/ui/badge'
 import { Tooltip } from '#/components/ui/tooltip'
+import { ScrollReveal } from '#/components/shared/scroll-reveal'
 import { useLocale } from '#/locales'
 import {
   ArrowLeft,
@@ -270,8 +272,10 @@ function ProjectDetailPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {project.architectureNodes.map((node, idx) => (
-                    <div
+                    <ScrollReveal
                       key={node.layer}
+                      delay={idx * 0.06}
+                      y={16}
                       className="rounded-md border border-border bg-card p-4 space-y-1.5"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-wider text-red font-semibold block">
@@ -283,7 +287,7 @@ function ProjectDetailPage() {
                       <p className="font-mono text-xs text-muted-foreground">
                         {node.detail}
                       </p>
-                    </div>
+                    </ScrollReveal>
                   ))}
                 </div>
               </div>
@@ -358,8 +362,10 @@ function ProjectDetailPage() {
                 )
 
                 return (
-                  <div
+                  <ScrollReveal
                     key={idx}
+                    delay={(idx % 2) * 0.07}
+                    y={20}
                     className="rounded-lg border border-border bg-card overflow-hidden flex flex-col group"
                   >
                     <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-secondary/50">
@@ -405,7 +411,7 @@ function ProjectDetailPage() {
                         </p>
                       )}
                     </div>
-                  </div>
+                  </ScrollReveal>
                 )
               })}
             </div>
@@ -456,96 +462,106 @@ function ProjectDetailPage() {
         </div>
 
         {/* Fullscreen Lightbox Modal */}
-        {activeModalItem && activeIndex !== null && (
-          <div
-            className="fixed inset-0 z-50 bg-foreground/80 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-            onClick={() => setActiveIndex(null)}
-          >
-            <div
-              className="relative max-w-5xl w-full bg-card border border-border rounded-lg overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
+        <AnimatePresence>
+          {activeModalItem && activeIndex !== null && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-50 bg-foreground/80 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+              onClick={() => setActiveIndex(null)}
             >
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-secondary/50 gap-4">
-                <div className="min-w-0">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-red block">
-                    FIG. {String(activeIndex + 1).padStart(2, '0')} /{' '}
-                    {String(imageGallery.length).padStart(2, '0')}
-                  </span>
-                  <h3 className="font-sans font-bold text-sm sm:text-base text-foreground truncate">
-                    {activeModalItem.title}
-                  </h3>
-                </div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="relative max-w-5xl w-full bg-card border border-border rounded-lg overflow-hidden"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-secondary/50 gap-4">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-red block">
+                      FIG. {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                      {String(imageGallery.length).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-sans font-bold text-sm sm:text-base text-foreground truncate">
+                      {activeModalItem.title}
+                    </h3>
+                  </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {imageGallery.length > 1 && (
-                    <>
-                      <Tooltip
-                        content={t.projectDetail.previousCapture}
-                        side="bottom"
-                      >
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="h-8 w-8"
-                          onClick={() =>
-                            setActiveIndex(
-                              (activeIndex - 1 + imageGallery.length) %
-                                imageGallery.length,
-                            )
-                          }
-                          aria-label={t.projectDetail.previousCapture}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {imageGallery.length > 1 && (
+                      <>
+                        <Tooltip
+                          content={t.projectDetail.previousCapture}
+                          side="bottom"
                         >
-                          <ChevronLeft className="size-4" />
-                        </Button>
-                      </Tooltip>
-                      <Tooltip
-                        content={t.projectDetail.nextCapture}
-                        side="bottom"
-                      >
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="h-8 w-8"
-                          onClick={() =>
-                            setActiveIndex(
-                              (activeIndex + 1) % imageGallery.length,
-                            )
-                          }
-                          aria-label={t.projectDetail.nextCapture}
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-8 w-8"
+                            onClick={() =>
+                              setActiveIndex(
+                                (activeIndex - 1 + imageGallery.length) %
+                                  imageGallery.length,
+                              )
+                            }
+                            aria-label={t.projectDetail.previousCapture}
+                          >
+                            <ChevronLeft className="size-4" />
+                          </Button>
+                        </Tooltip>
+                        <Tooltip
+                          content={t.projectDetail.nextCapture}
+                          side="bottom"
                         >
-                          <ChevronRight className="size-4" />
-                        </Button>
-                      </Tooltip>
-                    </>
-                  )}
-                  <Tooltip
-                    content={t.projectDetail.closeLightbox}
-                    side="bottom"
-                    align="end"
-                  >
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="h-8 w-8"
-                      onClick={() => setActiveIndex(null)}
-                      aria-label={t.projectDetail.closeLightbox}
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-8 w-8"
+                            onClick={() =>
+                              setActiveIndex(
+                                (activeIndex + 1) % imageGallery.length,
+                              )
+                            }
+                            aria-label={t.projectDetail.nextCapture}
+                          >
+                            <ChevronRight className="size-4" />
+                          </Button>
+                        </Tooltip>
+                      </>
+                    )}
+                    <Tooltip
+                      content={t.projectDetail.closeLightbox}
+                      side="bottom"
+                      align="end"
                     >
-                      <X className="size-4" />
-                    </Button>
-                  </Tooltip>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => setActiveIndex(null)}
+                        aria-label={t.projectDetail.closeLightbox}
+                      >
+                        <X className="size-4" />
+                      </Button>
+                    </Tooltip>
+                  </div>
                 </div>
-              </div>
 
-              <div className="max-h-[75vh] overflow-auto p-3 bg-background flex items-center justify-center">
-                <img
-                  src={encodeURI(activeModalItem.imageUrl)}
-                  alt={activeModalItem.title}
-                  className="max-w-full max-h-[70vh] object-contain"
-                />
-              </div>
-            </div>
-          </div>
-        )}
+                <div className="max-h-[75vh] overflow-auto p-3 bg-background flex items-center justify-center">
+                  <img
+                    src={encodeURI(activeModalItem.imageUrl)}
+                    alt={activeModalItem.title}
+                    className="max-w-full max-h-[70vh] object-contain"
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   )

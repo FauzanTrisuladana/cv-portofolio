@@ -17,12 +17,12 @@ export function AutobiographyCard() {
         className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start"
       >
         {/* Book Cover Slot */}
-        <div className="sm:col-span-4">
+        <div className="sm:col-span-4 group">
           <div className="rounded-md border border-border overflow-hidden bg-card aspect-[1630/2340]">
             <img
               src={book.coverImageUrl}
               alt={book.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
               loading="lazy"
             />
           </div>

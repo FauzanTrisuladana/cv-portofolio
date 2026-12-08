@@ -1,7 +1,9 @@
 import * as React from 'react'
 import { Link } from '@tanstack/react-router'
+import { AnimatePresence, motion } from 'motion/react'
 import { ThemeToggle } from './theme-toggle'
 import { LanguageToggle } from './language-toggle'
+import { ScrollProgress } from './scroll-progress'
 import { Button } from '#/components/ui/button'
 import { Tooltip } from '#/components/ui/tooltip'
 import { useLocale } from '#/locales'
@@ -54,7 +56,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="hover:text-foreground transition-colors py-1"
+              className="relative hover:text-foreground transition-colors py-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-200 hover:after:scale-x-100"
             >
               {item.label}
             </a>
@@ -105,47 +107,62 @@ export function Navbar() {
       </div>
 
       {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background">
-          <div className="editorial-container py-4 space-y-4">
-            <nav
-              aria-label="Mobile Navigation"
-              className="divide-y divide-border border-y border-border"
-            >
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between py-3 text-sm font-sans font-medium text-foreground hover:text-red transition-colors"
+      <AnimatePresence initial={false}>
+        {mobileOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden border-t border-border bg-background"
+          >
+            <div className="editorial-container py-4 space-y-4">
+              <nav
+                aria-label="Mobile Navigation"
+                className="divide-y divide-border border-y border-border"
+              >
+                {navItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between py-3 text-sm font-sans font-medium text-foreground hover:text-red transition-colors"
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {item.code}
+                    </span>
+                  </a>
+                ))}
+              </nav>
+
+              <a
+                href={t.nav.cvHref}
+                download={t.nav.cvDownloadName}
+                className="block"
+                onClick={() => setMobileOpen(false)}
+              >
+                <Button
+                  variant="default"
+                  size="default"
+                  className="w-full gap-2"
                 >
-                  <span>{item.label}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {item.code}
-                  </span>
-                </a>
-              ))}
-            </nav>
+                  <FileText className="size-4" />
+                  <span>{t.nav.downloadCvFull}</span>
+                  <ArrowUpRight className="size-3.5" />
+                </Button>
+              </a>
 
-            <a
-              href={t.nav.cvHref}
-              download={t.nav.cvDownloadName}
-              className="block"
-              onClick={() => setMobileOpen(false)}
-            >
-              <Button variant="default" size="default" className="w-full gap-2">
-                <FileText className="size-4" />
-                <span>{t.nav.downloadCvFull}</span>
-                <ArrowUpRight className="size-3.5" />
-              </Button>
-            </a>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground text-center">
+                {t.nav.mobileFooter}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground text-center">
-              {t.nav.mobileFooter}
-            </p>
-          </div>
-        </div>
-      )}
+      {/* 2px Reading Progress Hairline */}
+      <ScrollProgress />
     </header>
   )
 }

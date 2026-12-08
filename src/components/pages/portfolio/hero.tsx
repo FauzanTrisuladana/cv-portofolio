@@ -1,5 +1,7 @@
 import { getPortfolioData, getQuickProofItems } from '#/data/portfolio-data'
 import { Button } from '#/components/ui/button'
+import { ScrollReveal } from '#/components/shared/scroll-reveal'
+import { WriteOnText } from '#/components/shared/write-on-text'
 import { useLocale } from '#/locales'
 import { ArrowDown, ArrowRight, FileText } from 'lucide-react'
 
@@ -17,16 +19,16 @@ export function Hero() {
           <div className="lg:col-span-7 space-y-6 text-left">
             {/* Mono Availability Eyebrow */}
             <div className="inline-flex items-center gap-2.5">
-              <span className="size-2 bg-red shrink-0" />
+              <span className="size-2 bg-red shrink-0 animate-editorial-pulse" />
               <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.08em] text-red font-medium">
                 {data.badgeStatus}
               </span>
             </div>
 
-            {/* Display H1 & Editorial Subtitle */}
+            {/* Display H1 (Write-On) & Editorial Subtitle */}
             <div className="space-y-3">
               <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold font-sans tracking-[-0.03em] text-foreground leading-[1.05]">
-                {data.name}
+                <WriteOnText text={data.name} />
               </h1>
               <p className="text-lg sm:text-xl font-sans font-medium text-muted-foreground leading-snug">
                 {data.headline} — {t.hero.subtitlePrefix}{' '}
@@ -81,7 +83,7 @@ export function Hero() {
 
           {/* Right Column (5 cols): Architectural Portrait Frame */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="w-full max-w-sm lg:max-w-none rounded-lg border border-border bg-secondary/40 overflow-hidden">
+            <div className="w-full max-w-sm lg:max-w-none rounded-lg border border-border bg-secondary/40 overflow-hidden group">
               {/* Top Mono Artifact Bar */}
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-card">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -108,7 +110,7 @@ export function Hero() {
                 <img
                   src={data.photoUrl}
                   alt={data.name}
-                  className="relative z-10 w-full h-full object-contain object-bottom"
+                  className="relative z-10 w-full h-full object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
                 />
               </div>
             </div>
@@ -117,9 +119,11 @@ export function Hero() {
 
         {/* Bottom 4-Cell Hairline Quick-Proof Bar */}
         <div className="mt-10 lg:mt-12 border-y border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
-          {proofItems.map((item) => (
-            <div
+          {proofItems.map((item, idx) => (
+            <ScrollReveal
               key={item.label}
+              delay={idx * 0.06}
+              y={16}
               className="py-4 sm:px-5 first:sm:pl-0 last:sm:pr-0"
             >
               <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground block">
@@ -128,7 +132,7 @@ export function Hero() {
               <span className="font-sans text-sm font-semibold text-foreground mt-1 block">
                 {item.value}
               </span>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
